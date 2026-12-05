@@ -3,3 +3,4 @@ __pycache__/
 *-workspace/
 IDEA_BRIEF*.md
 .DS_Store
+.claude/worktrees/
