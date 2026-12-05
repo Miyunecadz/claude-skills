@@ -1,0 +1,60 @@
+name: Skill idea
+description: Suggest a new skill for this collection.
+title: "Skill idea: "
+labels: ["skill-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. Rough answers are fine; "not sure" is a fine answer too.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: What are you trying to do, and what makes it hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who is it for?
+      description: You, a kind of user, a team?
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When should Claude use it?
+      description: Give 2 or 3 things a person would actually type. Also say when it should NOT be used, if you know.
+      placeholder: |
+        Should use: "..."
+        Should not use: "..."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What should it produce?
+      description: A file, a plan, a review, a message? Describe or paste an example.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Anything it must never do?
+      description: For example "never edit files" or "never send data anywhere".
+  - type: textarea
+    id: instruction
+    attributes:
+      label: Existing instruction or prompt (optional)
+      description: If you already have a prompt that works, paste it. Remove anything private first.
+      render: markdown
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and skills, and this is not already covered.
+          required: true
+        - label: I removed any private information (names, keys, customer data) from this issue.
+          required: true

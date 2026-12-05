@@ -1,0 +1,33 @@
+name: Improve an existing skill
+description: Suggest a change to how an existing skill behaves.
+title: "Improve: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill?
+      options:
+        - idea-clarifier
+        - Other (say which below)
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Describe the behaviour you want. An example conversation helps.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What goes wrong or feels off today?
+    validations:
+      required: true
+  - type: textarea
+    id: keep
+    attributes:
+      label: What should stay the same?
+      description: Rules or behaviour that must not change.
