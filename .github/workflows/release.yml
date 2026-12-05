@@ -1,0 +1,89 @@
+name: Release
+
+# Push a tag like v1.0.1 whose number matches "version" in .claude-plugin/plugin.json.
+# See docs/releasing.md.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+
+  release:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches plugin version
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match plugin.json version $VERSION. Bump the version in a PR first, then tag."
+            exit 1
+          fi
+
+      - name: Collect changes since the previous release
+        id: changes
+        run: |
+          TAG="$GITHUB_REF_NAME"
+          PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+          echo "previous=$PREV" >> "$GITHUB_OUTPUT"
+          if [ -n "$PREV" ]; then
+            RANGE="$PREV..$TAG"; BASE="$PREV"
+          else
+            RANGE="$TAG"; BASE=$(git hash-object -t tree /dev/null)
+          fi
+          {
+            git log --no-merges --format='### %s%n%n%b' "$RANGE"
+            echo
+            echo "## Files changed"
+            git diff --stat "$BASE" "$TAG"
+          } > changes.txt
+          echo "Previous release: ${PREV:-none}"
+          wc -c changes.txt
+
+      - name: Write release notes with Groq
+        id: notes
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          PREVIOUS: ${{ steps.changes.outputs.previous }}
+        run: |
+          MARKETPLACE=$(python -c "import json; print(json.load(open('.claude-plugin/marketplace.json'))['name'])")
+          if python .github/scripts/release_notes.py \
+              --changes changes.txt --tag "$GITHUB_REF_NAME" --previous "$PREVIOUS" \
+              --repo "$GITHUB_REPOSITORY" --marketplace "$MARKETPLACE" > notes.md; then
+            echo "source=groq" >> "$GITHUB_OUTPUT"
+            cat notes.md
+          else
+            echo "::warning::Groq release notes failed, so GitHub's generated notes are used instead. See the step log for the reason."
+            echo "source=github" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ steps.notes.outputs.source }}
+        run: |
+          if [ "$SOURCE" = "groq" ]; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          fi
