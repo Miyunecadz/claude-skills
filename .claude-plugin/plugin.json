@@ -1,0 +1,12 @@
+{
+  "name": "miyunecadz-skills",
+  "version": "1.0.0",
+  "description": "Personal collection of Claude Code skills. Includes idea-clarifier, a plan-only partner that turns a vague idea into a goal, a sized plan, and a first step of 60 minutes or less.",
+  "author": {
+    "name": "miyunecadz"
+  },
+  "homepage": "https://github.com/miyunecadz/claude-skills",
+  "repository": "https://github.com/miyunecadz/claude-skills",
+  "license": "MIT",
+  "keywords": ["skills", "planning", "ideas", "idea-brief"]
+}

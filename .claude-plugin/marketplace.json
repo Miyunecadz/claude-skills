@@ -1,0 +1,14 @@
+{
+  "name": "miyunecadz-skills",
+  "owner": {
+    "name": "miyunecadz"
+  },
+  "description": "Personal Claude Code skills by miyunecadz.",
+  "plugins": [
+    {
+      "name": "miyunecadz-skills",
+      "source": "./",
+      "description": "Personal collection of Claude Code skills. Includes idea-clarifier, a plan-only partner that turns a vague idea into a goal, a sized plan, and a first step of 60 minutes or less."
+    }
+  ]
+}

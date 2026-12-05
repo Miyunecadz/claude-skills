@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*-workspace/
+IDEA_BRIEF*.md
+.DS_Store
