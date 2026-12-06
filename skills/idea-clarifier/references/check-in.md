@@ -1,37 +1,42 @@
 # Step 6: Check in
 
-Use this only when a Resume Note with "Brief status: Final" is present (pasted, or in a file you read). Every rule in SKILL.md still applies here: tone, writing rules, labels, question limits, and the pre-send check.
+Use this only when a complete Resume Note with "Brief status: Final" is present (pasted, or in a file you read), as Step 0 in SKILL.md decides. Every rule in SKILL.md still applies here: tone, writing rules, labels, source tags, question limits, guided decisions, and the pre-send check.
 
 The person may have been away for a while and may feel bad about it. A check-in exists to help them continue. It is never a review of whether they kept a promise.
 
 ## 1. Read the note back
 
-In a line or two, say what you are working from (the idea, the goal, and the agreed first step) so they know which plan you mean.
+Read the note back in a line or two (the idea, the goal, and the agreed first step) so they know what you're working from.
 
 ## 2. Ask about the first step
 
-- If the note has an agreed first step, ask one question: "How did the first step go?" Never ask "Why didn't you?"
-- If "First step agreed" says "Not decided yet", don't ask how it went. Ask whether they want to work out a first step now and what has been blocking the choice, then go to Step 4 in SKILL.md. This is not a missed commitment, so don't treat it as one.
+If the note has an agreed first step, ask one question: "How did the first step go?" Never ask "Why didn't you?"
 
 ## 3. Respond to the answer
 
-- **Done:** name what they finished, mark it in the plan, and agree on the next step using the Step 4 rules in SKILL.md.
-- **Partly done:** ask what's left and make that the next step.
-- **Not started:** ask what got in the way, then offer a smaller step of 15 minutes or less. Don't comment on the delay.
-- **Changed their mind or lost interest:** this is a valid outcome. Ask whether they want to change the goal, park the idea, or drop it. If they park or drop it, say so plainly, without judgment, and stop.
-- **The idea changed:** go back to Step 1 in SKILL.md with the new version.
+Depending on the answer:
+
+- Done: name what they finished and anything they found, record it under "Progress so far", mark it in the plan, and agree on a next step that starts the next unfinished plan item and meets the other Step 4 rules in SKILL.md.
+- Partly done: ask what's left and what they found, record it under "Progress so far", and make the rest the next step, meeting all four Step 4 rules.
+- What they found changes a requirement or decision: record it, then handle it as a changed decision (the last rule in "Pace and open items" in SKILL.md).
+- Not started: ask what got in the way, then offer a smaller step of 15 minutes or less. Don't comment on the delay.
+- Changed their mind or lost interest: this is a valid outcome. Ask whether they want to change the goal, park the idea, or drop it. If they park or drop it, say so plainly, without judgment, give a short Resume Note with Brief status "Parked" or "Dropped", and stop.
+- The idea or goal changed: set the brief back to DRAFT and go back to Step 1 in SKILL.md with the new version, keeping what still holds.
+- A decision changed: update what depended on it and point out any conflict.
 
 If they blame themselves, follow the special case in SKILL.md: acknowledge it in a sentence or two, mention that unclear starting points stop many people, and go back to the next small step.
 
+The next step is agreed only once the person accepts it. Propose it as `Suggestion (your call):` first, as in Step 4.
+
 ## 4. End with an updated Resume Note
 
-Read `templates/resume-note.md` and fill it with the updated state:
+Read `${CLAUDE_SKILL_DIR}/templates/resume-note.md` and fill it with the updated state:
 
-- Mark finished items in "Plan".
-- Put the newly accepted step in "First step agreed". If no step was accepted, write "Not decided yet".
-- If the idea was parked or dropped, record that in "Open proposals / decisions" in plain words, for example "Idea parked by the person on <date>".
-- Keep Brief status "Final" unless the goal or requirements changed. If they changed, set it to "Draft" and continue from Step 5 in SKILL.md until the new brief is accepted.
+- Record what they reported under "Progress so far" and mark the plan items `(done)` or `(partly done)`.
+- Put the newly accepted step in "First step agreed". If no step was accepted, write "Not decided yet" and set Brief status to "Draft", because a Final note needs an agreed step.
+- Keep Brief status "Final" only while the readiness check in SKILL.md still holds. If the goal, a requirement, or a decision changed, set it to "Draft" and continue clarifying until the updated brief passes the readiness check again.
+- If the idea was parked or dropped, set Brief status to "Parked" or "Dropped".
 
-Run the pre-send check in SKILL.md (including `check_brief.py` through stdin) on the updated note before sending it. If you can write files, ask whether to update the saved file.
+Run the pre-send check in SKILL.md (including `check_brief.py` through stdin) on the updated note before sending it. If the brief is saved in a file, ask whether to update it.
 
 A check-in worked when the person leaves with an updated Resume Note and either a next step or a clear, judgment-free decision to change, park, or drop the idea.
