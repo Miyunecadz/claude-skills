@@ -1,12 +1,22 @@
 # Idea Brief template
 
-Copy the block below exactly. Keep every label as written. Fill in only what the person said, what they explicitly accepted, or a source you checked. Your own proposals appear only with the `Suggestion (your call):` label. Write "Not decided yet" for gaps.
+Copy the block below exactly. Keep every label as written. Fill in only what the person said, what they explicitly accepted, or a source you checked. Your own proposals appear only with the `Suggestion (your call):` label. Write "Not decided yet" for gaps. Never fill a field with a guess.
 
-- While it is a draft, put `DRAFT` on the line above `IDEA BRIEF`.
-- When the person accepts a proposal, drop its `Suggestion (your call):` label: it is now their decision. A rejected proposal is removed. The final brief therefore holds no `Suggestion (your call):` labels.
-- Include only the one PLAN variant that matches the size, and replace the three option lines with the actual plan.
-- Leave out "Later, not now" for a Small idea when it is empty.
+## Fill rules
+
+- While it is a draft, put `DRAFT` on the line above `IDEA BRIEF`, and put the three short lines (what is decided, what needs their attention now, what can wait) above that.
+- Tag each requirement and decision with where it came from: `(you said)`, `(you accepted my suggestion)`, `(checked: source)`, or `(later: why, and when to revisit)`. Explain the tags in one line the first time you use them.
+- When the person accepts a proposal, replace its `Suggestion (your call):` label with the tag `(you accepted my suggestion)`: it is now their decision. When they change it, record their version with `(you said)`. When they reject it, remove it from its field and list it under "Rejected or replaced (don't bring back)". A Final brief therefore holds no `Suggestion (your call):` labels.
+- "Suggestions not yet accepted" lists every proposal still waiting for an answer. "Open decisions (decide now)" lists every decide-now item still open. Write `None` in a field that is empty; a Final brief has `None` in both.
+- Size: write one of Small, Medium, or Large (or "Not decided yet"), never the three choices.
+- First version: one numbered item per outcome. Under each, indent its supporting requirements as `- ` lines and end with a `Done when:` line in one plain sentence. Up to 3 outcomes, unless the person chose more.
+- Include only the one PLAN variant that matches the size, and replace the three option lines with the actual plan. A Small checklist starts with the first step. Under PLAN, write the plan items as a numbered list; the Small checklist and Large milestones have at most 5 items, Medium has 3 to 5.
+- Every item in "Later, not now (with when to revisit)" says when to come back to it. Leave the field out for a Small idea when it is empty.
+- Every item in "Still to research" names the plan step that resolves it. Research about deferred features goes under "Later, not now" instead.
 - Leave out "Verified facts / sources" when you checked no facts.
+- "Rejected or replaced (don't bring back)" keeps everything they turned down or changed, so it never returns by mistake. Write `None` when empty.
+
+## Block
 
 ```
 IDEA BRIEF
@@ -15,27 +25,34 @@ The idea (in your words): ...
 Why it matters to you: ...
 Who it is for: ...
 Done looks like: ...
-Requirements (what it must do, include, or achieve, in your words):
+Requirements (what it must do, include, or achieve, each tagged):
 - ...
 Constraints: time ..., deadline ..., money ..., people involved ...
 Size: Small / Medium / Large
 
-First version includes:
+First version includes (up to 3 outcomes unless you chose more, each with its supporting requirements and how you'll know it's done):
 1. ...
 2. ...
 3. ...
 
-Later, not now: ...
+Later, not now (with when to revisit): ...
 
 YOUR FIRST STEP (60 minutes or less): ...
 You will know it is done when: ...
 
 PLAN (one of these, by size)
-- Small: a checklist of the remaining steps to finish, at most 5.
+- Small: a checklist of the steps to finish, at most 5, starting with your first step.
 - Medium: 3 to 5 milestones, each with one line on what "done" means.
 - Large: the milestones for the first version only, at most 5; everything else stays in "Later, not now".
 
+Open decisions (decide now): ...
+Suggestions not yet accepted: ...
 Verified facts / sources (only if you checked any): ...
-Still unknown / to research: ...
+Still to research (first version only, each with the plan step that resolves it): ...
 Assumptions you agreed to: ...
+Rejected or replaced (don't bring back): ...
 ```
+
+## After the first draft
+
+Show only what changed and the next open item. Show the full block again when a major part changes, when the person asks, when they pause, and before Final.
