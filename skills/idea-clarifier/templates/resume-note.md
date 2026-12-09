@@ -8,12 +8,13 @@ Copy the block below exactly. Keep every label as written.
 - Brief status is one of `Draft`, `Final`, `Parked`, or `Dropped`. Use `Final` only when the brief passed the readiness check in SKILL.md. If they stop before that, use `Draft`. Use `Parked` or `Dropped` only when the person chose it.
 - Leave out fields that don't apply. For fields that apply but aren't known or decided, write "Not decided yet". Never fill a field with a guess.
 - Keep the source tags from the brief on "Key requirements": `(you said)`, `(you accepted my suggestion)`, `(checked: source)`, `(later: why, and when to revisit)`.
-- Your own proposals appear only under "Suggestions not yet accepted", each labeled `Suggestion (your call):`. Fields that hold agreed content ("Key requirements", "First version", "First step agreed", "Assumptions agreed") never hold a suggestion.
+- Your own proposals appear only under "Suggestions not yet accepted", each labeled `Suggestion (your call):`. Fields that hold agreed content ("Key requirements", "First version", "First step agreed", "Main risk", "Not doing", "Assumptions agreed") never hold a suggestion.
 - "First step agreed" holds only a step the person accepted, or "Not decided yet". Never record a suggested or rejected first step there.
 - "Plan" marks items `(done)` or `(partly done)` as the person reports them.
 - "Progress so far" holds only what the person told you they did, what it produced, what they found, and what that changed. Never claim progress you can't see.
 - "Open decisions" and "Suggestions not yet accepted" are `None` in a Final note.
 - "Assumptions agreed" holds only assumptions the person explicitly accepted.
+- "Main risk" holds only the risk the person accepted or changed, and "Not doing" only items they chose to leave out. Neither holds a suggestion.
 - "Rejected or replaced" keeps every decision and suggestion they turned down or changed.
 
 ## Block
@@ -29,8 +30,10 @@ Constraints: <time, deadline, money, people>
 Size: <Small / Medium / Large>
 First version: <accepted items>
 Later, not now: <deferred items, with when to revisit>
+Not doing: <items they chose to leave out for good, each with their reason>
 First step agreed: <step the person accepted, or "Not decided yet">
 Plan: <the checklist or milestones from the brief, with items marked done or partly done>
+Main risk: <the risk the person accepted, and how the plan checks it>
 Progress so far: <what they did, what it produced, what they found, and what that changed>
 Open decisions: <decisions still open>
 Suggestions not yet accepted: <your proposals still waiting>

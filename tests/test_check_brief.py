@@ -168,5 +168,42 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
 
 
+class RiskAndNotDoingTests(unittest.TestCase):
+    def test_final_without_main_risk_fails(self):
+        r = run(str(FIXTURES / "bad_final_not_ready.md"))
+        self.assertIn("final brief has no accepted main risk", r.stdout)
+
+    def test_missing_main_risk_label_fails(self):
+        text = "\n".join(l for l in fixture("good_final.md").splitlines() if not l.startswith("Main risk ("))
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("missing label 'Main risk", r.stdout)
+
+    def test_suggested_main_risk_is_fine_in_draft(self):
+        r = run(str(FIXTURES / "good_draft.md"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_not_doing_is_its_own_section(self):
+        # 'Not doing' must not be read as part of 'Later, not now' (which needs a revisit note).
+        r = run(str(FIXTURES / "good_final.md"))
+        self.assertNotIn("should say when to revisit", r.stdout)
+
+    def test_not_doing_with_suggestion_fails(self):
+        text = fixture("good_final.md").replace(
+            "Not doing (and why): paid subscriptions",
+            "Not doing (and why): Suggestion (your call): paid subscriptions",
+        )
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("'Not doing (and why):' may hold only what the person accepted or chose", r.stdout)
+
+    def test_note_main_risk_with_suggestion_fails(self):
+        text = fixture("good_final.md").replace(
+            "Main risk: fewer than half", "Main risk: Suggestion (your call): fewer than half"
+        )
+        r = run("-", stdin=text)
+        self.assertIn("'Main risk:' holds a suggestion", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

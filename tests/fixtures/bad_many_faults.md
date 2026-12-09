@@ -21,6 +21,7 @@ PLAN (one of these, by size)
 - Medium: 3 to 5 milestones, each with one line on what "done" means.
 - Large: the milestones for the first version only, at most 5; everything else stays in "Later, not now".
 
+Main risk (what could stop the first version, and how the plan checks it): None found (you said)
 Open decisions (decide now): None
 Suggestions not yet accepted: None
 Still to research (first version only, each with the plan step that resolves it): market size

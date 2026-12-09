@@ -26,6 +26,7 @@ PLAN
 5. b
 6. c
 
+Main risk (what could stop the first version, and how the plan checks it): None found (you said)
 Open decisions (decide now): None
 Suggestions not yet accepted: None
 Still to research (first version only, each with the plan step that resolves it): None

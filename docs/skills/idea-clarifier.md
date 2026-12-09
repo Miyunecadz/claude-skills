@@ -12,6 +12,9 @@ By the end of a first session you have:
 - the decisions that shape your first version, made by you, with help where you were unsure,
 - a size for the idea (Small, Medium, or Large) and a plan that matches it,
 - a first version of at most 3 outcomes, each with what it needs and how you'll know it's done, with everything else kept on a "Later, not now" list,
+- a short "Not doing" list for anything you decided to leave out for good, with your reason,
+- the assumptions your first version depends on, each either accepted by you or checked by a plan step,
+- the main risk to your first version, said plainly, with how the plan checks it,
 - one first step that takes 60 minutes or less and that you can start today or in your next work session,
 - an Idea Brief (the full plan) and a Resume Note (a short summary to paste into your next chat).
 
@@ -30,7 +33,7 @@ You can also describe a vague idea in a normal message. Claude starts the skill 
 3. It shows a draft brief by its third reply, with three lines on top: what is decided, what needs your attention now, and what can wait. You correct what is wrong instead of confirming every piece.
 4. It keeps clarifying after the draft, at most 2 questions a reply, and shows only what changed.
 5. When you are unsure about a decision, it explains the choice, gives 2 or 3 options with their benefit and drawback, and recommends one. You decide.
-6. The brief becomes Final only after a readiness check: no open decisions, no suggestions waiting, the parts fit together and fit your time and money, and you accepted the first step and the brief.
+6. The brief becomes Final only after a readiness check: no open decisions, no suggestions waiting, an accepted main risk, the parts fit together and fit your time and money, and you accepted the first step and the brief.
 
 If it gets to be too much, say so. It keeps only the most important decision, offers safe defaults for the rest, and offers to pause.
 

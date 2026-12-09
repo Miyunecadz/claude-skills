@@ -35,6 +35,7 @@ PLAN
 3. Try the paper sketch at the counter for one day
 4. Sketch the closing-time totals on paper
 
+Main risk (what could stop the first version, and how the plan checks it): Suggestion (your call): the record only helps if a sale is entered every day; plan step 1 checks whether that fits your morning.
 Open decisions (decide now): whether it must work on a phone
 Suggestions not yet accepted: Small size; the two first-version outcomes; the first step
 Still to research (first version only, each with the plan step that resolves it): None
