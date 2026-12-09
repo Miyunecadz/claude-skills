@@ -60,7 +60,7 @@ Prices, free-plan limits, and what a service can do are checked with a search to
 
 ## The spec checker
 
-Before showing a full spec, the skill runs `scripts/check_spec.py`. It checks the status, the section headings, at least one story, criterion, and edge case per item, unique IDs, Given/when/then wording, no code blocks, and, for a Final spec, no open decisions, suggestions, or "Not decided yet". You can run it yourself:
+Before showing a full spec, the skill runs `scripts/check_spec.py`. It checks the status, the section headings, at least one story, criterion, and edge case per item, a source tag on every story and edge case, unique IDs, Given/when/then wording, no code blocks, and, for a Final spec, no open decisions, suggestions, or "Not decided yet". You can run it yourself:
 
 ```bash
 python3 skills/brief-to-spec/scripts/check_spec.py SPEC.md

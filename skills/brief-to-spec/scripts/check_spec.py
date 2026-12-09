@@ -193,6 +193,8 @@ def check_items(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report)
             elif kind == "E":
                 if ":" not in body:
                     rep.warn(f"{ident}: write edge cases as '<situation>: <expected behaviour>'")
+                if not has_tag(body) and "Unknown:" not in body:
+                    rep.error(f"{ident}: edge case has no source tag")
         names = {"S": "user story", "AC": "acceptance criterion", "E": "edge case"}
         for kind, count in counts.items():
             if count == 0:

@@ -133,7 +133,7 @@ If a SPEC.md exists or is pasted, read it and continue from its status. For a Dr
    SPEC
    ```
 
-   If the spec is already saved, pass the file path instead of `-`. It checks the mechanical rules: status, section headings, at least one story, criterion, and edge case for each F item, unique IDs, Given/when/then wording, no code blocks, and, for a Final spec, no suggestions, no open decisions, and no "Not decided yet". Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
+   If the spec is already saved, pass the file path instead of `-`. It checks the mechanical rules: status, section headings, at least one story, criterion, and edge case for each F item, a source tag on every story and edge case, unique IDs, Given/when/then wording, no code blocks, and, for a Final spec, no suggestions, no open decisions, and no "Not decided yet". Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
 
 2. Then check by hand, because the script can't judge meaning:
 

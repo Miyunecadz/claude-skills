@@ -133,6 +133,21 @@ class StructureTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("S2.1: story has no source tag", r.stdout)
 
+    def test_edge_case_without_tag_fails(self):
+        text = good().replace('says "No orders for today". (you accepted my suggestion)', 'says "No orders for today".')
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("E2.1: edge case has no source tag", r.stdout)
+
+    def test_edge_case_marked_unknown_passes_in_draft(self):
+        text = as_draft(good()).replace(
+            "- E2.1 No orders today:",
+            "- E2.2 No internet: Unknown: whether it must work offline. Asked as an open decision.\n- E2.1 No orders today:",
+        )
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("E2.2: edge case has no source tag", r.stdout)
+
     def test_missing_done_when_fails(self):
         text = good().replace('Covers brief "Done when": each morning', "Covers each morning")
         r = run("-", stdin=text)
