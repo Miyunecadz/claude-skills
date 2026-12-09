@@ -79,6 +79,7 @@ Columns:
 | R-RULE-6c | Short answers are complete | SKILL.md | Treat short answers ("me", "track expenses") as complete | verbatim |
 | R-RULE-6d | One term, one question per item | SKILL.md | never put two questions in one numbered item | verbatim |
 | R-RULE-7 | No judgment or empty praise | SKILL.md | Don't call the idea "amazing" or "great". | verbatim |
+| R-RULE-7b | Say what could stop it, plainly and once | SKILL.md | say it once and plainly, with the reason taken from what they told you | verbatim |
 | R-RULE-8 | Help them decide | SKILL.md | Never present your recommendation as their decision. | verbatim |
 | R-RULE-9 | Match their field | SKILL.md | For other fields, ask what "a first version" means to them. | verbatim |
 | R-RULE-10 | Reply in their language | SKILL.md | Reply in the language the person writes in. | verbatim |
@@ -119,7 +120,7 @@ Columns:
 | R-PACE-10 | Pace rules win | SKILL.md | If these rules conflict with the steps below, follow these rules. | verbatim |
 | R-FLOW-1 | One continuous conversation | SKILL.md | the person should feel one continuous conversation | verbatim |
 | R-FLOW-2 | Pause any time | SKILL.md | The person can pause at any time. | verbatim |
-| R-S0-1 | Validate core fields | SKILL.md | If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, or plan) | verbatim |
+| R-S0-1 | Validate core fields | SKILL.md | If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, main risk, or plan) | verbatim |
 | R-S0-1b | Final needs step and no open decisions | SKILL.md | A Final note must also have an agreed first step and no open decisions | verbatim |
 | R-S0-1-K | Final note core fields checked | scripts/check_brief.py | Final note is missing core field | script |
 | R-S0-2 | Final goes to Step 6 | SKILL.md | If a complete note has "Brief status: Final", go to Step 6. | verbatim |
@@ -140,6 +141,8 @@ Columns:
 | R-S1-6 | Match reply size | SKILL.md | Match the size of this reply to what they gave you. | verbatim |
 | R-S1-7 | Check question | SKILL.md | Ask one check question: "Is this right? Correct anything I missed." | verbatim |
 | R-S1-8 | At most 3 more questions | SKILL.md | so add at most 3 numbered questions from Step 2 | verbatim |
+| R-S1-A1 | Worked first-reply example | references/example.md | # Example: a first message and the first reply | adapted |
+| R-S1-A1b | Example is read before the first reply | SKILL.md | read `${CLAUDE_SKILL_DIR}/references/example.md` before your first reply | adapted |
 | R-S2-1 | Why | SKILL.md | Why they want to pursue the idea. | verbatim |
 | R-S2-2 | Who, with group conflicts | SKILL.md | ask what each group needs to do and see, and point out where their needs conflict | verbatim |
 | R-S2-3 | Done in one sentence | SKILL.md | What "done" looks like, in one sentence they agree with. | verbatim |
@@ -159,6 +162,10 @@ Columns:
 | R-S3-5b | More than 3: guided decision | SKILL.md | If the goal truly needs more than 3, say so and use Guided decisions | verbatim |
 | R-S3-5c | Later is not deleted | SKILL.md | Tell them "later" doesn't mean deleted. | verbatim |
 | R-S3-5d | Small may omit Later | SKILL.md | leave out the "Later" list if it's empty | verbatim |
+| R-S3-5e | Not doing list, only the person's own exclusions | SKILL.md | Not doing: anything the person decided to leave out for good, each with their reason. | verbatim |
+| R-S3-6 | Surface the assumptions the first version depends on | SKILL.md | Find the assumptions the first version depends on | verbatim |
+| R-S3-6b | Assumption accepted or checked by a plan step | SKILL.md | One they want to check goes under "Still to research" with how a plan step will check it | verbatim |
+| R-S3-7 | Name the main risk as a suggestion | SKILL.md | 7. Name the main risk: the one thing most likely to stop the first version from reaching the goal | verbatim |
 | R-S4-1 | 60 minutes or less | SKILL.md | take 60 minutes or less, | verbatim |
 | R-S4-2 | Visible result | SKILL.md | produce something they can see or show | verbatim |
 | R-S4-3 | Start today or next session | SKILL.md | be possible to start today or in their next work session, with what they already have, | verbatim |
@@ -171,6 +178,7 @@ Columns:
 | R-S4-9-K | Final without step is an error | scripts/check_brief.py | final brief has no agreed first step | script |
 | R-S4-10 | Unknown fact first | SKILL.md | make finding that fact the first step | verbatim |
 | R-S4-11 | Paper try-out | SKILL.md | make a quick paper try-out the first step instead of asking more | verbatim |
+| R-S4-12 | First step checks the riskiest assumption | SKILL.md | prefer a first step that checks it before any bigger effort | verbatim |
 | R-S5-1 | Three status lines above draft | SKILL.md | Above it, write three short lines: what is decided, what needs their attention now, and what can wait. | verbatim |
 | R-S5-2 | Partial correction doesn't accept the rest | SKILL.md | a correction does not accept the other proposals | verbatim |
 | R-S5-3 | Only the matching plan | SKILL.md | Include only the plan section that matches the size. | verbatim |
@@ -183,6 +191,8 @@ Columns:
 | R-S5-5c | Brief template: research tied to plan | templates/idea-brief.md | Still to research (first version only, each with the plan step that resolves it): ... | verbatim |
 | R-S5-5d | Brief template: rejected | templates/idea-brief.md | Rejected or replaced (don't bring back): ... | verbatim |
 | R-S5-5e | Brief template: Small plan | templates/idea-brief.md | - Small: a checklist of the steps to finish, at most 5, starting with your first step. | verbatim |
+| R-S5-5f | Brief template: main risk | templates/idea-brief.md | Main risk (what could stop the first version, and how the plan checks it): ... | verbatim |
+| R-S5-5g | Brief template: not doing | templates/idea-brief.md | Not doing (and why): ... | verbatim |
 | R-S5-5-K | Brief labels checked | scripts/check_brief.py | BRIEF_REQUIRED = [ | script |
 | R-S5-5-A | Templates read from files | SKILL.md | Read `${CLAUDE_SKILL_DIR}/templates/idea-brief.md` before writing the first brief | adapted |
 | R-S5-6 | Never guess a field | SKILL.md | Never fill it with a guess. | verbatim |
@@ -196,6 +206,8 @@ Columns:
 | R-S5-RC-5-K | Later items say when to revisit | scripts/check_brief.py | should say when to revisit them | script |
 | R-S5-RC-6 | Readiness: agreed step | SKILL.md | If the person wants to stop without one, the brief stays DRAFT | verbatim |
 | R-S5-RC-7 | Readiness: summary and acceptance | SKILL.md | and they accepted the brief. | verbatim |
+| R-S5-RC-10 | Readiness: main risk accepted and covered | SKILL.md | "Main risk" is accepted, changed by them, or "None found", and any check it names is covered by a plan step. | verbatim |
+| R-S5-RC-10-K | Final without an accepted main risk is an error | scripts/check_brief.py | final brief has no accepted main risk | script |
 | R-S5-RC-8 | Final is earned | SKILL.md | Never mark the brief Final just because you produced it or found a first step. | verbatim |
 | R-S5-RC-8-K | Draft mark matches status | scripts/check_brief.py | says Final but the brief is still marked DRAFT | script |
 | R-S5-RC-9 | Research stays listed | SKILL.md | open research stays listed | verbatim |
@@ -206,6 +218,8 @@ Columns:
 | R-S5-RN-3a | Note template: statuses | templates/resume-note.md | Brief status: <Draft / Final / Parked / Dropped> | verbatim |
 | R-S5-RN-3b | Note template: progress | templates/resume-note.md | Progress so far: <what they did, what it produced, what they found, and what that changed> | verbatim |
 | R-S5-RN-3c | Note template: rejected | templates/resume-note.md | Rejected or replaced: <decisions and suggestions they turned down or changed> | verbatim |
+| R-S5-RN-3d | Note template: main risk | templates/resume-note.md | Main risk: <the risk the person accepted, and how the plan checks it> | verbatim |
+| R-S5-RN-3e | Note template: not doing | templates/resume-note.md | Not doing: <items they chose to leave out for good, each with their reason> | verbatim |
 | R-S5-RN-3-K | Status values checked | scripts/check_brief.py | STATUSES = ("Draft", "Final", "Parked", "Dropped") | script |
 | R-S5-RN-4 | Leave out fields that don't apply | SKILL.md | In the Resume Note, leave out fields that don't apply | verbatim |
 | R-S6-0-A | Step 6 lives in a reference file | SKILL.md | Read `${CLAUDE_SKILL_DIR}/references/check-in.md` and follow it. | adapted |
@@ -230,6 +244,7 @@ Columns:
 | R-CHK-8 | No invented progress | SKILL.md | any progress the person reported is under "Progress so far" | verbatim |
 | R-CHK-9 | Rejected stays rejected | SKILL.md | Suggestions they rejected appear only under "Rejected or replaced" | verbatim |
 | R-CHK-10 | Final passed readiness | SKILL.md | - [ ] If marked Final, every readiness check passed. | verbatim |
+| R-CHK-12 | Not doing and main risk checked | SKILL.md | "Not doing" holds only items the person chose to leave out, and "Main risk" is stated plainly | verbatim |
 | R-CHK-11 | Fix or ask | SKILL.md | If a check fails, fix it or ask the person before sending. | verbatim |
 | R-CHK-A | Mechanical pre-send check | SKILL.md | python3 "${CLAUDE_SKILL_DIR}/scripts/check_brief.py" - | adapted |
 | R-SC-1 | Skip the questions | SKILL.md | They want to skip the questions ("just tell me what to do"). | verbatim |
@@ -272,6 +287,7 @@ Columns:
 | R-RULE-10-A | Labels and tags stay in English. | The checker and later sessions match labels exactly (R-WRITE-10). |
 | R-PACE-1-A | Count replies from the reply where the skill started. | The skill may start mid-session after unrelated replies. |
 | R-S0-A1, R-S0-A2 | Read a file path argument, or `IDEA_BRIEF.md` when nothing else is given. | Claude Code skills take arguments and can read the saved brief. |
+| R-S1-A1, R-S1-A1b | A worked first-reply example lives in `references/example.md` and is read before the first reply. | Calibrates length, labels, and question count; kept out of SKILL.md to stay short. The source has no example file. |
 | R-S0-A3 | Map notes written by the earlier skill version, treated as Draft. | Existing users have v1 notes; their content is kept and re-confirmed. |
 | R-S5-5-A | Templates live in `templates/` and are read before first use. | Keeps SKILL.md under the 500-line limit in `docs/authoring-skills.md`. The template blocks themselves are verbatim. |
 | R-S6-0-A, R-S6-4-A | Step 6 lives in `references/check-in.md`. | Only needed when a Final note is present, so it loads on demand. Every rule is kept. |

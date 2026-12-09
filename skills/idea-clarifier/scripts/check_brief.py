@@ -36,9 +36,11 @@ B_CONSTRAINTS = "Constraints:"
 B_SIZE = "Size:"
 B_FIRST = "First version includes (up to 3 outcomes unless you chose more, each with its supporting requirements and how you'll know it's done):"
 B_LATER = "Later, not now (with when to revisit):"
+B_NOTDOING = "Not doing (and why):"
 B_STEP = "YOUR FIRST STEP (60 minutes or less):"
 B_STEP_DONE = "You will know it is done when:"
 B_PLAN = "PLAN"
+B_RISK = "Main risk (what could stop the first version, and how the plan checks it):"
 B_OPEN = "Open decisions (decide now):"
 B_PENDING = "Suggestions not yet accepted:"
 B_VERIFIED = "Verified facts / sources (only if you checked any):"
@@ -48,9 +50,9 @@ B_REJECTED = "Rejected or replaced (don't bring back):"
 
 BRIEF_REQUIRED = [
     B_IDEA, B_WHY, B_WHO, B_DONE, B_REQS, B_CONSTRAINTS, B_SIZE, B_FIRST,
-    B_STEP, B_STEP_DONE, B_PLAN, B_OPEN, B_PENDING, B_RESEARCH, B_ASSUME, B_REJECTED,
+    B_STEP, B_STEP_DONE, B_PLAN, B_RISK, B_OPEN, B_PENDING, B_RESEARCH, B_ASSUME, B_REJECTED,
 ]
-BRIEF_OPTIONAL = [B_LATER, B_VERIFIED]
+BRIEF_OPTIONAL = [B_LATER, B_NOTDOING, B_VERIFIED]
 BRIEF_LABELS = BRIEF_REQUIRED + BRIEF_OPTIONAL + ["RESUME NOTE"]
 
 # Labels from the earlier version of the templates. The skill maps them on read
@@ -74,8 +76,10 @@ N_CONSTRAINTS = "Constraints:"
 N_SIZE = "Size:"
 N_FIRST = "First version:"
 N_LATER = "Later, not now:"
+N_NOTDOING = "Not doing:"
 N_STEP = "First step agreed:"
 N_PLAN = "Plan:"
+N_RISK = "Main risk:"
 N_PROGRESS = "Progress so far:"
 N_OPEN = "Open decisions:"
 N_PENDING = "Suggestions not yet accepted:"
@@ -87,10 +91,10 @@ N_DATE = "Date of this note:"
 
 NOTE_REQUIRED = [N_STATUS, N_IDEA, N_GOAL, N_STEP, N_DATE]
 # Step 0: core fields a complete (Final) note must hold.
-NOTE_CORE = [N_WHO, N_REQS, N_SIZE, N_FIRST, N_PLAN]
+NOTE_CORE = [N_WHO, N_REQS, N_SIZE, N_FIRST, N_RISK, N_PLAN]
 NOTE_LABELS = [
     N_STATUS, N_IDEA, N_GOAL, N_WHO, N_REQS, N_CONSTRAINTS, N_SIZE, N_FIRST, N_LATER,
-    N_STEP, N_PLAN, N_PROGRESS, N_OPEN, N_PENDING, N_RESEARCH, N_VERIFIED, N_ASSUME,
+    N_NOTDOING, N_STEP, N_PLAN, N_RISK, N_PROGRESS, N_OPEN, N_PENDING, N_RESEARCH, N_VERIFIED, N_ASSUME,
     N_REJECTED, N_DATE,
 ] + list(LEGACY)
 BRIEF_LABELS += list(LEGACY)
@@ -241,6 +245,11 @@ def check_brief(lines: list[str], start: int, end: int, status: str | None, rep:
         i = find_line(lines, B_STEP, start, end)
         if i >= 0 and (is_not_decided(value_of(lines[i], B_STEP)) or not value_of(lines[i], B_STEP)):
             rep.error("Idea Brief: final brief has no agreed first step; it stays DRAFT until a step is agreed")
+        i = find_line(lines, B_RISK, start, end)
+        if i >= 0:
+            risk = section_text(lines, i, end, B_RISK, BRIEF_LABELS)
+            if not risk or is_not_decided(risk):
+                rep.error("Idea Brief: final brief has no accepted main risk; write the risk they accepted or 'None found' (readiness check)")
 
     size_i = find_line(lines, B_SIZE, start, end)
     size_val = ""
@@ -292,12 +301,12 @@ def check_brief(lines: list[str], start: int, end: int, status: str | None, rep:
         if size_val.lower().startswith("medium") and 0 < n < 3:
             rep.warn(f"Idea Brief: Medium size has 3 to 5 milestones (found {n})")
 
-    for label in (B_ASSUME,):
+    for label in (B_ASSUME, B_NOTDOING):
         i = find_line(lines, label, start, end)
         if i >= 0:
             val = section_text(lines, i, end, label, BRIEF_LABELS)
             if SUGGESTION in val or "Unknown:" in val:
-                rep.error(f"line {i + 1}: '{label}' may hold only assumptions the person accepted")
+                rep.error(f"line {i + 1}: '{label}' may hold only what the person accepted or chose")
 
     i = find_line(lines, B_REJECTED, start, end)
     if i >= 0 and SUGGESTION in section_text(lines, i, end, B_REJECTED, BRIEF_LABELS):
@@ -341,6 +350,9 @@ def check_note(lines: list[str], start: int, end: int, rep: Report) -> str | Non
                 rep.error(f"Resume Note: Final note is missing core field '{label}'")
         if step is not None and is_not_decided(step):
             rep.error("Resume Note: Final note has no agreed first step; set Brief status to 'Draft'")
+        risk = val(N_RISK)
+        if risk is not None and (not risk or is_not_decided(risk)):
+            rep.error("Resume Note: Final note has no accepted main risk; write the accepted risk or 'None found', or set Brief status to 'Draft'")
         for label, name in ((N_OPEN, "Open decisions"), (N_PENDING, "Suggestions not yet accepted")):
             v = val(label)
             if v is not None and not is_empty(v):
@@ -351,7 +363,7 @@ def check_note(lines: list[str], start: int, end: int, rep: Report) -> str | Non
         rep.error("Resume Note: 'Assumptions agreed' may hold only assumptions the person accepted")
 
     # These fields hold only agreed content by definition of the template.
-    for label in (N_REQS, N_FIRST):
+    for label in (N_REQS, N_FIRST, N_RISK, N_NOTDOING):
         v = val(label)
         if v is not None and SUGGESTION in v:
             rep.error(f"Resume Note: '{label}' holds a suggestion; it may hold only agreed items")

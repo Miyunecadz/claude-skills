@@ -12,7 +12,9 @@ Copy the block below exactly. Keep every label as written. Fill in only what the
 - First version: one numbered item per outcome. Under each, indent its supporting requirements as `- ` lines and end with a `Done when:` line in one plain sentence. Up to 3 outcomes, unless the person chose more.
 - Include only the one PLAN variant that matches the size, and replace the three option lines with the actual plan. A Small checklist starts with the first step. Under PLAN, write the plan items as a numbered list; the Small checklist and Large milestones have at most 5 items, Medium has 3 to 5.
 - Every item in "Later, not now (with when to revisit)" says when to come back to it. Leave the field out for a Small idea when it is empty.
-- Every item in "Still to research" names the plan step that resolves it. Research about deferred features goes under "Later, not now" instead.
+- "Not doing (and why)" lists only items the person chose to leave out for good, each with their reason. Leave the field out when it is empty.
+- "Main risk" holds one risk in one or two plain sentences, with how the plan checks or reduces it. While it is your proposal it carries `Suggestion (your call):`; once accepted, tag it `(you accepted my suggestion)`, or `(you said)` if they changed it. If there is no real risk, write `None found` with its tag. A Final brief needs it filled and accepted.
+- Every item in "Still to research" names the plan step that resolves it. An assumption the person wants to check goes here too, with how that step checks it. Research about deferred features goes under "Later, not now" instead.
 - Leave out "Verified facts / sources" when you checked no facts.
 - "Rejected or replaced (don't bring back)" keeps everything they turned down or changed, so it never returns by mistake. Write `None` when empty.
 
@@ -36,6 +38,7 @@ First version includes (up to 3 outcomes unless you chose more, each with its su
 3. ...
 
 Later, not now (with when to revisit): ...
+Not doing (and why): ...
 
 YOUR FIRST STEP (60 minutes or less): ...
 You will know it is done when: ...
@@ -44,6 +47,8 @@ PLAN (one of these, by size)
 - Small: a checklist of the steps to finish, at most 5, starting with your first step.
 - Medium: 3 to 5 milestones, each with one line on what "done" means.
 - Large: the milestones for the first version only, at most 5; everything else stays in "Later, not now".
+
+Main risk (what could stop the first version, and how the plan checks it): ...
 
 Open decisions (decide now): ...
 Suggestions not yet accepted: ...

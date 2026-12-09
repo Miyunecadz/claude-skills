@@ -22,6 +22,7 @@ PLAN
 1. Write the item list
 2. Sketch the sale screen on paper
 
+Main risk (what could stop the first version, and how the plan checks it): Not decided yet
 Open decisions (decide now): whether it must work on a phone
 Suggestions not yet accepted: Small size
 Still to research (first version only, each with the plan step that resolves it): None
