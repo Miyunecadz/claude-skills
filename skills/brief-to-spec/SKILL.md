@@ -1,6 +1,6 @@
 ---
 name: brief-to-spec
-description: Requirements writer that turns a Final Idea Brief (from idea-clarifier, or any short brief with a goal, users, and a first version) into SPEC.md, with user stories and flows, testable acceptance criteria and edge cases for each first-version item, and out of scope taken from "Later, not now". This is where how it will be built gets decided with the person (who builds it, platform, data, integrations, stack, hosting and costs), still with no code. Use it when someone has a finished brief or Resume Note and asks for a spec, requirements, PRD, user stories, acceptance criteria, or what comes next before building, or wants to pick the tech stack for a planned idea, even if they never say "spec". Not for a vague idea with no brief yet (use idea-clarifier), writing or reviewing code, splitting an existing spec into tasks, or architecture of an existing codebase.
+description: Requirements writer that turns a Final Idea Brief (from idea-clarifier, or any short brief with a goal, users, and a first version) into SPEC.md, with user stories and flows, testable acceptance criteria and edge cases for each first-version item, and out of scope taken from "Later, not now". This is where how it will be built gets decided with the person (who builds it, platform, data, integrations, stack, hosting and costs), still with no code. Use it when someone has a finished brief or Resume Note and asks for a spec, requirements, PRD, user stories, acceptance criteria, or what comes next before building, or wants all the build choices for a planned idea decided as part of a spec, even if they never say "spec". Not for a vague idea with no brief yet (use idea-clarifier), a deep comparison of options for one build choice such as hosting or a database (use tech-picker), writing or reviewing code, splitting an existing spec into tasks, or architecture of an existing codebase.
 ---
 
 # Brief to Spec
@@ -45,7 +45,7 @@ Find the brief:
 
 - If the invocation input is a file path, read it. If it can't be read, say so and ask the person to paste the brief or Resume Note.
 - If the person pasted an IDEA BRIEF or RESUME NOTE, use it.
-- If they pasted nothing, look for `IDEA_BRIEF.md` in the current directory. If there is a `SPEC.md` already, read it too and continue from it (Step 5 explains updates).
+- If they pasted nothing, look for `IDEA_BRIEF.md` in the current directory. If there is a `SPEC.md` already, read it too and continue from it (Step 5 explains updates). If there is a `decisions/` folder, read its records too (see Step 2).
 - If there is no brief at all and the person only describes an idea, say that a spec needs a settled goal and first version first. If the idea-clarifier skill is available, suggest it. If they already know their goal, users, and first-version items, they can state them in a few lines and you continue with those as the brief.
 
 Check the brief's status before anything else:
@@ -82,6 +82,10 @@ For each decision the person is unsure about, use guided decisions:
 4. Record their choice as theirs. If they don't choose, it stays in "Open decisions".
 
 For small, easily reversed choices, give one suggested default with a one-line reason, and group several so they can accept them in one answer. If the person says "just pick" or "use your defaults", pick for every open decision using the rules above, list the picks together as suggestions, and ask them to approve the set.
+
+Decision records from the tech-picker skill live in `decisions/`. A record with `Decision status: Decided` is a choice the person already made: copy its "For SPEC.md" line into the matching field, keep its tag, and don't ask that question again. A `Proposed` record is a suggestion not yet accepted; treat its choice as `Suggestion (your call):`. If a newer record says it replaces an older one, use the newer one.
+
+If one choice is hard for the person (several options look similar, money is tight, or the answer depends on current prices, free-plan limits, or what their devices can build) and the tech-picker skill is available, offer it for that one choice: it compares 2 or 3 options with checked facts and writes a record you can read back. Carry on with the other decisions meanwhile.
 
 If the person brings technical preferences of their own, use them unless they conflict with the brief; if they do, point out the conflict once.
 
