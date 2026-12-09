@@ -28,6 +28,7 @@ To update later: `/plugin marketplace update miyunecadz-skills`. What changed in
 | Skill | What it does | Start it with |
 |---|---|---|
 | [idea-clarifier](docs/skills/idea-clarifier.md) | Turns a vague idea into a goal in your own words, a plan sized to the idea, and one first step of 60 minutes or less. Plans only; never builds. | `/miyunecadz-skills:idea-clarifier <your idea>` |
+| [brief-to-spec](docs/skills/brief-to-spec.md) | Turns a finished Idea Brief into `SPEC.md`: user stories, acceptance criteria, edge cases, out of scope, and the build decisions (platform, stack, data, integrations). Specifies only; never builds. | `/miyunecadz-skills:brief-to-spec IDEA_BRIEF.md` |
 
 ## Contributing
 
