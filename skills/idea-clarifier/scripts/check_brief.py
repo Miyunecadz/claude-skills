@@ -91,7 +91,7 @@ N_DATE = "Date of this note:"
 
 NOTE_REQUIRED = [N_STATUS, N_IDEA, N_GOAL, N_STEP, N_DATE]
 # Step 0: core fields a complete (Final) note must hold.
-NOTE_CORE = [N_WHO, N_REQS, N_SIZE, N_FIRST, N_PLAN]
+NOTE_CORE = [N_WHO, N_REQS, N_SIZE, N_FIRST, N_RISK, N_PLAN]
 NOTE_LABELS = [
     N_STATUS, N_IDEA, N_GOAL, N_WHO, N_REQS, N_CONSTRAINTS, N_SIZE, N_FIRST, N_LATER,
     N_NOTDOING, N_STEP, N_PLAN, N_RISK, N_PROGRESS, N_OPEN, N_PENDING, N_RESEARCH, N_VERIFIED, N_ASSUME,
@@ -350,6 +350,9 @@ def check_note(lines: list[str], start: int, end: int, rep: Report) -> str | Non
                 rep.error(f"Resume Note: Final note is missing core field '{label}'")
         if step is not None and is_not_decided(step):
             rep.error("Resume Note: Final note has no agreed first step; set Brief status to 'Draft'")
+        risk = val(N_RISK)
+        if risk is not None and (not risk or is_not_decided(risk)):
+            rep.error("Resume Note: Final note has no accepted main risk; write the accepted risk or 'None found', or set Brief status to 'Draft'")
         for label, name in ((N_OPEN, "Open decisions"), (N_PENDING, "Suggestions not yet accepted")):
             v = val(label)
             if v is not None and not is_empty(v):

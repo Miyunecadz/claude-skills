@@ -121,7 +121,7 @@ The steps are for you; the person should feel one continuous conversation. Menti
 <!-- R-S0 -->
 ### Step 0: Check for a Resume Note
 
-- If you can see a Resume Note (pasted, or in a file you can read), check it first. If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, or plan), or its fields contradict each other, keep what is there, list only the gaps that block progress, and ask the person to fill them or paste the full note. Until then, treat it as a Draft. "Not decided yet" counts as filled in a Draft note. A Final note must also have an agreed first step and no open decisions; if it doesn't, treat it as a Draft.
+- If you can see a Resume Note (pasted, or in a file you can read), check it first. If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, main risk, or plan), or its fields contradict each other, keep what is there, list only the gaps that block progress, and ask the person to fill them or paste the full note. Until then, treat it as a Draft. "Not decided yet" counts as filled in a Draft note. A Final note must also have an agreed first step and no open decisions; if it doesn't, treat it as a Draft.
 - If a complete note has "Brief status: Final", go to Step 6.
 - If its Brief status is "Draft", continue the unfinished planning: go over its open decisions, suggestions not yet accepted, research items, and the first step if it isn't agreed yet, then continue clarifying from where it stopped.
 - If it has no Brief status, ask once whether the plan was finished, then follow the matching rule above.

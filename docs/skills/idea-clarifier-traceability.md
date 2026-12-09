@@ -120,7 +120,7 @@ Columns:
 | R-PACE-10 | Pace rules win | SKILL.md | If these rules conflict with the steps below, follow these rules. | verbatim |
 | R-FLOW-1 | One continuous conversation | SKILL.md | the person should feel one continuous conversation | verbatim |
 | R-FLOW-2 | Pause any time | SKILL.md | The person can pause at any time. | verbatim |
-| R-S0-1 | Validate core fields | SKILL.md | If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, or plan) | verbatim |
+| R-S0-1 | Validate core fields | SKILL.md | If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, main risk, or plan) | verbatim |
 | R-S0-1b | Final needs step and no open decisions | SKILL.md | A Final note must also have an agreed first step and no open decisions | verbatim |
 | R-S0-1-K | Final note core fields checked | scripts/check_brief.py | Final note is missing core field | script |
 | R-S0-2 | Final goes to Step 6 | SKILL.md | If a complete note has "Brief status: Final", go to Step 6. | verbatim |

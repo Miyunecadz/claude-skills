@@ -14,7 +14,7 @@ Copy the block below exactly. Keep every label as written.
 - "Progress so far" holds only what the person told you they did, what it produced, what they found, and what that changed. Never claim progress you can't see.
 - "Open decisions" and "Suggestions not yet accepted" are `None` in a Final note.
 - "Assumptions agreed" holds only assumptions the person explicitly accepted.
-- "Main risk" holds only the risk the person accepted or changed, and "Not doing" only items they chose to leave out. Neither holds a suggestion.
+- "Main risk" holds only the risk the person accepted or changed, and "Not doing" only items they chose to leave out. Neither holds a suggestion. A Final note always includes "Main risk": the accepted risk or `None found`.
 - "Rejected or replaced" keeps every decision and suggestion they turned down or changed.
 
 ## Block

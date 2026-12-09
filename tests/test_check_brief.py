@@ -204,6 +204,20 @@ class RiskAndNotDoingTests(unittest.TestCase):
         r = run("-", stdin=text)
         self.assertIn("'Main risk:' holds a suggestion", r.stdout)
 
+    def test_final_note_without_main_risk_fails(self):
+        note = fixture("good_final.md").split("```")[3]
+        text = "\n".join(l for l in note.splitlines() if not l.startswith("Main risk:"))
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Final note is missing core field 'Main risk:'", r.stdout)
+
+    def test_final_note_with_undecided_main_risk_fails(self):
+        note = fixture("good_final.md").split("```")[3]
+        lines = [("Main risk: Not decided yet" if l.startswith("Main risk:") else l) for l in note.splitlines()]
+        r = run("-", stdin="\n".join(lines))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("Final note has no accepted main risk", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
