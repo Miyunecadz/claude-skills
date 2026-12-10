@@ -249,7 +249,7 @@ def covered_ids(tasks: list[Task]) -> dict[str, list[str]]:
     return out
 
 
-def check_coverage_section(lines: list[str], secs: dict[str, tuple[int, int]], tasks: list[Task], rep: Report) -> None:
+def check_coverage_section(lines: list[str], secs: dict[str, tuple[int, int]], tasks: list[Task], status: str | None, rep: Report) -> None:
     if "Coverage" not in secs:
         return
     s, e = secs["Coverage"]
@@ -272,7 +272,12 @@ def check_coverage_section(lines: list[str], secs: dict[str, tuple[int, int]], t
                 rep.warn(f"Coverage: {ref} names {tid}, but {tid}'s 'Covers:' does not list {ref}")
     for ref in actual:
         if ref.startswith(("AC", "E")) and ref not in listed:
-            rep.warn(f"Coverage: {ref} is covered by {', '.join(actual[ref])} but missing from '## Coverage'")
+            msg = f"Coverage: {ref} is covered by {', '.join(actual[ref])} but missing from '## Coverage'"
+            # A Final list needs a complete coverage index (readiness check); a Draft may still be filling it in.
+            if status == "Final":
+                rep.error(msg)
+            else:
+                rep.warn(msg)
 
 
 def read_spec(path: str, rep: Report) -> tuple[str | None, list[str]] | None:
@@ -385,7 +390,7 @@ def main(argv: list[str]) -> int:
     check_sections(lines, secs, rep)
     tasks = parse_tasks(lines, secs, rep)
     check_tasks(tasks, rep)
-    check_coverage_section(lines, secs, tasks, rep)
+    check_coverage_section(lines, secs, tasks, status, rep)
     if spec is not None:
         check_against_spec(tasks, spec[0], spec[1], status, rep)
     if status == "Final":

@@ -188,6 +188,18 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("WARN: Coverage: AC2.2 names T9", r.stdout)
 
+    def test_missing_coverage_row_fails_in_final(self):
+        text = good().replace("- AC2.2: T10\n", "")
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ERROR: Coverage: AC2.2 is covered by T10 but missing from '## Coverage'", r.stdout)
+
+    def test_missing_coverage_row_warns_in_draft(self):
+        text = as_draft(good()).replace("- AC2.2: T10\n", "")
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("WARN: Coverage: AC2.2 is covered by T10 but missing from '## Coverage'", r.stdout)
+
     def test_final_with_draft_spec_fails(self):
         spec = SPEC.read_text(encoding="utf-8").replace("Spec status: Final", "Spec status: Draft")
         with tempfile.TemporaryDirectory() as d:
