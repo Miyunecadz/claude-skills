@@ -1,6 +1,6 @@
 {
   "name": "miyunecadz-skills",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Personal collection of Claude Code skills. Includes idea-clarifier, a plan-only partner that turns a vague idea into a goal, a sized plan, and a first step of 60 minutes or less, brief-to-spec, which turns a finished brief into SPEC.md with user stories, acceptance criteria, edge cases, and build decisions, tech-picker, which compares 2 or 3 options for one build choice with checked prices and records the decision, and build-planner, which turns the spec into ordered tasks of 60 minutes or less in TASKS.md, GitHub issues, Jira, or Asana.",
   "author": {
     "name": "miyunecadz"
