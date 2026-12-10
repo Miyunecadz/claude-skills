@@ -11,6 +11,7 @@ It compares and records. It does not build. It installs nothing, creates no acco
 | 1 | [idea-clarifier](idea-clarifier.md) | `IDEA_BRIEF.md`: the goal, the first version, the plan |
 | 2 | [brief-to-spec](brief-to-spec.md) | `SPEC.md`: stories, acceptance criteria, edge cases, and how it will be built |
 | 2a | tech-picker | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
+| 3 | [build-planner](build-planner.md) | `TASKS.md`: build tasks of 60 minutes or less, in order |
 
 brief-to-spec covers every build area at a normal depth. When one of them is hard (similar-looking options, a tight budget, or an answer that depends on current prices or on what your devices can build), tech-picker goes deep on it. brief-to-spec reads the records in `decisions/` and fills the matching line of the spec, so you don't answer the same question twice.
 
@@ -26,7 +27,7 @@ A short decision record, about one screen long:
 - 2 or 3 options, each with what it is, why it fits, what it costs at your volume, the limits that matter, and its main drawback,
 - the choice, why, what it gives up, and when to look at it again,
 - the facts that were checked, with links and dates, and what is still unknown,
-- one line ready to paste into SPEC.md.
+- one line ready to paste into SPEC.md, and an "Also affects" line naming the other parts of the spec the choice changes (for example, hosting becomes "Not needed", or an edge case works differently). brief-to-spec updates those parts too, so the spec never contradicts itself.
 
 ## Starting a session
 
@@ -60,7 +61,7 @@ A price or limit Claude remembers but did not check in the session is marked `Un
 
 ## The record checker
 
-Before showing a full record, the skill runs `scripts/check_decision.py`. It checks the status, headings, 2 or 3 options with all their fields, a source or `Unknown:` on every cost, a tagged choice and a revisit point in a Decided record, a SPEC.md line that matches the decision's area, and no code. You can run it yourself:
+Before showing a full record, the skill runs `scripts/check_decision.py`. It checks the status, headings, 2 or 3 options with all their fields, a source or `Unknown:` on every cost, a tagged choice and a revisit point in a Decided record, a SPEC.md line that matches the decision's area, an "Also affects" line, and no code. You can run it yourself:
 
 ```bash
 python3 skills/tech-picker/scripts/check_decision.py decisions/0001-hosting.md

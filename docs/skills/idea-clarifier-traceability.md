@@ -124,6 +124,7 @@ Columns:
 | R-S0-1b | Final needs step and no open decisions | SKILL.md | A Final note must also have an agreed first step and no open decisions | verbatim |
 | R-S0-1-K | Final note core fields checked | scripts/check_brief.py | Final note is missing core field | script |
 | R-S0-2 | Final goes to Step 6 | SKILL.md | If a complete note has "Brief status: Final", go to Step 6. | verbatim |
+| R-S0-A4 | Final brief plus a spec request goes to brief-to-spec | SKILL.md | that is the next step, not a check-in | adapted |
 | R-S0-3 | Draft continues planning | SKILL.md | If its Brief status is "Draft", continue the unfinished planning | verbatim |
 | R-S0-4 | No status: ask once | SKILL.md | If it has no Brief status, ask once whether the plan was finished | verbatim |
 | R-S0-5 | Parked or Dropped: offer to pick up | SKILL.md | If its Brief status is "Parked" or "Dropped", ask whether they want to pick the idea up again. | verbatim |
@@ -213,6 +214,7 @@ Columns:
 | R-S5-RC-9 | Research stays listed | SKILL.md | open research stays listed | verbatim |
 | R-S5-8 | Sign of progress | SKILL.md | end with one specific, factual sign of progress from the conversation | verbatim |
 | R-S5-9 | Don't offer to build | SKILL.md | Don't offer to build. | verbatim |
+| R-S5-A1 | Name brief-to-spec as the next step at Final | SKILL.md | if the brief-to-spec skill is available, name it | adapted |
 | R-S5-RN-1 | When to give the note | SKILL.md | Give it when the brief becomes Final, or whenever the person says they want to stop for now. | verbatim |
 | R-S5-RN-2 | Not on every draft | SKILL.md | Don't add it to every draft. | verbatim |
 | R-S5-RN-3a | Note template: statuses | templates/resume-note.md | Brief status: <Draft / Final / Parked / Dropped> | verbatim |
@@ -232,6 +234,7 @@ Columns:
 | R-S6-3e | Changed mind: park or drop | references/check-in.md | Changed their mind or lost interest: this is a valid outcome. | verbatim |
 | R-S6-3f | Idea changed | references/check-in.md | The idea or goal changed: set the brief back to DRAFT | verbatim |
 | R-S6-3g | Decision changed | references/check-in.md | A decision changed: update what depended on it and point out any conflict. | verbatim |
+| R-S6-A1 | Check-in hands a ready plan to brief-to-spec | references/check-in.md | say that the next step is a spec that decides how it will be built | adapted |
 | R-S6-4-A | Updated note at the end | references/check-in.md | ## 4. End with an updated Resume Note | adapted |
 | R-CHK-1 | Facts from person or source | SKILL.md | - [ ] Every fact comes from the person's words or a source you checked. | verbatim |
 | R-CHK-2 | Proposals labeled | SKILL.md | none is shown as an accepted decision | verbatim |
@@ -293,3 +296,4 @@ Columns:
 | R-S6-0-A, R-S6-4-A | Step 6 lives in `references/check-in.md`. | Only needed when a Final note is present, so it loads on demand. Every rule is kept. |
 | R-CHK-A | Run `check_brief.py` through stdin before sending. | Deterministic check of the mechanical rules; the manual checklist still covers meaning. |
 | R-SC-16-A | If they leave to build, give the current brief and note first. | Combines R-SC-15 (stop for now) with R-SC-16 so nothing is lost. |
+| R-S0-A4, R-S5-A1, R-S6-A1 | Point to brief-to-spec when the brief is Final and the person is ready to decide how to build. | The plugin ships brief-to-spec as the next skill; without the pointer the flow stops at the brief, and a pasted Final note would start a check-in instead of a spec. |

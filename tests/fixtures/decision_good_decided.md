@@ -67,3 +67,4 @@ Still unknown: None
 ## For SPEC.md
 
 Data it keeps: orders (customer name, phone, pickup date, items) in a SheetBase spreadsheet with an order form, shared with the baker and Ana (you accepted my suggestion) (record: decisions/0001-order-data.md)
+Also affects: Stack (no code: the SheetBase spreadsheet and its order form); Hosting (Not needed: SheetBase hosts it); Running cost per month (0 on the free plan for 2 editors)

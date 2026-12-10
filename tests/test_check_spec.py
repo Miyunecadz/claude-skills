@@ -102,6 +102,21 @@ class StructureTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("missing section '## Build rules'", r.stdout)
 
+    def test_missing_constraints_fails(self):
+        text = "\n".join(ln for ln in good().splitlines() if not ln.startswith("Constraints:")) + "\n"
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("'## Goal': missing 'Constraints:'", r.stdout)
+
+    def test_template_constraints_placeholder_fails(self):
+        text = good().replace(
+            "Constraints: time 3 evenings a week",
+            "Constraints: <time, deadline, money, and people, from the brief> time 3 evenings a week",
+        )
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("template placeholder", r.stdout)
+
     def test_bad_status_fails(self):
         r = run("-", stdin=good().replace("Spec status: Final", "Spec status: Done"))
         self.assertEqual(r.returncode, 1)

@@ -8,6 +8,7 @@ Last updated: 2026-12-09
 
 Stop losing phone and counter orders by keeping every order in one list. (from brief)
 Done looks like: every order for the week is in one list that both of us can see. (from brief)
+Constraints: time 3 evenings a week, no deadline, money up to 10 USD a month, people the baker and the helper (from brief)
 
 ## People and roles
 
