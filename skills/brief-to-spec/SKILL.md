@@ -45,8 +45,10 @@ Find the brief:
 
 - If the invocation input is a file path, read it. If it can't be read, say so and ask the person to paste the brief or Resume Note.
 - If the person pasted an IDEA BRIEF or RESUME NOTE, use it.
-- If they pasted nothing, look for `IDEA_BRIEF.md` in the current directory. If there is a `SPEC.md` already, read it too and continue from it (Step 5 explains updates). If there is a `decisions/` folder, read its records too (see Step 2).
+- If they pasted nothing, look for `IDEA_BRIEF.md` in the current directory. If there is a `SPEC.md` already, read it too and continue from it (Step 5 explains updates).
 - If there is no brief at all and the person only describes an idea, say that a spec needs a settled goal and first version first. If the idea-clarifier skill is available, suggest it. If they already know their goal, users, and first-version items, they can state them in a few lines and you continue with those as the brief.
+
+However the brief arrived (a file path, pasted text, or found in the directory), also check the current directory for a `decisions/` folder and read every record in it. These are build choices the person may already have made with tech-picker, and Step 2 explains how to use them, so a settled question is not asked again.
 
 Check the brief's status before anything else:
 
