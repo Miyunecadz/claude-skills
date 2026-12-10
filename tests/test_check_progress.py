@@ -135,15 +135,18 @@ class BuildMarkTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("plan items take '(done)'", r.stdout)
 
-    def test_more_than_three_built(self):
+    def test_ticks_from_earlier_rounds_are_kept(self):
+        # A person who chose 5 items builds 3 in round one and more later; old ticks stay valid.
         text = good().replace(ITEM2, ITEM2 + " (built: 2026-12-09)")
-        for n in (3, 4):
+        for n in (3, 4, 5):
             text = with_third_item(
-                text, f"{n}. Extra item {n} (you said) (built: 2026-12-10)\n   Done when: it works\n"
+                text, f"{n}. Extra item {n} (you said){' (built: 2026-12-10)' if n < 5 else ''}\n   Done when: it works\n"
             )
         r = run("-", stdin=text)
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("4 items are marked built", r.stdout)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("First version: 5 items, 4 built", r.stdout)
+        self.assertIn("Still to build: 5", r.stdout)
+        self.assertNotIn("ERROR", r.stdout)
 
 
 class WarningTests(unittest.TestCase):
@@ -180,6 +183,21 @@ class WarningTests(unittest.TestCase):
         r = run("-", "--spec", str(SPEC), stdin=with_third_item(good()))
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("spec has 2 first-version items and the brief has 3", r.stdout)
+
+    def test_spec_item_title_mismatch_warns(self):
+        # Same count, different wording: F2 in the spec names something the brief doesn't.
+        text = good().replace(ITEM2, "2. Print a weekly sales report (you said)")
+        r = run("-", "--spec", str(SPEC), stdin=text)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("spec F2 is 'See what to bake each day' but brief item 2 is 'Print a weekly sales report'", r.stdout)
+        self.assertNotIn("spec F1 is", r.stdout)
+
+    def test_spec_titles_ignore_tags_case_and_punctuation(self):
+        text = good().replace(ITEM2, "2. Suggestion (your call): see what to bake, each day. (built: 2026-12-10)")
+        text = text.replace("Suggestion (your call): see", "see")
+        r = run("-", "--spec", str(SPEC), stdin=text)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("spec F2 is", r.stdout)
 
     def test_draft_spec_warns(self):
         import tempfile

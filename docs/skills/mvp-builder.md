@@ -60,7 +60,7 @@ Claude also starts it on its own when you have a brief and say things like "let'
 
 ## The progress checker
 
-At the start and after every tick, the skill runs `scripts/check_progress.py`. It lists each item as built, to build, or not agreed, plus the Later and Not doing lists, and checks that build marks have the form `(built: YYYY-MM-DD)`, sit only on agreed first-version items, and number at most 3, and that the spec's items match the brief's. You can run it yourself:
+At the start and after every tick, the skill runs `scripts/check_progress.py`. It lists each item as built, to build, or not agreed, plus the Later and Not doing lists, and checks that build marks have the form `(built: YYYY-MM-DD)`, sit only on agreed first-version items, and that the spec's items match the brief's in number and wording. You can run it yourself:
 
 ```bash
 python3 skills/mvp-builder/scripts/check_progress.py IDEA_BRIEF.md --spec SPEC.md

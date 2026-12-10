@@ -165,7 +165,7 @@ Run the checker on the brief at the start (Step 1) and after every tick (Step 6)
 python3 "${CLAUDE_SKILL_DIR}/scripts/check_progress.py" IDEA_BRIEF.md --spec SPEC.md
 ```
 
-Leave out `--spec` if there is no spec file. For a pasted brief, pipe it in with `-` in place of the file name. It prints each first-version item as built, to build, or not agreed, plus the Later and Not doing lists, and checks that build marks have the form `(built: YYYY-MM-DD)`, sit only on agreed first-version items, and number at most 3, and that the spec's items match the brief's. Fix every `ERROR`. Read each `WARN` and act on it unless it is a false alarm. If Python is unavailable or the script fails to run, do these checks by hand and carry on.
+Leave out `--spec` if there is no spec file. For a pasted brief, pipe it in with `-` in place of the file name. It prints each first-version item as built, to build, or not agreed, plus the Later and Not doing lists, and checks that build marks have the form `(built: YYYY-MM-DD)`, sit only on agreed first-version items, and that the spec's items match the brief's in number and wording. It does not count ticks against the 3-per-round limit, because ticks from earlier rounds stay in the brief; you hold that limit when the person picks the items for a round (rule 3). Fix every `ERROR`. Read each `WARN` and act on it unless it is a false alarm. If Python is unavailable or the script fails to run, do these checks by hand and carry on.
 
 Then check by hand, because the script can't judge meaning:
 

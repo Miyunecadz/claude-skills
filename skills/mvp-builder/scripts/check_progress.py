@@ -9,7 +9,12 @@ checks the mechanical rules for build marks:
 - build marks appear only on first-version items,
 - no first-version item that is still a suggestion or "Not decided yet" is
   marked built,
-- with --spec, the spec's F items match the brief's first-version items.
+- with --spec, the spec's F items match the brief's first-version items in
+  number and wording (a mismatch is a warning: the brief decides scope).
+
+It does not count build marks against the 3-items-per-round limit: ticks from
+earlier rounds stay in the brief, so the person enforces that limit when they
+choose the items for each round.
 
 Meaning (did the person confirm the "Done when" check?) still needs the
 checklist in SKILL.md.
@@ -222,7 +227,28 @@ def check_spec(path: str, items: list[dict], rep: Report) -> list[str]:
             f"spec has {len(spec_items)} first-version items and the brief has {len(items)}; "
             "the brief decides scope, so ask which is current"
         )
+    # brief-to-spec keeps the brief's numbering and words, so F<n> should name brief item n.
+    for num, title in spec_items:
+        n = int(num)
+        if not 1 <= n <= len(items):
+            continue
+        brief_title = items[n - 1]["text"]
+        if normalise_title(title) != normalise_title(brief_title):
+            rep.warn(
+                f"spec F{n} is '{title}' but brief item {n} is '{normalise_title(brief_title, keep_case=True)}'; "
+                "the brief decides scope, so ask which is current"
+            )
     return out
+
+
+def normalise_title(text: str, keep_case: bool = False) -> str:
+    """Item wording without list marker, tags such as '(you said)' or '(built: ...)', or punctuation."""
+    text = bare(text)
+    text = re.sub(r"\([^)]*\)", " ", text)
+    text = text.replace(SUGGESTION, " ")
+    if keep_case:
+        return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"[^0-9a-z]+", " ", text.lower()).strip()
 
 
 def bare(text: str) -> str:
@@ -274,9 +300,9 @@ def main(argv: list[str]) -> int:
             f"first version has {len(items)} items; build at most {MAX_ITEMS} in this round, "
             "chosen by the person"
         )
+    # The 3-per-round limit is not checked here: ticks from earlier rounds stay in the brief,
+    # and the marks carry no round, so the person enforces it when choosing items (SKILL.md rule 3).
     built = [it for it in items if it["built"]]
-    if len(built) > MAX_ITEMS:
-        rep.error(f"{len(built)} items are marked built; one round builds at most {MAX_ITEMS}")
 
     check_stray_marks(lines, max(header, 0), fv, fv_end, rep)
     later, notdoing = check_later(lines, rep)
