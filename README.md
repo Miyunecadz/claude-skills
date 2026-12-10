@@ -29,6 +29,7 @@ To update later: `/plugin marketplace update miyunecadz-skills`. What changed in
 |---|---|---|
 | [idea-clarifier](docs/skills/idea-clarifier.md) | Turns a vague idea into a goal in your own words, a plan sized to the idea, and one first step of 60 minutes or less. Plans only; never builds. | `/miyunecadz-skills:idea-clarifier <your idea>` |
 | [brief-to-spec](docs/skills/brief-to-spec.md) | Turns a finished Idea Brief into `SPEC.md`: user stories, acceptance criteria, edge cases, out of scope, and the build decisions (platform, stack, data, integrations). Specifies only; never builds. | `/miyunecadz-skills:brief-to-spec IDEA_BRIEF.md` |
+| [tech-picker](docs/skills/tech-picker.md) | Compares 2 or 3 options for one build choice (stack, database, hosting, no-code tool) against your skills, time, money, and devices, checks prices and free-plan limits online, and writes a short decision record. Never builds. | `/miyunecadz-skills:tech-picker SPEC.md` |
 | [build-planner](docs/skills/build-planner.md) | Turns `SPEC.md` and its brief into build tasks of 60 minutes or less, ordered by dependency, each with a done check. Writes `TASKS.md`, and can load the tasks into GitHub issues, Jira (with Epics and issue types), or Asana. Plans only; never builds. | `/miyunecadz-skills:build-planner SPEC.md` |
 
 ## Contributing
