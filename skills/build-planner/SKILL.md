@@ -141,7 +141,7 @@ If TASKS.md exists or is pasted, read it and continue from its status.
    TASKS
    ```
 
-   If the list is saved, pass its path instead of `-`. Leave out `--spec` if the spec isn't a file. It checks status, sections, every task's labels, estimates of 60 minutes or less, dependencies pointing upward with no unknown IDs, unique IDs, no code blocks, the Final rules, and, with `--spec`, that every referenced ID exists and every AC and E is covered. Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
+   If the list is saved, pass its path instead of `-`. Check the exact text you will show or save, never a shortened copy: a pass on different text proves nothing about this one. Leave out `--spec` if the spec isn't a file. It checks status, sections, every task's labels, estimates of 60 minutes or less, dependencies pointing upward with no unknown IDs, unique IDs, no code blocks, the Final rules, and, with `--spec`, that every referenced ID exists and every AC and E is covered. Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
 
 2. Then check by hand, because the script can't judge meaning:
 
