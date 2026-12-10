@@ -8,7 +8,7 @@ It specifies. It does not build. It writes no code, database schemas, configurat
 
 A `SPEC.md` with:
 
-- the goal and the people who use it, carried over from the brief,
+- the goal, your limits (time, deadline, money, people), and the people who use it, carried over from the brief,
 - for each first-version item (F1, F2, F3): user stories, a flow when the order of steps matters, acceptance criteria written as "Given ..., when ..., then ...", and edge cases with the expected behaviour,
 - rules that apply everywhere (who can see what, devices, privacy),
 - how it will be built: who builds it, platform, sign-in and access, the data it keeps, integrations, stack, hosting, and running cost per month,
@@ -24,7 +24,7 @@ Every story, criterion, and build choice has a stable ID (`S1.1`, `AC1.1`, `E1.1
 /miyunecadz-skills:brief-to-spec IDEA_BRIEF.md
 ```
 
-You can also paste a brief or Resume Note and ask for a spec. Claude starts the skill on its own when you say something like "I finished my brief, what's next before building?" or "turn my brief into requirements". For a single hard build choice, such as which host or database to use, with prices checked online, use [tech-picker](tech-picker.md); this skill reads its decision records from `decisions/`.
+You can also paste a brief or Resume Note and ask for a spec. Claude starts the skill on its own when you say something like "I finished my brief, what's next before building?" or "turn my brief into requirements". For a single hard build choice, such as which host or database to use, with prices checked online, use [tech-picker](tech-picker.md); this skill reads its decision records from `decisions/` and updates every part of the spec a record says it affects.
 
 ## What a session looks like
 

@@ -14,6 +14,7 @@ Copy the structure below exactly. Keep every heading and label as written; the c
 - In a Decided record, `Chosen:` names one option by its letter and ends with `(you said)` or `(you accepted my suggestion)`, and `Revisit when:` holds a real trigger.
 - "Facts checked" lists each checked fact with its source and the date checked. "Still unknown" says what to find out and where, or `None`.
 - "For SPEC.md" holds one line, starting with the Area label, ready to paste into "How it will be built", with its tag, then `(record: decisions/<file name>)`.
+- `Also affects:` names every other SPEC.md field or ID this choice changes, each with what changes in a few words (for example `Hosting (Not needed: the spreadsheet service hosts it); E1.3 (no-signal entry goes through the phone app)`). Write `None` when the choice changes nothing else. brief-to-spec reads this line to update those parts, so a choice never leaves the spec contradicting itself.
 - No code, commands, configuration, or file trees.
 - Keep it to about one screen.
 
@@ -76,4 +77,5 @@ Still unknown: None
 ## For SPEC.md
 
 <Area>: <the choice in one line> (tag) (record: decisions/<file name>)
+Also affects: <other SPEC.md fields or IDs this choice changes, each with what changes, or None>
 ```

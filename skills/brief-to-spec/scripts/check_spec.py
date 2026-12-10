@@ -40,7 +40,7 @@ SECTIONS = [
 ]
 
 SECTION_LABELS = {
-    "Goal": ["Done looks like:"],
+    "Goal": ["Done looks like:", "Constraints:"],
     "How it will be built": [
         "Who builds it:",
         "Platform:",
@@ -63,7 +63,7 @@ UNKNOWN_OK = {"Assumptions and main risk", "Open questions", "Decision log"}
 
 ITEM_RE = re.compile(r"^###\s+F(\d+)\.\s+\S")
 ID_RE = re.compile(r"^-\s+(S|AC|E)(\d+)\.(\d+)\s+(.*)$")
-PLACEHOLDER_RE = re.compile(r"<(role|situation|action|step|item|reason|visible result|expected behaviour|the [^>]+|first-version item[^>]*|next item|idea name[^>]*|file name[^>]*|date[^>]*)>")
+PLACEHOLDER_RE = re.compile(r"<(role|situation|action|step|item|reason|visible result|expected behaviour|the [^>]+|first-version item[^>]*|next item|idea name[^>]*|time, deadline[^>]*|file name[^>]*|date[^>]*)>")
 COST_RE = re.compile(r"\d")
 
 

@@ -79,12 +79,16 @@ Paste the Resume Note at the start of a new chat, or point the skill at a saved 
 /miyunecadz-skills:idea-clarifier IDEA_BRIEF.md
 ```
 
-- Brief status Final: it checks in with "How did the first step go?" It never asks why you did not do something. If you have not started, it offers a smaller step of 15 minutes or less. Whatever you report goes under "Progress so far".
+- Brief status Final: it checks in with "How did the first step go?" It never asks why you did not do something. If you have not started, it offers a smaller step of 15 minutes or less. Whatever you report goes under "Progress so far". When the plan says it is time to build, it points you to brief-to-spec.
 - Brief status Draft: it picks up the unfinished planning.
 - Brief status Parked or Dropped: it asks whether you want to pick the idea up again. Parking or dropping an idea is a valid outcome.
 - A note from the earlier version of this skill (with "Open proposals / decisions" or "Still unknown / to research"): it keeps everything, moves it into the new fields, and confirms a few items before the brief can be Final again.
 
 Claude only knows what is in the current chat or the files you point it to. It cannot see earlier conversations, so keep the Resume Note.
+
+## After the brief
+
+When your plan reaches the point of building, the next step is a spec that decides how it will be built: [brief-to-spec](brief-to-spec.md) turns the Final brief into `SPEC.md`. If you paste a Final Resume Note and ask for a spec, idea-clarifier points you there instead of starting a check-in.
 
 ## Saving the brief
 
