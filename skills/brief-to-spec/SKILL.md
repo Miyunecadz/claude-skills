@@ -123,7 +123,7 @@ If any check fails, keep it Draft and keep going. Final means the person agreed 
 
 When it is Final, ask whether to save it as `SPEC.md` in the current directory. Write the file only if they agree. If `SPEC.md` exists and is for a different idea, ask before overwriting and offer a name such as `SPEC-<short-name>.md`. If the person wants to stop before Final, offer to save the Draft so they can continue later; a saved Draft says `Spec status: Draft`.
 
-End with the next step in one line: the spec is ready to be split into build tasks, starting with F1. Don't start building or splitting it yourself.
+End with the next step in one line: the spec is ready to be split into build tasks, starting with F1. If the build-planner skill is available, suggest it for that step. Don't start building or splitting it yourself.
 
 ### Step 5: Updating an existing spec
 
