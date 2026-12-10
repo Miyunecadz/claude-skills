@@ -77,6 +77,11 @@ class GoodInputTests(unittest.TestCase):
         r = run("-", stdin=text)
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_also_affects_none_passes(self):
+        text = "\n".join("Also affects: None" if ln.startswith("Also affects:") else ln for ln in good().splitlines()) + "\n"
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
     def test_other_area_passes(self):
         text = good().replace("Area: Data it keeps", "Area: Other: label printer").replace(
             "Data it keeps: orders", "Other: orders"
@@ -173,6 +178,14 @@ class FailingInputTests(unittest.TestCase):
 
     def test_spec_line_wrong_area(self):
         self.assertFails(good().replace("\nData it keeps: orders", "\nStack: orders"), "must start with 'Data it keeps:'")
+
+    def test_missing_also_affects(self):
+        text = "\n".join(ln for ln in good().splitlines() if not ln.startswith("Also affects:")) + "\n"
+        self.assertFails(text, "missing 'Also affects:'")
+
+    def test_empty_also_affects(self):
+        text = "\n".join("Also affects:" if ln.startswith("Also affects:") else ln for ln in good().splitlines()) + "\n"
+        self.assertFails(text, "'Also affects:' is empty")
 
     def test_code_block(self):
         self.assertFails(good() + "\n```\nnpm install sheetbase\n```\n", "code block found")

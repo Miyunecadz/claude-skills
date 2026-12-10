@@ -59,7 +59,7 @@ Check the brief's status before anything else:
 Then reply with:
 
 - What the spec will cover: the goal in one sentence and the first-version items, numbered F1, F2, F3, in the brief's words.
-- What the brief already settles for the build (for example, "phone and computer" or "no money to spend").
+- What the brief already settles for the build (for example, "phone and computer" or "no money to spend"). The brief's time, deadline, money, and people go into the spec's `Constraints:` line unchanged, so the later steps can read them from the spec alone.
 - Your first questions (at most 3), starting with who will build it (see below).
 
 ### Step 2: Technical decisions
@@ -85,7 +85,7 @@ For each decision the person is unsure about, use guided decisions:
 
 For small, easily reversed choices, give one suggested default with a one-line reason, and group several so they can accept them in one answer. If the person says "just pick" or "use your defaults", pick for every open decision using the rules above, list the picks together as suggestions, and ask them to approve the set.
 
-Decision records from the tech-picker skill live in `decisions/`. A record with `Decision status: Decided` is a choice the person already made: copy its "For SPEC.md" line into the matching field, keep its tag, and don't ask that question again. A `Proposed` record is a suggestion not yet accepted; treat its choice as `Suggestion (your call):`. If a newer record says it replaces an older one, use the newer one.
+Decision records from the tech-picker skill live in `decisions/`. A record with `Decision status: Decided` is a choice the person already made: copy its "For SPEC.md" line into the matching field, keep its tag, and don't ask that question again. Then go through every field and ID its `Also affects:` line names and update each one to fit the choice; an update that changes behaviour the person agreed to (an edge case, a story) is a `Suggestion (your call):` until they accept it. If the spec was Final, set it back to Draft until the readiness check passes again (Step 5). A `Proposed` record is a suggestion not yet accepted; treat its choice as `Suggestion (your call):`. If a newer record says it replaces an older one, use the newer one.
 
 If one choice is hard for the person (several options look similar, money is tight, or the answer depends on current prices, free-plan limits, or what their devices can build) and the tech-picker skill is available, offer it for that one choice: it compares 2 or 3 options with checked facts and writes a record you can read back. Carry on with the other decisions meanwhile.
 
@@ -148,7 +148,7 @@ If a SPEC.md exists or is pasted, read it and continue from its status. For a Dr
 - [ ] Edge cases give the expected behaviour, and product decisions are asked, not assumed.
 - [ ] Every build choice has a source tag, and none of your proposals is shown as decided.
 - [ ] No fact (price, limit, capability) appears without `(checked: source)` or `Unknown:`.
-- [ ] Out of scope matches the brief's Later and Not doing lists.
+- [ ] Out of scope matches the brief's Later and Not doing lists, and `Constraints:` matches the brief's limits.
 - [ ] There is no code, schema, configuration, or file tree.
 
 ## Special cases

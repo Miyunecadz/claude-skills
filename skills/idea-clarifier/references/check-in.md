@@ -23,6 +23,7 @@ Depending on the answer:
 - Changed their mind or lost interest: this is a valid outcome. Ask whether they want to change the goal, park the idea, or drop it. If they park or drop it, say so plainly, without judgment, give a short Resume Note with Brief status "Parked" or "Dropped", and stop.
 - The idea or goal changed: set the brief back to DRAFT and go back to Step 1 in SKILL.md with the new version, keeping what still holds.
 - A decision changed: update what depended on it and point out any conflict.
+- The plan reached the point where it is time to build (every plan item before the build is done, or the person says they are ready): mark what is done, and say that the next step is a spec that decides how it will be built. Suggest the brief-to-spec skill if it is available. Don't start the spec here.
 
 If they blame themselves, follow the special case in SKILL.md: acknowledge it in a sentence or two, mention that unclear starting points stop many people, and go back to the next small step.
 

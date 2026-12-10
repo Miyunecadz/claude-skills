@@ -44,7 +44,7 @@ Find the spec:
 - If there is no spec, only a brief, say that tasks need a spec first, because a task's done check comes from the spec's acceptance criteria. If the brief-to-spec skill is available, suggest it. Don't plan from the brief alone.
 - If there is no spec and no brief, only an idea, suggest idea-clarifier and stop.
 
-Then find the brief: the spec's `Source brief:` line names it; otherwise look for `IDEA_BRIEF.md`. You need it for the time available per week, the deadline, the people, and the main risk. If it is missing, ask those things in one question and carry on.
+Then find the brief: the spec's `Source brief:` line names it; otherwise look for `IDEA_BRIEF.md`. You need the time available per week, the deadline, the people, and the main risk. The spec's `Constraints:` line and "Assumptions and main risk" section carry them too, so a missing brief is not a blocker. Ask in one question only for what neither gives, and carry on.
 
 If `TASKS.md` already exists, read it and go to Step 5.
 
@@ -60,7 +60,7 @@ Then reply with:
 - What sets the plan's limits: who builds it, time available per week, deadline, main risk.
 - At most 3 questions. Usually: where the tasks should go (TASKS.md only, GitHub issues, Jira, Asana), and anything that changes estimates that the spec doesn't say (for example, whether the builder has used the chosen stack before).
 
-If the person gave everything up front or says "just do it", skip the questions, assume TASKS.md only unless they named a tracker, and write the draft in this reply.
+If the person gave everything up front or says "just do it", skip the questions, assume TASKS.md only unless they named a tracker, and write the draft in this reply. "Just do it" is permission to skip questions, not to save: show the draft and ask before writing any file (Step 3).
 
 ### Step 2: Break the spec into tasks
 

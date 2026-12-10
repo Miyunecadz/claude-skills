@@ -7,6 +7,7 @@ Copy the structure below exactly. Keep every heading and label as written; the c
 - `Spec status:` is `Draft` or `Final`. Use `Final` only after the readiness check in SKILL.md passed and the person accepted the spec.
 - First-version items keep the brief's numbering and words: `### F1. <item>`, `### F2. <item>`. Inside item F1, number stories `S1.1`, `S1.2`, criteria `AC1.1`, `AC1.2`, and edge cases `E1.1`, `E1.2`. IDs never repeat, and a removed ID is not reused, so references in later build tasks stay valid.
 - Each story line ends with its source tag. Each acceptance criterion starts with `Given`, contains `when` and `then`, and describes something a person can see or do. Each edge case says the situation, then a colon, then the expected behaviour, and ends with its source tag (or holds `Unknown:` while its behaviour is still an open decision).
+- `Constraints:` copies the brief's time, deadline, money, and people unchanged, so tech-picker and build-planner can read them from the spec alone. A limit the person changes in this conversation is tagged `(you said)`. If the brief has none, write `Not decided yet` and ask.
 - Leave out `Flow:` for an item with a single action.
 - `Covers brief "Done when":` repeats the brief's line for that item, so a reader can check the criteria cover it.
 - In "How it will be built", every line has a decision with its tag, `Suggestion (your call):`, `Not decided yet`, or `Not needed: <reason>`. Write data in plain words: the things it keeps and what each one has. No schemas, code, or file trees.
@@ -30,6 +31,7 @@ Last updated: <date if known, otherwise "not recorded">
 
 <the goal from the brief, unchanged> (from brief)
 Done looks like: <from the brief> (from brief)
+Constraints: <time, deadline, money, and people, from the brief> (from brief)
 
 ## People and roles
 

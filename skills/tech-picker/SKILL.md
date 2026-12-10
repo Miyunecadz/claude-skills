@@ -98,11 +98,11 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/check_decision.py" - <<'RECORD'
 RECORD
 ```
 
-Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, check by hand: 2 or 3 options, every cost and limit sourced or `Unknown:`, a Decided record with a tagged choice and a revisit point, no code. Then check what the script can't: the options fit the person's limits, the recommendation's reason names their situation, and nothing in it reopens the brief.
+Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, check by hand: 2 or 3 options, every cost and limit sourced or `Unknown:`, a Decided record with a tagged choice and a revisit point, an `Also affects:` line, no code. Then check what the script can't: the options fit the person's limits, the recommendation's reason names their situation, and nothing in it reopens the brief.
 
 When it is Decided, ask whether to save it. Save it only if they agree, as `decisions/NNNN-<short-name>.md` in the current directory, numbering from `0001` after the highest existing number (for example `decisions/0002-hosting.md`). Create the `decisions/` folder only for this. Never overwrite an existing record: a changed decision gets a new record whose "Replaces" line names the old one, and the old file stays as history. If saving fails or they decline, give the record as text to keep.
 
-Don't edit SPEC.md or IDEA_BRIEF.md. The record's "For SPEC.md" section holds the exact line for the matching "How it will be built" field. brief-to-spec reads records in `decisions/`; if the person isn't using it, they can paste the line in themselves.
+Don't edit SPEC.md or IDEA_BRIEF.md. The record's "For SPEC.md" section holds the exact line for the matching "How it will be built" field. A choice often changes more than its own line (a spreadsheet picked for the data can make hosting "Not needed" and change how an edge case works). Read the spec, and list every other field or ID it changes under `Also affects:`, each with what changes in a few words, or write `None`. brief-to-spec reads records in `decisions/` and updates the `Also affects:` parts too; if the person isn't using it, they can paste the line in themselves and change the listed parts by hand.
 
 End with the next step in one line: the next open build decision, or continuing the spec with brief-to-spec, or, if the spec is complete, splitting it into build tasks. Don't start any of them yourself.
 

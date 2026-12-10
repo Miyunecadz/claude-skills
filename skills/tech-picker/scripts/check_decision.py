@@ -55,7 +55,7 @@ OPTION_RE = re.compile(r"^###\s+([A-Z])\.\s+\S")
 CHOSEN_RE = re.compile(r"^\s*(?:" + re.escape(SUGGESTION) + r"\s*)?([A-Z])\.\s")
 DATE_RE = re.compile(r"\b(19|20)\d\d\b|date not known")
 NUMBER_RE = re.compile(r"\d")
-PLACEHOLDER_RE = re.compile(r"<(the question[^>]*|SPEC\.md field|idea name[^>]*|date[^>]*|need[^>]*|option name|one plain sentence|why it suits[^>]*|at their volume|source|fact|letter|Area|\.\.\.|file name|reason tied[^>]*|the point[^>]*|the main one[^>]*|the ones that matter[^>]*|what the other[^>]*|the choice in one line|famous options[^>]*)>")
+PLACEHOLDER_RE = re.compile(r"<(the question[^>]*|SPEC\.md field|idea name[^>]*|date[^>]*|need[^>]*|option name|one plain sentence|why it suits[^>]*|at their volume|source|fact|letter|Area|\.\.\.|file name|reason tied[^>]*|the point[^>]*|the main one[^>]*|the ones that matter[^>]*|what the other[^>]*|the choice in one line|other SPEC\.md fields[^>]*|famous options[^>]*)>")
 MAX_LINES = 90
 
 
@@ -253,6 +253,11 @@ def check_spec_line(lines: list[str], secs: dict[str, tuple[int, int]], area: st
     # The tag may share its parentheses with the file reference: "(you said; see decisions/...)".
     if not any(t.rstrip(")") in line for t in TAGS) and SUGGESTION not in line and "Not decided yet" not in line:
         rep.error("'## For SPEC.md' line has no source tag")
+    also = label_value(lines, s, e, "Also affects:")
+    if also is None:
+        rep.error("'## For SPEC.md': missing 'Also affects:' line (other SPEC.md fields or IDs this choice changes, or None)")
+    elif also in EMPTY:
+        rep.error("'## For SPEC.md': 'Also affects:' is empty; name the SPEC.md fields or IDs this choice changes, or write None")
 
 
 def check_style(lines: list[str], rep: Report) -> None:

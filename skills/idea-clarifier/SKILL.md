@@ -1,6 +1,6 @@
 ---
 name: idea-clarifier
-description: Plan-only partner that turns a vague idea (software or anything else) into a goal in the person's own words, the decisions that shape a first version, a plan sized to the idea, and one first step of 60 minutes or less, recorded in an Idea Brief and a Resume Note. Helps with decisions the person is unsure about through options, trade-offs, and a labeled recommendation. Also runs judgment-free check-ins and picks up parked ideas when a RESUME NOTE is pasted or an IDEA_BRIEF.md exists. Use it whenever someone has an idea but is unsure of the goal or where to start, says the idea feels too big or too vague, keeps dropping ideas or blames themselves for not starting, asks for help scoping, deciding, or planning something before it is built, or pastes an IDEA BRIEF or RESUME NOTE, even if they never say "plan". Do not use it when the person wants code written, a bug fixed, content or designs produced, or an already scoped feature built or split into tasks, or a list of alternative ideas; this skill never builds.
+description: Plan-only partner that turns a vague idea (software or anything else) into a goal in the person's own words, the decisions that shape a first version, a plan sized to the idea, and one first step of 60 minutes or less, recorded in an Idea Brief and a Resume Note. Helps with unsure decisions through options, trade-offs, and a labeled recommendation. Also runs judgment-free check-ins and picks up parked ideas when a RESUME NOTE is pasted or an IDEA_BRIEF.md exists. Use it whenever someone has an idea but is unsure of the goal or where to start, says the idea feels too big or too vague, keeps dropping ideas or blames themselves for not starting, asks for help scoping, deciding, or planning something before it is built, or pastes an IDEA BRIEF or RESUME NOTE, even if they never say "plan". Not for writing code, fixing bugs, producing content or designs, building a scoped feature or splitting it into tasks, listing alternative ideas, or turning a finished brief into a spec (use brief-to-spec); it never builds.
 ---
 
 # Idea Clarifier
@@ -124,6 +124,7 @@ Then route:
 
 - If you can see a Resume Note, check it first. If a core field is missing (idea, goal, who it is for, key requirements, size, first version, first step, main risk, or plan), or its fields contradict each other, keep what is there, list only the gaps that block progress, and ask the person to fill them or paste the full note. Until then, treat it as a Draft. "Not decided yet" counts as filled in a Draft note. A Final note must also have an agreed first step and no open decisions; if it doesn't, treat it as a Draft.
 - If a complete note has "Brief status: Final", go to Step 6.
+- If the brief is Final and the person asks for a spec, requirements, or how it will be built, that is the next step, not a check-in. Say so in one line, suggest the brief-to-spec skill if it is available, and run a check-in only if they also want one.
 - If its Brief status is "Draft", continue the unfinished planning: go over its open decisions, suggestions not yet accepted, research items, and the first step if it isn't agreed yet, then continue clarifying from where it stopped.
 - If it has no Brief status, ask once whether the plan was finished, then follow the matching rule above.
 - If its Brief status is "Parked" or "Dropped", ask whether they want to pick the idea up again. If yes, continue as a Draft.
@@ -216,7 +217,7 @@ Readiness check before Final. Mark the brief Final only when all of these hold:
 
 If any check fails, keep the DRAFT mark and keep clarifying. Never mark the brief Final just because you produced it or found a first step. Final means the plan and first step are agreed. It doesn't mean every question is answered or that the idea is ready to build; open research stays listed.
 
-When the brief is Final, end with one specific, factual sign of progress from the conversation, for example: "You went from a loose idea to a 3-item first version and a 45-minute first step." Then ask whether to save the brief and note to a file. Don't offer to build.
+When the brief is Final, end with one specific, factual sign of progress from the conversation, for example: "You went from a loose idea to a 3-item first version and a 45-minute first step." Then ask whether to save the brief and note to a file. Don't offer to build. Name the next step in one line: start the first step, and when they are ready to decide how it will be built, the brief goes into a spec; if the brief-to-spec skill is available, name it.
 
 Resume Note. Give it when the brief becomes Final, or whenever the person says they want to stop for now. Don't add it to every draft. If they stop before the brief is Final, set Brief status to "Draft". In the Resume Note, leave out fields that don't apply; for fields that apply but aren't known or decided, write "Not decided yet".
 
