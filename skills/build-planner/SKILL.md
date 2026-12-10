@@ -120,7 +120,7 @@ Creating issues or tickets is visible to other people and hard to undo in bulk. 
 
 If no tool for that tracker is available, or it isn't signed in, make an import file with the export script (see `trackers.md`) and tell the person where to upload it. Never ask for passwords or tokens in the conversation; signing in is something the person does in their own terminal or browser.
 
-End with the next step in one line: the first task, its estimate, and its done check. Don't start it yourself.
+End with the next step in one line: the first task, its estimate, and its done check. If the mvp-builder skill is available, suggest it for building the first version task by task. Don't start it yourself.
 
 ### Step 5: Updating an existing task list
 
