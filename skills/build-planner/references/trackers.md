@@ -13,7 +13,7 @@ Tracker products change their fields and importers. The notes below were checked
 | `Epic:` | a parent issue per Epic, plus a label such as `F1` | an issue of type Epic; each task's parent is that Epic | a section per Epic |
 | `Type:` | a label (`story`, `task`) | the issue type (Story, Task, or the project's own) | a tag, or text at the top of the description |
 | `### T4. <title>` | issue title, starting with `T4` | Summary, starting with `T4` | task name, starting with `T4` |
-| `Do:`, `Done check:`, `Covers:` | issue body | Description | Description |
+| `Do:`, `Done check:`, `Covers:`, `Design:` | issue body | Description | Description |
 | `Estimate:` | text in the body | Original Estimate | text in the description |
 | `Depends on:` | "Depends on #12" in the body | a "blocks" link, or text in the Description | a dependency, or text in the description |
 
@@ -23,6 +23,7 @@ The issue or ticket body is:
 
 ```
 Covers: S1.1, AC1.1
+Design: SC2, C1, I1
 Depends on: T2 (#12)
 Estimate: 45 min
 
@@ -32,6 +33,8 @@ Done check: <Done check line>
 
 From TASKS.md, built from SPEC.md.
 ```
+
+Leave out the `Design:` line when the task has none or it is `None`.
 
 ## GitHub issues
 

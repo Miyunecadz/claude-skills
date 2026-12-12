@@ -1,7 +1,7 @@
 """Check every skill's frontmatter against the limits in docs/authoring-skills.md.
 
-The description limit is 1,024 characters, the limit for claude.ai uploads and the
-Skills API. Run from the repo root:
+The description limit is 1,024 characters, from the Agent Skills specification and the
+Claude API Skills docs. Run from the repo root:
     python3 -m unittest discover -s tests -v
 """
 

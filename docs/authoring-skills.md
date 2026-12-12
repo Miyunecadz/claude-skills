@@ -42,7 +42,7 @@ Use only these fields, so the skill also works when uploaded to claude.ai or the
 | Field | Required | Notes |
 |---|---|---|
 | `name` | yes | Lowercase, hyphens, matches the folder name |
-| `description` | yes | The only thing Claude sees before the skill loads. Keep it to 1,024 characters or fewer, the limit for claude.ai uploads and the Skills API. `tests/test_skill_frontmatter.py` checks it |
+| `description` | yes | The only thing Claude sees before the skill loads. Keep it to 1,024 characters or fewer: the [Agent Skills specification](https://agentskills.io/specification) and the Claude API Skills docs set that limit, while Claude Code only cuts its skill listing at 1,536. `tests/test_skill_frontmatter.py` checks it |
 | `license` | no | Defaults to the repository licence |
 | `compatibility` | no | Requirements such as "Python 3", up to 500 characters |
 | `metadata` | no | Free-form, ignored by Claude Code |

@@ -165,6 +165,17 @@ class StructureTests(unittest.TestCase):
         self.assertNotIn("placeholder", r.stdout)
 
 
+class StyleTests(unittest.TestCase):
+    def test_emoji_fails(self):
+        r = run("-", stdin=good().replace("## Overview\n", "## Overview\n\nShips fast \U0001F680\n", 1))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("emoji found", r.stdout)
+
+    def test_exclamation_warns(self):
+        r = run("-", stdin=good().replace("## Overview\n", "## Overview\n\nThis is simple!\n", 1))
+        self.assertIn("exclamation mark found", r.stdout)
+
+
 class ReferenceTests(unittest.TestCase):
     def test_talks_to_unknown_component_fails(self):
         r = run("-", stdin=good().replace("Talks to: C1, C3 through I6", "Talks to: C1, C4 through I6"))

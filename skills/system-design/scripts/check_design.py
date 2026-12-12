@@ -534,12 +534,19 @@ def check_decision_log(lines: list[str], secs: dict[str, tuple[int, int]], rep: 
             rep.error(f"'## Decision log': choice has no tag: {row}")
 
 
+EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F2FF]")
+
+
 def check_style(lines: list[str], rep: Report) -> None:
     for i, ln in enumerate(lines, 1):
         if PLACEHOLDER_RE.search(ln):
             rep.error(f"line {i}: template placeholder left in: {ln.strip()}")
         if "\u2014" in ln or "\u2013" in ln:
             rep.warn(f"line {i}: long dash found; use a comma, a colon, or a new sentence")
+        if EMOJI_RE.search(ln):
+            rep.error(f"line {i}: emoji found")
+        if "!" in ln and not ln.lstrip().startswith(("-->", "%%")) and "!=" not in ln:
+            rep.warn(f"line {i}: exclamation mark found (fine only inside quoted words or a diagram)")
 
 
 def parse_args(argv: list[str]) -> tuple[str, str | None] | None:
