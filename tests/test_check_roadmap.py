@@ -326,9 +326,25 @@ class PhaseTests(unittest.TestCase):
     def test_current_later_phase_may_have_build_marks(self):
         text = good().replace("Current phase: P1", "Current phase: P2").replace(
             "- a text message when an order is ready\n", "- a text message when an order is ready (not built yet)\n"
-        )
+        ).replace("- See what to bake each day (not built yet)", "- See what to bake each day (built: 2026-12-11)")
         r = run("-", stdin=text)
         self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_current_later_phase_without_build_marks_fails(self):
+        text = good().replace("Current phase: P1", "Current phase: P2").replace(
+            "- See what to bake each day (not built yet)", "- See what to bake each day (built: 2026-12-11)"
+        )
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("P2 has started, so every item ends with its build mark", r.stdout)
+
+    def test_current_phase_past_unbuilt_p1_fails(self):
+        text = good().replace("Current phase: P1", "Current phase: P2").replace(
+            "- a text message when an order is ready\n", "- a text message when an order is ready (not built yet)\n"
+        )
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("'See what to bake each day' in P1 is not built, but 'Current phase:' is P2", r.stdout)
 
     def test_more_than_three_p1_items_warns(self):
         text = good().replace(

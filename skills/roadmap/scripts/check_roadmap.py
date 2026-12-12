@@ -494,6 +494,23 @@ def check_phases(phases: list[Phase], current: str | None, status: str | None, r
                     f"line {lineno}: {ph.ident} comes after the current phase, so its items carry no build marks; "
                     "they move into the first version only through idea-clarifier"
                 )
+            elif ph.ident in started and not BUILT_RE.search(item) and NOT_BUILT not in item:
+                rep.error(
+                    f"line {lineno}: {ph.ident} has started, so every item ends with its build mark "
+                    f"'(built: YYYY-MM-DD)' or '{NOT_BUILT}', copied from the brief"
+                )
+
+    # 'Current phase:' moves on only once every item in the phases before it is built.
+    if current and current in seen and current != "P1":
+        for ph in phases:
+            if ph.ident == current:
+                break
+            for lineno, item in ph.items:
+                if not BUILT_RE.search(item):
+                    rep.error(
+                        f"line {lineno}: '{normalise_case(item)[:60]}' in {ph.ident} is not built, but 'Current phase:' is {current}; "
+                        "the current phase moves on only when every item before it is built"
+                    )
 
     nums = [ph.num for ph in phases]
     if len(set(nums)) == len(nums) and sorted(nums) != list(range(1, len(nums) + 1)):
