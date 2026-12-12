@@ -1,6 +1,6 @@
 ---
 name: build-planner
-description: Task planner that turns a SPEC.md (from brief-to-spec, or any spec with first-version items and acceptance criteria) and its Idea Brief into build tasks of 60 minutes or less, ordered by dependency, each with a done check tied to the spec. Writes TASKS.md and, on request, GitHub issues, Jira tickets (issue type and an Epic per first-version item), or Asana tasks, through a connected tool or an import file. Use it when someone has a finished spec and asks to break it into tasks, tickets, issues, a backlog, or sprint items, asks what to build first, wants the spec loaded into GitHub, Jira, or Asana, or says a planned task is too big, even if they never say "plan". Not for a vague idea (use idea-clarifier), a brief with no spec yet (use brief-to-spec), planning one coding task in an existing codebase, writing code, a tracker unrelated to a spec, or a spec only in Confluence when a Confluence-to-Jira skill is installed.
+description: Task planner that turns a SPEC.md (from brief-to-spec, or any spec with first-version items and acceptance criteria) and its Idea Brief into build tasks of 60 minutes or less, ordered by dependency, each with a done check tied to the spec. Writes TASKS.md and, on request, GitHub issues, Jira tickets (issue type and an Epic per first-version item), or Asana tasks, through a connected tool or an import file. Use it when someone has a finished spec and asks to break it into tasks, tickets, issues, a backlog, or sprint items, asks what to build first, wants the spec loaded into GitHub, Jira, or Asana, or says a planned task is too big, even if they never say "plan". Not for a vague idea (idea-clarifier), a brief with no spec (brief-to-spec), screens or technical design (screen-flow, system-design), later phases or where you are on the path (roadmap), one coding task in an existing codebase, writing code, or a spec only in Confluence when a Confluence-to-Jira skill is installed.
 ---
 
 # Build Planner
@@ -46,6 +46,8 @@ Find the spec:
 
 Then find the brief: the spec's `Source brief:` line names it; otherwise look for `IDEA_BRIEF.md`. You need the time available per week, the deadline, the people, and the main risk. The spec's `Constraints:` line and "Assumptions and main risk" section carry them too, so a missing brief is not a blocker. Ask in one question only for what neither gives, and carry on.
 
+Then read `SCREENS.md` (from screen-flow) and `DESIGN.md` (from system-design) if they exist. Both are optional. When present, they tell you which screens, components, interfaces, and data each task builds, so tasks follow their boundaries; record those IDs on each task's `Design:` line. If neither exists and the spec has several technical parts or several builders, say in one line that system-design can come first, and carry on if the person doesn't want it.
+
 If `TASKS.md` already exists, read it and go to Step 5.
 
 Check the spec before planning:
@@ -81,6 +83,7 @@ For every task write:
 - `Epic:` the first-version item it serves, as `F1. <item>`, or `Setup`. In GitHub and Asana this becomes a parent issue or a section.
 - `Type:` `Story` when the task delivers something a person in the spec can see or do, `Task` for setup, research, and checks. If the person's tracker uses other types, use theirs.
 - `Covers:` the spec IDs the task serves (`S1.1, AC1.1, E1.2`), or `Setup: <the build decision>` for setup.
+- `Design:` only when SCREENS.md or DESIGN.md exists: the screen and design IDs the task builds (`SC2, C1, I1, D1`), or `None`. Coverage still counts spec IDs.
 - `Depends on:` task IDs that must be done first, or `None`.
 - `Estimate:` minutes, 60 or less, as `45 min`.
 - `Do:` one to three sentences on what to make, in plain words. Enough for an AI coding assistant to start without asking, with no code.

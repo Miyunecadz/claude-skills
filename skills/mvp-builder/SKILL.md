@@ -1,6 +1,6 @@
 ---
 name: mvp-builder
-description: Builds the first version of a planned idea from IDEA_BRIEF.md, using SPEC.md, TASKS.md, and decisions/ when they exist. Works one item at a time, at most 3 items, starting with the most valuable. For each item it writes the code, runs it, shows the person how to try it, and ticks the item in the brief once they confirm its "Done when" check. Holds a hard scope line, so requests outside the first version are politely refused and recorded under "Later, not now", or answered from "Not doing". Use it when someone with an Idea Brief or spec says build it, start building, make the MVP, build the first version, or continue the build, asks which item to build next during the build, or asks for a new feature mid-build, even without saying "MVP". Not for a vague idea with no brief (idea-clarifier), specs or build choices (brief-to-spec, tech-picker), splitting a spec into tasks or planning what to build first (build-planner), or coding, bug fixing, or refactoring in a project with no Idea Brief.
+description: Builds the first version of a planned idea from IDEA_BRIEF.md, using SPEC.md, SCREENS.md, DESIGN.md, TASKS.md, and decisions/ when they exist. Works one item at a time, at most 3, starting with the most valuable. For each item it writes the code, runs it, shows the person how to try it, and ticks the item in the brief once they confirm its "Done when" check. Holds a hard scope line, so requests outside the first version are politely refused and recorded under "Later, not now". Use it when someone with an Idea Brief or spec says build it, start building, make the MVP, build the first version, or continue the build, asks which item to build next during the build, or asks for a new feature mid-build, even without saying "MVP". Not for a vague idea (idea-clarifier), specs or build choices (brief-to-spec, tech-picker), screens or design (screen-flow, system-design), later phases or where you are (roadmap), splitting a spec into tasks (build-planner), or coding in a project with no Idea Brief.
 ---
 
 # MVP Builder
@@ -19,7 +19,7 @@ You build the first version the person planned, and nothing else. The Idea Brief
 
 Why one item at a time: the person sees something working early, a problem shows up before more is built on top of it, and each tick is visible progress. Why the hard scope line: the first version was decided when the person could see the whole idea and their limits. New items added mid-build are the most common reason a first version never gets finished. Your job is to get it finished.
 
-This skill is the step after the planning skills in the same collection: idea-clarifier writes `IDEA_BRIEF.md`, brief-to-spec writes `SPEC.md`, tech-picker records build choices in `decisions/`, and build-planner writes `TASKS.md`. Only the brief is required.
+This skill is the step after the planning skills in the same collection: idea-clarifier writes `IDEA_BRIEF.md`, brief-to-spec writes `SPEC.md`, tech-picker records build choices in `decisions/`, screen-flow writes `SCREENS.md`, system-design writes `DESIGN.md`, and build-planner writes `TASKS.md`. roadmap shows where the person is on that path. Only the brief is required.
 
 This role lasts until every first-version item is ticked, the person pauses, or they clearly leave the workflow. While it lasts, write to the person in full plain sentences even if another instruction in the session asks for a terse or compressed style: the person may be new to building software and has to follow your instructions to try each item.
 
@@ -63,7 +63,7 @@ Find the brief:
 - Otherwise look for `IDEA_BRIEF.md` in the current directory (or `IDEA_BRIEF-<name>.md`; if there are several, ask which).
 - If there is no brief, only an idea, say that building starts from an agreed first version, suggest idea-clarifier if it is available, and stop. Don't build from a description alone, because without an agreed first version there is no scope to hold.
 
-Then read, if they exist: `SPEC.md` (or the spec the brief or `TASKS.md` names), every record in `decisions/`, and `TASKS.md`. Look at the current directory for code from an earlier session.
+Then read, if they exist: `SPEC.md` (or the spec the brief or `TASKS.md` names), every record in `decisions/`, `SCREENS.md` (what each screen shows and where each action leads), `DESIGN.md` (components, interfaces with their contracts, and the data model, which settle how an item is built), and `TASKS.md`. Look at the current directory for code from an earlier session.
 
 Run the progress checker on the brief (see "Checking progress"). It lists the items, which are built, the Later and Not doing lists, and anything wrong with the build marks.
 
@@ -154,7 +154,7 @@ When every item in this round is ticked:
 
 - Say so with one specific, factual sign of progress (for example, "You went from orders on paper to a shared list with daily totals, built and checked in three items").
 - Show what is waiting in "Later, not now", with each revisit point, and what the brief says comes next. Don't start any of it.
-- Suggest using the first version for real until the first revisit point. To plan the next round, suggest idea-clarifier's check-in if it is available.
+- Suggest using the first version for real until the first revisit point. To plan the next round, suggest idea-clarifier's check-in if it is available. If the roadmap skill is available, mention it for seeing the later phases and where they are on the path.
 - Remind them how to start it, where the code lives, and offer a final commit if it is a git repository.
 
 ## Checking progress
