@@ -229,8 +229,10 @@ def split_top_level(text: str) -> list[str]:
 def list_items(inline: str, body: list[str]) -> list[str]:
     items = [ln.strip() for ln in body if LIST_ITEM_RE.match(ln)]
     if not items and inline.lower().rstrip(".") not in EMPTY_VALUES and inline != NOT_DECIDED:
-        # An inline value holds one item per comma, each with its note in parentheses.
-        items = split_top_level(inline)
+        # An inline value may hold several items, each ending in its note in parentheses
+        # ('a (later: x), b (later: y)'). A comma in one item's wording is not a split.
+        parts = split_top_level(inline)
+        items = parts if len(parts) > 1 and all(p.rstrip(".;").endswith(")") for p in parts) else [inline]
     return items
 
 
@@ -380,6 +382,9 @@ def check_where(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report)
             rep.error(f"line {i + 1}: step line must be '- <n>. <step> (<skill>): <file>, <status>'")
             continue
         num, skill, status = int(m.group(1)), m.group(3), m.group(5).strip()
+        if num in seen:
+            rep.error(f"line {i + 1}: step {num} is listed twice under '## Where you are'; keep one line per step")
+            continue
         seen[num] = i
         step = next((st for st in STEPS if st[0] == num), None)
         if step is None:
@@ -564,9 +569,10 @@ def check_against_brief(phases: list[Phase], notdoing: list[str], current: str |
                     want = f"(built: {it['built']})" if it["built"] else NOT_BUILT
                     rep.error(f"line {lineno}: build mark differs from the brief; copy it from the brief: {want}")
             elif key in later:
-                if ph.ident == "P1":
+                # Later items go in a phase after the current one; P1 and every started phase hold the first version.
+                if ph.ident in started:
                     rep.error(
-                        f"line {lineno}: '{bare(item)[:60]}' is under 'Later, not now' in the brief but sits in P1; "
+                        f"line {lineno}: '{bare(item)[:60]}' is under 'Later, not now' in the brief but sits in {ph.ident}; "
                         "moving it into the first version goes through idea-clarifier"
                     )
             elif key in nd:
@@ -657,6 +663,29 @@ def read_text(path: Path) -> str:
         return ""
 
 
+def spec_fids(first: list[dict], spec: str) -> dict[int, int | None]:
+    """Map each brief item's position to the spec F number that covers it, or None.
+
+    Wording decides first, since brief-to-spec keeps a built item's F ID and gives a
+    new item the next free number, so positions drift when an item is dropped. An
+    item whose wording matches no heading falls back to F<position>, so a reworded
+    heading still counts, but only when no other brief item's wording claims it.
+    Empty when the spec has no F headings.
+    """
+    heads = {int(m.group(1)): normalise(m.group(2)) for m in map(SPEC_ITEM_RE.match, spec.splitlines()) if m}
+    if not heads:
+        return {}
+    by_words = {words: n for n, words in heads.items()}
+    claimed = {by_words[normalise(it["text"])] for it in first if normalise(it["text"]) in by_words}
+    out: dict[int, int | None] = {}
+    for it in first:
+        n = by_words.get(normalise(it["text"]))
+        if n is None and it["num"] in heads and it["num"] not in claimed:
+            n = it["num"]
+        out[it["num"]] = n
+    return out
+
+
 def next_step(st: dict, brief: Brief | None, folder: Path) -> str:
     """The one skill to run next and why. Same order as 'The Next rule' in SKILL.md."""
     if brief is None:
@@ -689,12 +718,10 @@ def next_step(st: dict, brief: Brief | None, folder: Path) -> str:
         return "brief-to-spec, because the spec is not Final yet."
 
     spec = read_text(folder / "SPEC.md")
-    # brief-to-spec keeps the brief's numbering, so brief item n is spec F<n>; match by
-    # number, as mvp-builder's check_progress.py does, so a reworded heading still counts.
-    spec_nums = {int(m.group(1)) for m in map(SPEC_ITEM_RE.match, spec.splitlines()) if m}
+    fids = spec_fids(brief.first, spec)
     todo = [it for it in agreed if not it["built"]]
-    if spec_nums:
-        missing = [it for it in todo if it["num"] not in spec_nums]
+    if fids:
+        missing = [it for it in todo if fids[it["num"]] is None]
         if missing:
             return (f"brief-to-spec, because the spec does not cover '{normalise_case(missing[0]['text'])[:50].strip()}' yet; "
                     "the spec is updated for the current phase before it is built.")
@@ -711,12 +738,13 @@ def next_step(st: dict, brief: Brief | None, folder: Path) -> str:
                 "screen-flow and system-design are optional before it.")
     if st["TASKS.md"] != "Final":
         return "build-planner, because TASKS.md is not Final yet."
-    if spec_nums:
+    if fids:
         tasks = read_text(folder / "TASKS.md")
         epics = {int(m.group(1)) for m in map(EPIC_RE.match, tasks.splitlines()) if m}
         for it in todo:
-            if it["num"] in spec_nums and it["num"] not in epics:
-                return f"build-planner, because TASKS.md has no tasks for F{it['num']} yet."
+            n = fids[it["num"]]
+            if n is not None and n not in epics:
+                return f"build-planner, because TASKS.md has no tasks for F{n} yet."
     if started:
         return f"mvp-builder, because {left}; it continues with the next one."
     return "mvp-builder, because the plan is ready and nothing is built yet; it starts with the most valuable item."

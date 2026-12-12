@@ -78,6 +78,11 @@ OPTIONAL_LABELS = {"C": ["Screens:"], "I": [], "D": []}
 ENTITY_SECTION = {"C": "Components", "I": "Interfaces", "D": "Data model"}
 ENTITY_NAME = {"C": "component", "I": "interface", "D": "data entity"}
 MULTILINE = {"Contract:", "Errors:", "Fields:", "Roles:", "Choices:"}
+# Open questions labels whose value may be a list on the lines below (the template
+# asks for "Spec changes needed:" as a numbered list).
+OPEN_LIST_LABELS = {"Open decisions:", "Suggestions not yet accepted:", "Waiting on tech-picker:",
+               "Spec changes needed:", "Still to research:"}
+LIST_LINE_RE = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+\S")
 
 KINDS = ("http endpoint", "event", "queue", "function call", "file", "outside api")
 
@@ -203,6 +208,12 @@ def label_value(lines: list[str], start: int, end: int, label: str) -> str | Non
                     if ln.startswith("- ") or ln.startswith("  "):
                         parts.append(ln.strip())
                     else:
+                        break
+            elif label in OPEN_LIST_LABELS and not parts[0]:
+                for ln in lines[i + 1:end]:
+                    if LIST_LINE_RE.match(ln):
+                        parts.append(ln.strip())
+                    elif ln.strip():
                         break
             return "\n".join(p for p in parts if p)
     return None

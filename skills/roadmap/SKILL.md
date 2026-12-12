@@ -121,7 +121,7 @@ Go down this list and stop at the first match. The script uses the same order.
 5. Nothing built, `IDEA_CHECK.md` is Draft, and no spec yet: idea-check, to finish it or set it aside.
 6. No `SPEC.md`: mvp-builder if building already started without a spec; otherwise brief-to-spec, noting idea-check is optional before it.
 7. Spec Draft: tech-picker if a record in `decisions/` is Proposed; otherwise brief-to-spec.
-8. A first-version item not built yet has no heading in the spec (brief item n is `### F<n>.`, matched by number, so a reworded heading still counts): brief-to-spec, to update the spec for the current phase.
+8. A first-version item not built yet has no heading in the spec: brief-to-spec, to update the spec for the current phase. An item matches the `### F<n>.` heading with its wording; if none has it, brief item n matches `F<n>` when no other item's wording claims that heading, so a reworded heading still counts.
 9. `SCREENS.md` Draft: screen-flow. `DESIGN.md` Draft: system-design. Either may also be set aside.
 10. No `TASKS.md`: mvp-builder if building already started; otherwise build-planner, noting screen-flow and system-design are optional before it.
 11. Tasks Draft, or no tasks yet for a first-version item that isn't built: build-planner.

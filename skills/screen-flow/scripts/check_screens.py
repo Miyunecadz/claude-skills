@@ -124,10 +124,26 @@ def split_sections(lines: list[str]) -> dict[str, tuple[int, int]]:
     return out
 
 
+# Open questions labels whose value may be a list on the lines below (the template
+# asks for "Spec changes needed:" as a numbered list).
+OPEN_LIST_LABELS = {"Open decisions:", "Suggestions not yet accepted:", "Spec changes needed:"}
+LIST_LINE_RE = re.compile(r"^\s*(?:\d+[.)]|[-*])\s+\S")
+
+
 def label_value(lines: list[str], start: int, end: int, label: str) -> str | None:
-    for ln in lines[start:end]:
+    for i in range(start, end):
+        ln = lines[i]
         if ln.startswith(label):
-            return ln[len(label):].strip()
+            value = ln[len(label):].strip()
+            if label in OPEN_LIST_LABELS and not value:
+                items = []
+                for nxt in lines[i + 1:end]:
+                    if LIST_LINE_RE.match(nxt):
+                        items.append(nxt.strip())
+                    elif nxt.strip():
+                        break
+                value = "\n".join(items)
+            return value
     return None
 
 

@@ -275,6 +275,14 @@ class WhereSectionTests(unittest.TestCase):
         self.assertIn("WARN: line 12: status 'mostly done'", r.stdout)
 
 
+class RepeatedStepTests(unittest.TestCase):
+    def test_step_listed_twice_fails(self):
+        line = "- 3. Write the spec (brief-to-spec): SPEC.md, Final\n"
+        r = run("-", stdin=good().replace(line, line + line.replace("Final", "Draft")))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("step 3 is listed twice", r.stdout)
+
+
 class PhaseTests(unittest.TestCase):
     def test_later_phase_missing_why_fails(self):
         text = re.sub(r"Why this order: payments.*\n", "", good())
@@ -389,6 +397,31 @@ class AgainstBriefTests(unittest.TestCase):
             r = self.check(good(), brief=path)
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertNotIn("in no phase", r.stdout)
+
+    def test_inline_item_with_comma_in_wording_stays_one_item(self):
+        brief = BRIEF.read_text(encoding="utf-8").replace(
+            "Not doing (and why): a customer-facing order page (you said: orders stay by phone and in person)",
+            "Not doing (and why): a customer-facing order page, because orders stay by phone and in person",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "IDEA_BRIEF.md"
+            path.write_text(brief, encoding="utf-8")
+            text = good().replace(
+                "- a customer-facing order page (from brief: orders stay by phone and in person)",
+                "- a customer-facing order page, because orders stay by phone and in person",
+            )
+            r = self.check(text, brief=path)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("'## Not doing' has an item the brief does not", r.stdout)
+
+    def test_later_item_in_current_later_phase_fails(self):
+        text = good().replace("Current phase: P1", "Current phase: P2").replace(
+            "- a text message when an order is ready\n", "- a text message when an order is ready\n- taking payments\n"
+        )
+        text = text.split("### P3.")[0] + "## Not doing" + text.split("## Not doing", 1)[1]
+        r = self.check(text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("'taking payments' is under 'Later, not now' in the brief but sits in P2", r.stdout)
 
     def test_first_version_item_missing_fails(self):
         r = self.check(good().replace("- See what to bake each day (not built yet)\n", ""))
@@ -602,6 +635,17 @@ class WhereModeTests(unittest.TestCase):
         with Folder(spec=spec, tasks=tasks) as f:
             r = f.where()
         self.assertTrue(next_line(r.stdout).startswith("Next: build-planner, because TASKS.md has no tasks for F2"), r.stdout)
+
+    def test_dropped_item_does_not_shift_spec_ids(self):
+        # The spec keeps F3 for a brief item that moved up when item 2 was dropped;
+        # the new item at position 3 is not covered by F3.
+        spec = SPEC.read_text(encoding="utf-8") + "\n### F3. Print a daily list\n"
+        brief = BRIEF.read_text(encoding="utf-8").replace(
+            ITEM2, "2. Print a daily list (you said)\n3. Send a text when an order is ready (you said)", 1
+        )
+        with Folder(brief=brief, spec=spec) as f:
+            r = f.where()
+        self.assertTrue(next_line(r.stdout).startswith("Next: brief-to-spec, because the spec does not cover 'Send a text"), r.stdout)
 
     def test_spec_item_without_tasks_points_to_build_planner(self):
         tasks = TASKS.read_text(encoding="utf-8").replace("Epic: F2. See what to bake each day", "Epic: F1. Take an order in one place")

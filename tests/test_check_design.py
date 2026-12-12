@@ -394,6 +394,24 @@ class CoverageTests(unittest.TestCase):
         self.assertIn("WARN: Coverage: AC2.2 names C2, but C2's 'Covers:' lists neither AC2.2 nor F2", r.stdout)
 
 
+class OpenQuestionListTests(unittest.TestCase):
+    LIST = "Spec changes needed:\n1. Add an edge case for a wrong password under F1.\n2. Add a role rule for staff.\n"
+
+    def test_numbered_spec_changes_in_draft_passes(self):
+        r = run("-", stdin=as_draft(good()).replace("Spec changes needed: None\n", self.LIST))
+        self.assertNotIn("'Spec changes needed:' is empty", r.stdout)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_numbered_spec_changes_in_final_fails(self):
+        r = run("-", stdin=good().replace("Spec changes needed: None\n", self.LIST))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("'Spec changes needed:' must be None", r.stdout)
+
+    def test_label_with_nothing_below_is_empty(self):
+        r = run("-", stdin=as_draft(good()).replace("Spec changes needed: None\n", "Spec changes needed:\n"))
+        self.assertIn("'Spec changes needed:' is empty", r.stdout)
+
+
 class UsageTests(unittest.TestCase):
     def test_no_arguments(self):
         self.assertEqual(run().returncode, 2)
