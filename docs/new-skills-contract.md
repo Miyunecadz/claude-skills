@@ -20,7 +20,7 @@ idea-clarifier -> idea-check (optional) -> brief-to-spec + tech-picker -> screen
 
 ## Rules every new skill follows
 
-- Follow `docs/authoring-skills.md`: frontmatter only `name` and `description` (under 1,536 characters), `SKILL.md` under 500 lines, `references/` for long material, `${CLAUDE_SKILL_DIR}` for bundled paths.
+- Follow `docs/authoring-skills.md`: frontmatter only `name` and `description` (1,024 characters or fewer), `SKILL.md` under 500 lines, `references/` for long material, `${CLAUDE_SKILL_DIR}` for bundled paths.
 - Mirror the existing skills' structure: "Your role", "Rules for every reply", "How the conversation goes" with numbered steps, "Before you show a full <file>, check it", "Special cases". Ship `templates/<file>.md`, `references/example.md`, and a checker named after the file it checks (underscores, never hyphens, so `unittest discover` finds the test module): `scripts/check_idea_check.py`, `scripts/check_screens.py`, `scripts/check_design.py`, `scripts/check_roadmap.py`.
 - Each skill is self-contained: `${CLAUDE_SKILL_DIR}` reaches only its own folder, so never point at another skill's files at run time. Copy what you need (idea-check ships its own fact-checking reference; the screens and design checkers copy the spec ID patterns and take `--spec SPEC.md`, as `check_tasks.py` does).
 - Never write code that implements the product. Each skill writes only its own file, and only after the person agrees, the same way the existing skills ask before saving.
