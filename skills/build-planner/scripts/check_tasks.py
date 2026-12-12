@@ -47,6 +47,7 @@ KNOWN_TYPES = {"Story", "Task"}
 TASK_RE = re.compile(r"^###\s+T(\d+)\.\s+(\S.*)$")
 TASK_ID_RE = re.compile(r"^T(\d+)$")
 SPEC_REF_RE = re.compile(r"^(F\d+|S\d+\.\d+|AC\d+\.\d+|E\d+\.\d+)$")
+DESIGN_REF_RE = re.compile(r"^(SC|C|I|D)\d+$")
 EPIC_RE = re.compile(r"^(Setup|F\d+\.\s+\S.*)$")
 ESTIMATE_RE = re.compile(r"^(\d+)\s*min$")
 STATUS_RE = re.compile(r"^(To do|Done|Dropped:\s*\S.*)$")
@@ -160,7 +161,7 @@ def parse_tasks(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report)
         task = Task(int(m.group(1)), m.group(2).strip(), i + 1)
         end = heads[k + 1] if k + 1 < len(heads) else e
         for ln in lines[i + 1:end]:
-            for label in TASK_LABELS + ["Owner:"]:
+            for label in TASK_LABELS + ["Owner:", "Design:"]:
                 if ln.startswith(label) and label not in task.fields:
                     task.fields[label] = ln[len(label):].strip()
         tasks.append(task)
@@ -196,6 +197,12 @@ def check_tasks(tasks: list[Task], rep: Report) -> None:
             for ref in split_list(covers):
                 if not SPEC_REF_RE.match(ref):
                     rep.error(f"{t.ident}: 'Covers:' has '{ref}'; use spec IDs (F1, S1.1, AC1.1, E1.1) or 'Setup: <decision>'")
+
+        design = t.fields.get("Design:")
+        if design is not None and design != "None":
+            for ref in split_list(design):
+                if not DESIGN_REF_RE.match(ref):
+                    rep.error(f"{t.ident}: 'Design:' has '{ref}'; use SCREENS.md and DESIGN.md IDs (SC1, C1, I1, D1) or 'None'")
 
         est = t.fields.get("Estimate:")
         if est:

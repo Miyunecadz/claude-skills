@@ -58,6 +58,19 @@ class JiraTests(unittest.TestCase):
         self.assertIn("Done check: Given the helper is signed in", t7["Description"])
 
 
+class DesignLineTests(unittest.TestCase):
+    def test_design_line_goes_into_the_description(self):
+        text = GOOD.read_text(encoding="utf-8").replace(
+            "Covers: Setup: a hosted database\n", "Covers: Setup: a hosted database\nDesign: C2, D1\n", 1)
+        r = run("-", "--format", "jira", stdin=text)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(any("Design: C2, D1" in row["Description"] for row in rows(r.stdout)))
+
+    def test_no_design_line_without_design(self):
+        r = run(str(GOOD), "--format", "jira")
+        self.assertFalse(any("Design:" in row["Description"] for row in rows(r.stdout)))
+
+
 class AsanaTests(unittest.TestCase):
     def test_columns_and_sections(self):
         r = run(str(GOOD), "--format", "asana")

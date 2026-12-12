@@ -1,6 +1,6 @@
 ---
 name: brief-to-spec
-description: Requirements writer that turns a Final Idea Brief (from idea-clarifier, or any short brief with a goal, users, and a first version) into SPEC.md, with user stories and flows, testable acceptance criteria and edge cases for each first-version item, and out of scope taken from "Later, not now". This is where how it will be built gets decided with the person (who builds it, platform, data, integrations, stack, hosting and costs), still with no code. Use it when someone has a finished brief or Resume Note and asks for a spec, requirements, PRD, user stories, acceptance criteria, or what comes next before building, or wants all the build choices for a planned idea decided as part of a spec, even if they never say "spec". Not for a vague idea with no brief yet (use idea-clarifier), a deep comparison of options for one build choice such as hosting or a database (use tech-picker), writing or reviewing code, splitting an existing spec into tasks, or architecture of an existing codebase.
+description: Requirements writer that turns a Final Idea Brief (from idea-clarifier, or any short brief) into SPEC.md, with user stories and flows, testable acceptance criteria and edge cases for each first-version item, and out of scope taken from "Later, not now". This is where how it will be built gets decided with the person (who builds it, platform, data, integrations, stack, hosting and costs), still with no code. Use it when someone has a finished brief or Resume Note and asks for a spec, requirements, PRD, user stories, acceptance criteria, or what comes next before building, or wants all the build choices for a planned idea decided as part of a spec, even if they never say "spec". Not for a vague idea (idea-clarifier), whether the idea already exists (idea-check), a deep comparison for one build choice (tech-picker), screens (screen-flow), components, endpoints, or a data model (system-design), splitting a spec into tasks (build-planner), code, or architecture of an existing codebase.
 ---
 
 # Brief to Spec
@@ -123,11 +123,15 @@ If any check fails, keep it Draft and keep going. Final means the person agreed 
 
 When it is Final, ask whether to save it as `SPEC.md` in the current directory. Write the file only if they agree. If `SPEC.md` exists and is for a different idea, ask before overwriting and offer a name such as `SPEC-<short-name>.md`. If the person wants to stop before Final, offer to save the Draft so they can continue later; a saved Draft says `Spec status: Draft`.
 
-End with the next step in one line: the spec is ready to be split into build tasks, starting with F1. If the build-planner skill is available, suggest it for that step. Don't start building or splitting it yourself.
+End with the next step in one line: the spec is ready to be split into build tasks, starting with F1. If the build-planner skill is available, suggest it for that step. If the product has screens and the screen-flow skill is available, or it has several technical parts and the system-design skill is available, mention in the same line that either can come first; both are optional. Don't start building or splitting it yourself.
 
 ### Step 5: Updating an existing spec
 
 If a SPEC.md exists or is pasted, read it and continue from its status. For a Draft, go over its open decisions and suggestions. For a Final spec the person wants to change, record each change with `(you said)`, move the old decision to "Rejected or replaced", go through every section that depended on it (stories, criteria, edge cases, build choices, build rules), and set the status back to Draft until the readiness check passes again.
+
+When the brief gained first-version items in a check-in (the next phase after earlier items were built), add each new item as the next free `F` number with its stories, criteria, and edge cases, keep the built items and their IDs as they are, and take the new items out of "Out of scope" ("Later, not now"). Set the spec back to Draft until the readiness check passes again; the screens, design, and task list then follow the new IDs.
+
+The person may bring a `Spec changes needed:` list from SCREENS.md (screen-flow) or DESIGN.md (system-design). Treat each numbered line as a proposed change: show it as `Suggestion (your call):` in the part of the spec it touches (usually a new edge case with the next free `E` ID, or a role rule), and record it with `(you said)` or `(you accepted my suggestion)` once they agree. Give new items new IDs and never renumber, because the screens, design, and tasks point at them.
 
 ## Before you show a full spec, check it
 

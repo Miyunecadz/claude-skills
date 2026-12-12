@@ -73,6 +73,24 @@ class GoodInputTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
 
 
+class DesignLineTests(unittest.TestCase):
+    def with_design(self, value):
+        return good().replace("Covers: Setup: a hosted database\n", f"Covers: Setup: a hosted database\nDesign: {value}\n", 1)
+
+    def test_design_ids_pass(self):
+        r = run("-", stdin=self.with_design("SC2, C1, I3, D1"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_design_none_passes(self):
+        r = run("-", stdin=self.with_design("None"))
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_spec_id_in_design_fails(self):
+        r = run("-", stdin=self.with_design("AC1.1"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("'Design:' has 'AC1.1'", r.stdout)
+
+
 class SizeAndOrderTests(unittest.TestCase):
     def test_estimate_over_60_fails(self):
         text = good().replace("Estimate: 60 min\nDo: Add a \"New order\"", "Estimate: 90 min\nDo: Add a \"New order\"")

@@ -16,6 +16,7 @@ Copy the structure below exactly. Keep every heading and label as written; the c
 - `Done check:` says what to do and what you should see. Prefer the spec's acceptance criterion, copied or narrowed.
 - `Status:` is `To do`, `Done`, or `Dropped: <reason>`.
 - `Owner:` is optional, only when several people build it.
+- `Design:` is optional, only when SCREENS.md or DESIGN.md exists: the screen and design IDs the task builds (`SC2, C1, I1, D1`), separated by commas. Coverage still counts spec IDs only, so `Covers:` stays filled.
 - "Coverage" lists every AC and E ID in the spec, one per line, with the tasks that cover it. `Not covered:` is `None` in a Final list.
 - "Tracker" says where the tasks also live. `Created:` maps task IDs to issue numbers or ticket keys after they exist, or `None`.
 

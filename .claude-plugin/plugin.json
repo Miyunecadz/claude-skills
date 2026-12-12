@@ -1,7 +1,7 @@
 {
   "name": "miyunecadz-skills",
   "version": "2.2.0",
-  "description": "Personal collection of Claude Code skills. Includes idea-clarifier, a plan-only partner that turns a vague idea into a goal, a sized plan, and a first step of 60 minutes or less, brief-to-spec, which turns a finished brief into SPEC.md with user stories, acceptance criteria, edge cases, and build decisions, tech-picker, which compares 2 or 3 options for one build choice with checked prices and records the decision, build-planner, which turns the spec into ordered tasks of 60 minutes or less in TASKS.md, GitHub issues, Jira, or Asana, and mvp-builder, which builds the first version one item at a time, ticks each item in the brief once the person confirms it works, and adds anything outside the first version to Later.",
+  "description": "Personal collection of Claude Code skills that take an idea from a loose thought to a built first version. idea-clarifier turns a vague idea into a goal, a sized plan, and a first step of 60 minutes or less. idea-check tests whether something already does the job and whether the riskiest assumption holds. brief-to-spec turns the brief into SPEC.md with user stories, acceptance criteria, edge cases, and build decisions. tech-picker compares 2 or 3 options for one build choice with checked prices and records the decision. screen-flow describes every screen in plain words in SCREENS.md. system-design writes the technical design in DESIGN.md: components, interfaces, and data model. build-planner turns the spec into ordered tasks of 60 minutes or less in TASKS.md, GitHub issues, Jira, or Asana. mvp-builder builds the first version one item at a time and ticks each item once the person confirms it works. roadmap shows where you are on the path, the one next step, and the phases after the first version.",
   "author": {
     "name": "miyunecadz"
   },
@@ -20,6 +20,13 @@
     "tech-stack",
     "decision-record",
     "mvp",
-    "build"
+    "build",
+    "screens",
+    "user-flow",
+    "system-design",
+    "architecture",
+    "data-model",
+    "roadmap",
+    "idea-validation"
   ]
 }

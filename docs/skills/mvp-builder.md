@@ -9,12 +9,16 @@ It builds only the first version. Anything else you ask for along the way is pol
 | Step | Skill | Produces |
 |---|---|---|
 | 1 | [idea-clarifier](idea-clarifier.md) | `IDEA_BRIEF.md`: the goal, the first version, the plan |
+| 1a | [idea-check](idea-check.md) (optional) | `IDEA_CHECK.md`: existing alternatives, signs of demand, and a verdict |
 | 2 | [brief-to-spec](brief-to-spec.md) | `SPEC.md`: stories, acceptance criteria, edge cases, and how it will be built |
-| 2a | [tech-picker](tech-picker.md) | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
-| 3 | [build-planner](build-planner.md) | `TASKS.md`: tasks of 60 minutes or less |
+| 2a | [tech-picker](tech-picker.md) (optional) | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
+| 2b | [screen-flow](screen-flow.md) (optional) | `SCREENS.md`: every screen, what it shows, and where each action leads |
+| 2c | [system-design](system-design.md) (optional) | `DESIGN.md`: components, interfaces, and data model, for a developer to review |
+| 3 | [build-planner](build-planner.md) | `TASKS.md`: build tasks of 60 minutes or less, in order |
 | 4 | mvp-builder | the working first version, with each item ticked in `IDEA_BRIEF.md` |
+| Any time | [roadmap](roadmap.md) | `ROADMAP.md`: where you are on this path, the one next step, and the phases after the first version |
 
-Only the brief is required. If `SPEC.md`, `decisions/`, or `TASKS.md` exist, mvp-builder uses them: the spec for how each item behaves and how it is built, the decision records for build choices, and the task list for the order of work inside an item. Without a spec, it suggests the simplest way to build that fits your brief's time and money, and asks before using it.
+Only the brief is required. If `SPEC.md`, `decisions/`, `SCREENS.md`, `DESIGN.md`, or `TASKS.md` exist, mvp-builder uses them: the spec for how each item behaves and how it is built, the decision records for build choices, the screens for what each screen shows, the design for components, contracts, and data, and the task list for the order of work inside an item. Without a spec, it suggests the simplest way to build that fits your brief's time and money, and asks before using it.
 
 ## What a session looks like
 

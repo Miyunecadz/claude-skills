@@ -79,7 +79,7 @@ Paste the Resume Note at the start of a new chat, or point the skill at a saved 
 /miyunecadz-skills:idea-clarifier IDEA_BRIEF.md
 ```
 
-- Brief status Final: it checks in with "How did the first step go?" It never asks why you did not do something. If you have not started, it offers a smaller step of 15 minutes or less. Whatever you report goes under "Progress so far". When the plan says it is time to build, it points you to brief-to-spec.
+- Brief status Final: it checks in with "How did the first step go?" It never asks why you did not do something. If you have not started, it offers a smaller step of 15 minutes or less. Whatever you report goes under "Progress so far". When the plan says it is time to build, it points you to brief-to-spec. When every first-version item is built, it helps you start the next phase: you pick which "Later, not now" items come in, the built items keep their marks, and the brief goes back to Draft until it is ready again.
 - Brief status Draft: it picks up the unfinished planning.
 - Brief status Parked or Dropped: it asks whether you want to pick the idea up again. Parking or dropping an idea is a valid outcome.
 - A note from the earlier version of this skill (with "Open proposals / decisions" or "Still unknown / to research"): it keeps everything, moves it into the new fields, and confirms a few items before the brief can be Final again.
@@ -89,6 +89,8 @@ Claude only knows what is in the current chat or the files you point it to. It c
 ## After the brief
 
 When your plan reaches the point of building, the next step is a spec that decides how it will be built: [brief-to-spec](brief-to-spec.md) turns the Final brief into `SPEC.md`. If you paste a Final Resume Note and ask for a spec, idea-clarifier points you there instead of starting a check-in.
+
+If you want to know first whether something already does the job, or whether the brief's riskiest assumption holds, [idea-check](idea-check.md) tests it and writes `IDEA_CHECK.md` with lines to paste into the brief. idea-clarifier reads that file next to the brief and offers only the lines the brief doesn't hold yet. [roadmap](roadmap.md) shows where you are on the whole path at any point.
 
 ## Saving the brief
 

@@ -9,9 +9,14 @@ It compares and records. It does not build. It installs nothing, creates no acco
 | Step | Skill | Produces |
 |---|---|---|
 | 1 | [idea-clarifier](idea-clarifier.md) | `IDEA_BRIEF.md`: the goal, the first version, the plan |
+| 1a | [idea-check](idea-check.md) (optional) | `IDEA_CHECK.md`: existing alternatives, signs of demand, and a verdict |
 | 2 | [brief-to-spec](brief-to-spec.md) | `SPEC.md`: stories, acceptance criteria, edge cases, and how it will be built |
-| 2a | tech-picker | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
+| 2a | tech-picker (optional) | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
+| 2b | [screen-flow](screen-flow.md) (optional) | `SCREENS.md`: every screen, what it shows, and where each action leads |
+| 2c | [system-design](system-design.md) (optional) | `DESIGN.md`: components, interfaces, and data model, for a developer to review |
 | 3 | [build-planner](build-planner.md) | `TASKS.md`: build tasks of 60 minutes or less, in order |
+| 4 | [mvp-builder](mvp-builder.md) | the working first version, with each item ticked in `IDEA_BRIEF.md` |
+| Any time | [roadmap](roadmap.md) | `ROADMAP.md`: where you are on this path, the one next step, and the phases after the first version |
 
 brief-to-spec covers every build area at a normal depth. When one of them is hard (similar-looking options, a tight budget, or an answer that depends on current prices or on what your devices can build), tech-picker goes deep on it. brief-to-spec reads the records in `decisions/` and fills the matching line of the spec, so you don't answer the same question twice.
 

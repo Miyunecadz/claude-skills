@@ -127,6 +127,19 @@ class FaultTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("plan has 6 items; the limit is 5", r.stdout)
 
+    def test_built_outcomes_do_not_count_toward_the_limit(self):
+        # A later phase: three items built in round one, three new ones brought in by a check-in.
+        text = fixture("brief_build_progress.md")
+        start = text.index("First version includes")
+        block_end = text.index("Later, not now", start)
+        items = "".join(
+            f"{n}. Item {n} (you said){' (built: 2026-12-08)' if n <= 3 else ''}\n   Done when: it works\n"
+            for n in range(1, 7)
+        )
+        head = text[:start] + text[start:].split("\n", 1)[0] + "\n"
+        r = run("-", stdin=head + items + "\n" + text[block_end:])
+        self.assertNotIn("first version has", r.stdout)
+
     def test_supporting_requirements_do_not_count_as_outcomes(self):
         # good_draft has 2 outcomes, each with indented sub-items.
         r = run(str(FIXTURES / "good_draft.md"))
