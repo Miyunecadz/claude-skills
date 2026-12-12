@@ -374,6 +374,22 @@ class AgainstBriefTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("'Later, not now' item 'taking payments' from the brief is in no phase", r.stdout)
 
+    def test_inline_later_list_passes(self):
+        brief = BRIEF.read_text(encoding="utf-8").replace(
+            "Later, not now (with when to revisit):\n"
+            "- taking payments (later: revisit after one month of use)\n"
+            "- a text message when an order is ready (later: asked for during the build on 2026-12-08; revisit after the first version is done)\n",
+            "Later, not now (with when to revisit): taking payments (later: revisit after one month of use), "
+            "a text message when an order is ready (later: asked for during the build on 2026-12-08, revisit after the first version is done)\n",
+        )
+        self.assertIn("Later, not now (with when to revisit): taking", brief)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "IDEA_BRIEF.md"
+            path.write_text(brief, encoding="utf-8")
+            r = self.check(good(), brief=path)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("in no phase", r.stdout)
+
     def test_first_version_item_missing_fails(self):
         r = self.check(good().replace("- See what to bake each day (not built yet)\n", ""))
         self.assertEqual(r.returncode, 1)
@@ -573,6 +589,19 @@ class WhereModeTests(unittest.TestCase):
         self.assertIn("2 of 3 built", r.stdout)
         self.assertTrue(next_line(r.stdout).startswith("Next: brief-to-spec, because the spec does not cover 'Tell customers"))
         self.assertNotIn("(you said)", next_line(r.stdout))
+
+    def test_reworded_spec_heading_still_counts(self):
+        spec = SPEC.read_text(encoding="utf-8").replace("### F2. See what to bake each day", "### F2. See what to bake today")
+        with Folder(spec=spec) as f:
+            r = f.where()
+        self.assertTrue(next_line(r.stdout).startswith("Next: mvp-builder"), r.stdout)
+
+    def test_reworded_spec_heading_without_tasks_points_to_build_planner(self):
+        spec = SPEC.read_text(encoding="utf-8").replace("### F2. See what to bake each day", "### F2. See what to bake today")
+        tasks = TASKS.read_text(encoding="utf-8").replace("Epic: F2. See what to bake each day", "Epic: F1. Take an order in one place")
+        with Folder(spec=spec, tasks=tasks) as f:
+            r = f.where()
+        self.assertTrue(next_line(r.stdout).startswith("Next: build-planner, because TASKS.md has no tasks for F2"), r.stdout)
 
     def test_spec_item_without_tasks_points_to_build_planner(self):
         tasks = TASKS.read_text(encoding="utf-8").replace("Epic: F2. See what to bake each day", "Epic: F1. Take an order in one place")

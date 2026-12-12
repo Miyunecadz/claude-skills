@@ -209,10 +209,28 @@ def brief_section(lines: list[str], i: int) -> tuple[str, list[str]]:
     return inline, lines[i + 1:end]
 
 
+def split_top_level(text: str) -> list[str]:
+    """Split on commas outside parentheses: 'a (later: x, y), b' -> ['a (later: x, y)', 'b']."""
+    parts, depth, cur = [], 0, []
+    for ch in text:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(depth - 1, 0)
+        if ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+        else:
+            cur.append(ch)
+    parts.append("".join(cur))
+    return [p.strip() for p in parts if p.strip()]
+
+
 def list_items(inline: str, body: list[str]) -> list[str]:
     items = [ln.strip() for ln in body if LIST_ITEM_RE.match(ln)]
     if not items and inline.lower().rstrip(".") not in EMPTY_VALUES and inline != NOT_DECIDED:
-        items = [inline]
+        # An inline value holds one item per comma, each with its note in parentheses.
+        items = split_top_level(inline)
     return items
 
 
@@ -248,6 +266,7 @@ class Brief:
                 if TOP_ITEM_RE.match(ln):
                     text_ = ln.strip()
                     self.first.append({
+                        "num": len(self.first) + 1,
                         "text": text_,
                         "built": build_mark(text_),
                         "agreed": SUGGESTION not in text_ and NOT_DECIDED.lower() not in text_.lower(),
@@ -670,10 +689,12 @@ def next_step(st: dict, brief: Brief | None, folder: Path) -> str:
         return "brief-to-spec, because the spec is not Final yet."
 
     spec = read_text(folder / "SPEC.md")
-    spec_items = {normalise(t): int(n) for n, t in (m.groups() for m in map(SPEC_ITEM_RE.match, spec.splitlines()) if m)}
+    # brief-to-spec keeps the brief's numbering, so brief item n is spec F<n>; match by
+    # number, as mvp-builder's check_progress.py does, so a reworded heading still counts.
+    spec_nums = {int(m.group(1)) for m in map(SPEC_ITEM_RE.match, spec.splitlines()) if m}
     todo = [it for it in agreed if not it["built"]]
-    if spec_items:
-        missing = [it for it in todo if normalise(it["text"]) not in spec_items]
+    if spec_nums:
+        missing = [it for it in todo if it["num"] not in spec_nums]
         if missing:
             return (f"brief-to-spec, because the spec does not cover '{normalise_case(missing[0]['text'])[:50].strip()}' yet; "
                     "the spec is updated for the current phase before it is built.")
@@ -690,13 +711,12 @@ def next_step(st: dict, brief: Brief | None, folder: Path) -> str:
                 "screen-flow and system-design are optional before it.")
     if st["TASKS.md"] != "Final":
         return "build-planner, because TASKS.md is not Final yet."
-    if spec_items:
+    if spec_nums:
         tasks = read_text(folder / "TASKS.md")
         epics = {int(m.group(1)) for m in map(EPIC_RE.match, tasks.splitlines()) if m}
         for it in todo:
-            n = spec_items.get(normalise(it["text"]))
-            if n is not None and n not in epics:
-                return f"build-planner, because TASKS.md has no tasks for F{n} yet."
+            if it["num"] in spec_nums and it["num"] not in epics:
+                return f"build-planner, because TASKS.md has no tasks for F{it['num']} yet."
     if started:
         return f"mvp-builder, because {left}; it continues with the next one."
     return "mvp-builder, because the plan is ready and nothing is built yet; it starts with the most valuable item."

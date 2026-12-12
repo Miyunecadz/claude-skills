@@ -106,6 +106,19 @@ class GoodInputTests(unittest.TestCase):
         r = run("-", stdin=replace_line(good(), "Goal or first version changes:", "Goal or first version changes: No"))
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_draft_rethink_not_decided_passes(self):
+        text = replace_line(as_draft(good()), "Recommendation:", "Recommendation: Suggestion (your call): Rethink first")
+        text = replace_line(text, "Goal or first version changes:", "Goal or first version changes: Not decided yet")
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("must be Yes", r.stdout)
+
+    def test_draft_use_existing_not_decided_does_not_warn(self):
+        text = replace_line(as_draft(good()), "Recommendation:", "Recommendation: Suggestion (your call): Use an existing tool (A1)")
+        text = replace_line(text, "Goal or first version changes:", "Goal or first version changes: Not decided yet")
+        r = run("-", stdin=text)
+        self.assertNotIn("usually changes the first version", r.stdout)
+
     def test_example_in_skill_matches_fixture(self):
         example = (SKILL / "references" / "example.md").read_text(encoding="utf-8")
         body = re.search(r"^```\n(.*?)^```$", example, re.S | re.M).group(1)
@@ -245,6 +258,13 @@ class FailingInputTests(unittest.TestCase):
 
     def test_emoji(self):
         self.assertFails(good().replace("Why: SignupBoard", "Why: \U0001F600 SignupBoard"), "emoji found")
+
+
+class ChangesAnswerTests(unittest.TestCase):
+    def test_changes_none_fails(self):
+        r = run("-", stdin=replace_line(good(), "Goal or first version changes:", "Goal or first version changes: None"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("must start with Yes or No", r.stdout)
 
 
 class WarningTests(unittest.TestCase):

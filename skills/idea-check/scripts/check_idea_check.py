@@ -321,13 +321,15 @@ def check_for_brief(lines: list[str], secs: dict[str, tuple[int, int]], status: 
     if changes in EMPTY:
         rep.error(f"'{CHANGES}' is empty; write No, or Yes with what changes")
         return
-    if not (changes.startswith("No") or changes.startswith("Yes") or changes.startswith(NOT_DECIDED)):
+    # The whole word only: "Not decided yet" and "None" must not count as No.
+    answer = m.group(1) if (m := re.match(r"(Yes|No)\b", changes)) else None
+    if answer is None and not changes.startswith(NOT_DECIDED):
         rep.error(f"'{CHANGES}' must start with Yes or No")
-    if changes.startswith("Yes") and "idea-clarifier" not in changes:
+    if answer == "Yes" and "idea-clarifier" not in changes:
         rep.warn(f"'{CHANGES}' is Yes but does not point to idea-clarifier")
-    if verdict == "Rethink first" and changes.startswith("No"):
+    if verdict == "Rethink first" and answer == "No":
         rep.error(f"'Rethink first' changes the goal or first version; '{CHANGES}' must be Yes")
-    if verdict == "Use an existing tool" and changes.startswith("No"):
+    if verdict == "Use an existing tool" and answer == "No":
         rep.warn(f"'Use an existing tool' usually changes the first version; check '{CHANGES}'")
 
 
