@@ -33,7 +33,7 @@ idea-clarifier -> idea-check (optional) -> brief-to-spec + tech-picker -> screen
 
 | File | Status line | Values |
 |---|---|---|
-| `IDEA_BRIEF.md` | `Brief status:` | `Draft`, `Final`, `Parked`, `Dropped` |
+| `IDEA_BRIEF.md` | `Brief status:` in its Resume Note if present; otherwise a `DRAFT` line above `IDEA BRIEF` means Draft and no mark means Final (see `skills/idea-clarifier/scripts/check_brief.py`) | `Draft`, `Final`, `Parked`, `Dropped` |
 | `IDEA_CHECK.md` | `Check status:` | `Draft`, `Final` |
 | `SPEC.md` | `Spec status:` | `Draft`, `Final` |
 | `decisions/NNNN-<name>.md` | `Decision status:` | `Proposed`, `Decided` |
