@@ -13,7 +13,8 @@ A `TASKS.md` with:
 - tasks in dependency order, with `Depends on` for each,
 - an Epic for each task (one per first-version item, plus `Setup`) and a type (Story or Task),
 - the order at a glance, the total time, and what that means against the time the brief says you have,
-- a coverage list showing which task checks each acceptance criterion and edge case.
+- a coverage list showing which task checks each acceptance criterion and edge case,
+- when `SCREENS.md` (from [screen-flow](screen-flow.md)) or `DESIGN.md` (from [system-design](system-design.md)) exists, a `Design:` line on each task naming the screens, components, interfaces, and data it builds (`SC2, C1, I1, D1`). Tracker exports carry it into each issue's description.
 
 On request it also puts the tasks in your tracker:
 

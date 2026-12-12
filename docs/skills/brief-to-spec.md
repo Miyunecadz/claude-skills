@@ -70,6 +70,6 @@ It needs Python 3 and nothing else. If Python is missing, the skill does the che
 
 ## Limits
 
-- It does not split the spec into build tasks or write code. That is the next step, with [build-planner](build-planner.md).
+- It does not split the spec into build tasks or write code. That is the next step, with [build-planner](build-planner.md). Before it, [screen-flow](screen-flow.md) and [system-design](system-design.md) can describe the screens and the technical design; both are optional and send back a `Spec changes needed:` list when the spec is missing something.
 - It cannot verify prices or service limits without a search tool; those become research items.
 - For ideas that aren't software, "How it will be built" covers tools, materials, and channels instead of platform and stack.

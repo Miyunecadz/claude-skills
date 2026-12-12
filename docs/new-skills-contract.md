@@ -2,12 +2,12 @@
 
 The four skills it describes (idea-check, screen-flow, system-design, roadmap) are built and connected to the other five. Keep this file as the reference for the files, status lines, and IDs the skills share; a new skill on the same path should follow it, and a change to a shared label belongs here first.
 
-This file fixes what four new skills share, so they can be written in parallel and still fit together and with the existing five. Each skill owns its own folder, test file, fixtures, and docs page. Everything listed under "Shared files" is changed later, in one integration pass, not by the skill authors.
+It was written first so the four skills could be built in parallel and still fit the existing five. Each skill owns its own folder, test file, fixtures, and docs page.
 
 ## The path after these skills
 
 ```
-idea-clarifier -> idea-check (optional) -> brief-to-spec + tech-picker -> screen-flow -> system-design -> build-planner -> mvp-builder
+idea-clarifier -> idea-check (optional) -> brief-to-spec + tech-picker (optional) -> screen-flow (optional) -> system-design (optional) -> build-planner -> mvp-builder
                        roadmap shows where you are on this path at any point
 ```
 
@@ -61,7 +61,7 @@ New:
 | `D1`, `D2` | DESIGN.md | a data entity |
 | `P1`, `P2` | ROADMAP.md | a phase; `P1` is always the first version |
 
-build-planner will later accept an optional `Design:` line on a task listing `SC`, `C`, `I`, or `D` IDs. Coverage still counts spec IDs only. That change belongs to the integration pass.
+build-planner accepts an optional `Design:` line on a task listing `SC`, `C`, `I`, or `D` IDs; `check_tasks.py` checks the format and `export_tasks.py` carries it into tracker descriptions. Coverage still counts spec IDs only.
 
 ## Per-skill content
 
@@ -111,6 +111,6 @@ The four skills were written in parallel and then reconciled. These rules now ho
 - **Where you are.** roadmap prints eight lines, `- <n>. <step> (<skill>): <file>, <status>`, then one `Next:` line. Its order of rules for `Next:` is in `skills/roadmap/SKILL.md` under "The Next rule".
 - **Phases and build rounds.** P1 is the brief's first version, which mvp-builder builds in rounds of at most 3 items. A later phase becomes current only when idea-clarifier's check-in brings its items into the brief's first version.
 
-## Shared files (integration pass only)
+## Shared files
 
-Skill authors do not edit these: `README.md`, `CONTRIBUTING.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, any existing skill under `skills/` (idea-clarifier, brief-to-spec, tech-picker, build-planner, mvp-builder), existing tests and fixtures, `docs/authoring-skills.md`, `docs/releasing.md`, and this file. If a skill needs a change in one of them, write it in the skill's final report instead.
+These files are shared by every skill on the path: `README.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, this file, and the "Where it fits" table in each `docs/skills/*.md` page. A new skill changes them in one pass after its own files are done, so parallel work never collides on them.
