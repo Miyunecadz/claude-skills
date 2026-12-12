@@ -572,6 +572,7 @@ class WhereModeTests(unittest.TestCase):
             r = f.where()
         self.assertIn("2 of 3 built", r.stdout)
         self.assertTrue(next_line(r.stdout).startswith("Next: brief-to-spec, because the spec does not cover 'Tell customers"))
+        self.assertNotIn("(you said)", next_line(r.stdout))
 
     def test_spec_item_without_tasks_points_to_build_planner(self):
         tasks = TASKS.read_text(encoding="utf-8").replace("Epic: F2. See what to bake each day", "Epic: F1. Take an order in one place")

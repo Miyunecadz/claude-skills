@@ -675,7 +675,7 @@ def next_step(st: dict, brief: Brief | None, folder: Path) -> str:
     if spec_items:
         missing = [it for it in todo if normalise(it["text"]) not in spec_items]
         if missing:
-            return (f"brief-to-spec, because the spec does not cover '{bare(missing[0]['text'])[:50].strip()}' yet; "
+            return (f"brief-to-spec, because the spec does not cover '{normalise_case(missing[0]['text'])[:50].strip()}' yet; "
                     "the spec is updated for the current phase before it is built.")
 
     if st["SCREENS.md"] == "Draft":

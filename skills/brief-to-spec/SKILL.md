@@ -129,6 +129,8 @@ End with the next step in one line: the spec is ready to be split into build tas
 
 If a SPEC.md exists or is pasted, read it and continue from its status. For a Draft, go over its open decisions and suggestions. For a Final spec the person wants to change, record each change with `(you said)`, move the old decision to "Rejected or replaced", go through every section that depended on it (stories, criteria, edge cases, build choices, build rules), and set the status back to Draft until the readiness check passes again.
 
+When the brief gained first-version items in a check-in (the next phase after earlier items were built), add each new item as the next free `F` number with its stories, criteria, and edge cases, keep the built items and their IDs as they are, and take the new items out of "Out of scope" ("Later, not now"). Set the spec back to Draft until the readiness check passes again; the screens, design, and task list then follow the new IDs.
+
 The person may bring a `Spec changes needed:` list from SCREENS.md (screen-flow) or DESIGN.md (system-design). Treat each numbered line as a proposed change: show it as `Suggestion (your call):` in the part of the spec it touches (usually a new edge case with the next free `E` ID, or a role rule), and record it with `(you said)` or `(you accepted my suggestion)` once they agree. Give new items new IDs and never renumber, because the screens, design, and tasks point at them.
 
 ## Before you show a full spec, check it
