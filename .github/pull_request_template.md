@@ -23,7 +23,7 @@
 - [ ] I tried the change in Claude Code with `claude --plugin-dir .` (describe what you tried below).
 - [ ] SKILL.md frontmatter uses only `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`.
 - [ ] Scripts (if any) use the standard library only, make no network calls, and have tests.
-- [ ] Docs updated (`docs/skills/<skill>.md` and the skills table in `README.md`).
+- [ ] Docs updated (`docs/skills/<skill>.md` and the right phase table under "Skills" in `README.md`).
 - [ ] I did not change the version in `.claude-plugin/plugin.json` (the maintainer does that at release time).
 
 ## How I tested it
