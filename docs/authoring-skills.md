@@ -114,3 +114,4 @@ Describe what you tried in the pull request.
 - [ ] Scripts have tests and the tests pass.
 - [ ] `docs/skills/<skill-name>.md` exists and the README skills table has a row.
 - [ ] You did not change the plugin version.
+- [ ] A skill on the idea-to-build path uses the file names, status lines, and IDs in [new-skills-contract.md](new-skills-contract.md).

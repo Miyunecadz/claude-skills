@@ -1,5 +1,7 @@
 # Contract for the planning, analysis, and design skills
 
+The four skills it describes (idea-check, screen-flow, system-design, roadmap) are built and connected to the other five. Keep this file as the reference for the files, status lines, and IDs the skills share; a new skill on the same path should follow it, and a change to a shared label belongs here first.
+
 This file fixes what four new skills share, so they can be written in parallel and still fit together and with the existing five. Each skill owns its own folder, test file, fixtures, and docs page. Everything listed under "Shared files" is changed later, in one integration pass, not by the skill authors.
 
 ## The path after these skills

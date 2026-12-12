@@ -11,9 +11,12 @@ It checks and reports. It does not build, set anything up, or edit your Idea Bri
 | 1 | [idea-clarifier](idea-clarifier.md) | `IDEA_BRIEF.md`: the goal, the first version, the plan |
 | 1a | idea-check (optional) | `IDEA_CHECK.md`: existing alternatives, signs of demand, and a verdict |
 | 2 | [brief-to-spec](brief-to-spec.md) | `SPEC.md`: stories, acceptance criteria, edge cases, and how it will be built |
-| 2a | [tech-picker](tech-picker.md) | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
+| 2a | [tech-picker](tech-picker.md) (optional) | `decisions/0001-<name>.md`: one hard build choice, compared and decided |
+| 2b | [screen-flow](screen-flow.md) (optional) | `SCREENS.md`: every screen, what it shows, and where each action leads |
+| 2c | [system-design](system-design.md) (optional) | `DESIGN.md`: components, interfaces, and data model, for a developer to review |
 | 3 | [build-planner](build-planner.md) | `TASKS.md`: build tasks of 60 minutes or less, in order |
-| 4 | [mvp-builder](mvp-builder.md) | the first version, built one item at a time |
+| 4 | [mvp-builder](mvp-builder.md) | the working first version, with each item ticked in `IDEA_BRIEF.md` |
+| Any time | [roadmap](roadmap.md) | `ROADMAP.md`: where you are on this path, the one next step, and the phases after the first version |
 
 idea-check is worth a few minutes when the idea might already exist, when it costs real time or money to build, or when the brief's main risk is about whether people will use it. It works with a Draft or a Final brief. You can also use it with no brief at all: "Is there already an app for booking the village hall?" works.
 
