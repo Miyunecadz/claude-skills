@@ -60,15 +60,17 @@ def parse(text: str) -> list[dict[str, str]]:
             continue
         if current is None:
             continue
-        for label in NEEDED:
+        for label in NEEDED + ["Design:"]:
             if ln.startswith(label) and label not in current:
                 current[label] = ln[len(label):].strip()
     return tasks
 
 
 def body(task: dict[str, str]) -> str:
+    design = task.get("Design:", "None")
     return "\n".join([
         f"Covers: {task['Covers:']}",
+        *([f"Design: {design}"] if design != "None" else []),
         f"Depends on: {task['Depends on:']}",
         f"Estimate: {task['Estimate:']}",
         "",

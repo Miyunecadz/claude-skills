@@ -273,10 +273,12 @@ def check_brief(lines: list[str], start: int, end: int, status: str | None, rep:
     if fv_i >= 0:
         stop = section_end(lines, fv_i, end, BRIEF_LABELS)
         outcomes = [j for j in range(fv_i + 1, stop) if TOP_ITEM_RE.match(lines[j])]
-        if len(outcomes) > 3:
+        # Items built in an earlier round keep their "(built: ...)" mark and don't count toward this round's limit.
+        open_outcomes = [j for j in outcomes if "(built:" not in lines[j]]
+        if len(open_outcomes) > 3:
             rep.warn(
-                f"Idea Brief: first version has {len(outcomes)} outcomes; the limit is 3 unless the person chose more "
-                "(Step 3, use Guided decisions)"
+                f"Idea Brief: first version has {len(open_outcomes)} outcomes not built yet; the limit is 3 unless "
+                "the person chose more (Step 3, use Guided decisions)"
             )
         done_lines = sum(1 for j in range(fv_i + 1, stop) if "Done when:" in lines[j])
         decided = [j for j in outcomes if "Not decided yet" not in lines[j]]
