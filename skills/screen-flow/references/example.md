@@ -118,6 +118,7 @@ Not covered: None
 
 Open decisions: E1.4, what the list and the form do with no internet. The spec leaves it Unknown, so it is settled in the spec with brief-to-spec first, then added here.
 Suggestions not yet accepted: the wrong-password message on SC1; the empty list message on SC2.
+Spec changes needed: 1. Once accepted, the wrong-password message on SC1 needs an edge case under F1 in the spec (brief-to-spec).
 
 ## Decision log
 

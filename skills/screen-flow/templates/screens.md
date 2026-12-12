@@ -17,7 +17,7 @@ Copy the structure below exactly. Keep every heading and label as written; the c
 - `Reached from:` lists `Start` and the `SC` IDs of every screen with an action that leads here, separated by commas.
 - "Navigation" has one line per move, `- SC1 -> SC2: <action>`, matching the `Actions:` lines that lead to another screen. Write `None` for a product with one screen.
 - "Coverage" lists every spec `S` ID, one per line, with the screens that serve it. `Not covered:` lists the `S` IDs no screen serves yet, or `None`. It is `None` in a Final file.
-- "Open questions" holds `Open decisions:` and `Suggestions not yet accepted:`; both are `None` in a Final file.
+- "Open questions" holds `Open decisions:`, `Suggestions not yet accepted:`, and `Spec changes needed:`, all `None` in a Final file. `Spec changes needed:` lists, as a numbered list, what the spec must gain before these screens can be Final (an accepted error state with no `E` ID, a story a screen needs), for the person to take to brief-to-spec. The same label is used in DESIGN.md.
 - "Decision log" holds `Rejected or replaced:`: every screen, action, or flow the person turned down or changed, and removed screens with their IDs, so they never return by mistake.
 - When the person accepts a suggestion, replace its label with `(you accepted my suggestion)`. When they change it, record their version with `(you said)`. A Final file holds no `Suggestion (your call):` labels.
 - No code, code blocks, markup, file names of the product, or visual design anywhere.
@@ -78,6 +78,7 @@ Not covered: None
 
 Open decisions: None
 Suggestions not yet accepted: None
+Spec changes needed: None
 
 ## Decision log
 

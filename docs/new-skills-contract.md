@@ -95,6 +95,20 @@ Header: `Roadmap status:`, `Source brief:`, `Current phase: P1`, `Last updated:`
 Sections: `## Where you are` (one line per step of the path: the file, its status read from its status line or "not started", then a single `Next:` line naming the one skill to run next and why), `## Phases` (`### P1. First version` lists the brief's first-version items with build marks; `### P2. <name>` and later group the brief's "Later, not now" items, each phase with `Items:`, `Why this order:`, and `Revisit when:` copied from the brief), `## Not doing` (copied from the brief).
 The brief stays the source of truth. Later phases get a name, items, and a revisit point only: no spec, screens, design, or tasks until the current phase is built, so the roadmap never pulls work into the first version. Moving an item between the first version and a later phase goes back to idea-clarifier. The checker may also take a folder and print the "Where you are" table from the files it finds.
 
+## Settled after the build
+
+The four skills were written in parallel and then reconciled. These rules now hold for all of them.
+
+- **Handing changes back upstream.** A skill never edits a file another skill owns. SCREENS.md and DESIGN.md list what the spec must gain under `Spec changes needed:` (a numbered list, `None` in a Final file), for the person to take to brief-to-spec. IDEA_CHECK.md ends with `Goal or first version changes: No` or `Yes: <what>; take this to idea-clarifier`, because its target is the brief, not the spec. DESIGN.md also has `Waiting on tech-picker:` for build choices the spec leaves open.
+- **Open questions.** SCREENS.md: `Open decisions:`, `Suggestions not yet accepted:`, `Spec changes needed:`. DESIGN.md: those three plus `Waiting on tech-picker:` and `Still to research:`. IDEA_CHECK.md has no such section: a Final check holds no `Suggestion (your call):` and no `Not decided yet` anywhere. ROADMAP.md keeps open choices inside `Why this order:` until accepted.
+- **Coverage in a Draft.** A spec ID not served yet goes under `Not covered:`; the checker then warns instead of failing. A Final file needs `Not covered: None`.
+- **Lines with no spec ID.** A screen that serves a spec line rather than an ID (sign-in from "Sign-in and access") uses `Covers: From spec: <line>`. An interface error the spec has no edge case for is marked `(technical)`. `Built with:` may cite `(record: decisions/<file>)`.
+- **Code blocks.** No fenced blocks in any of the four files, except `mermaid` blocks in DESIGN.md.
+- **Second idea in one folder.** Each skill offers `<FILE>-<short-name>.md` for a different idea, as the existing skills do. roadmap reads the standard names only and warns when it sees another brief, because one roadmap serves one idea.
+- **Optional steps.** idea-check, tech-picker, screen-flow, and system-design are optional. roadmap shows a missing optional file as `not started (optional)` or `not used (optional)` and never names one as the next step just because its file is absent.
+- **Where you are.** roadmap prints eight lines, `- <n>. <step> (<skill>): <file>, <status>`, then one `Next:` line. Its order of rules for `Next:` is in `skills/roadmap/SKILL.md` under "The Next rule".
+- **Phases and build rounds.** P1 is the brief's first version, which mvp-builder builds in rounds of at most 3 items. A later phase becomes current only when idea-clarifier's check-in brings its items into the brief's first version.
+
 ## Shared files (integration pass only)
 
 Skill authors do not edit these: `README.md`, `CONTRIBUTING.md`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, any existing skill under `skills/` (idea-clarifier, brief-to-spec, tech-picker, build-planner, mvp-builder), existing tests and fixtures, `docs/authoring-skills.md`, `docs/releasing.md`, and this file. If a skill needs a change in one of them, write it in the skill's final report instead.

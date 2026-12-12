@@ -36,7 +36,7 @@ SECTIONS = ["Start", "Screens", "Navigation", "Coverage", "Open questions", "Dec
 
 SECTION_LABELS = {
     "Coverage": ["Not covered:"],
-    "Open questions": ["Open decisions:", "Suggestions not yet accepted:"],
+    "Open questions": ["Open decisions:", "Suggestions not yet accepted:", "Spec changes needed:"],
     "Decision log": ["Rejected or replaced:"],
 }
 
@@ -515,6 +515,7 @@ def check_final(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report)
             if word in ln:
                 rep.error(f"line {i}: Final screens file still has '{word}'")
     for name, label in (("Open questions", "Open decisions:"), ("Open questions", "Suggestions not yet accepted:"),
+                        ("Open questions", "Spec changes needed:"),
                         ("Coverage", "Not covered:")):
         if name in secs:
             s, e = secs[name]

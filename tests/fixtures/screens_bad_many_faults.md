@@ -59,3 +59,4 @@ Not covered: S2.1
 
 Open decisions: None
 Suggestions not yet accepted: None
+Spec changes needed: None

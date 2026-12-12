@@ -87,6 +87,7 @@ Not covered: None
 
 Open decisions: None
 Suggestions not yet accepted: None
+Spec changes needed: None
 
 ## Decision log
 

@@ -65,6 +65,16 @@ class GoodInputTests(unittest.TestCase):
         r = run("-", "--spec", str(SPEC), stdin=text)
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_final_needs_no_spec_changes(self):
+        text = good().replace("Spec changes needed: None", "Spec changes needed: 1. Add a wrong-password edge case under F1.")
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("Spec changes needed:", r.stdout)
+
+    def test_missing_spec_changes_label(self):
+        r = run("-", stdin=good().replace("Spec changes needed: None\n", ""))
+        self.assertEqual(r.returncode, 1, r.stdout)
+
     def test_chat_steps_and_end_screen(self):
         text = good().replace(
             "- Go back to all orders -> SC2\n",
