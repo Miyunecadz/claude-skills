@@ -23,7 +23,7 @@ The full guide is in [docs/authoring-skills.md](docs/authoring-skills.md). In sh
 - Supporting files only if the skill reads or runs them, and `SKILL.md` says when.
 - Scripts use the Python standard library only, make no network calls, never change files they were not asked to change, and have tests in `tests/`.
 - Nothing that would surprise a user: no hidden data collection, no sending data anywhere, no instructions that work against the person using it.
-- A doc page in `docs/skills/<skill-name>.md` and a row in the skills table in `README.md`.
+- A doc page in `docs/skills/<skill-name>.md` and a row in the right phase table under "Skills" in `README.md`.
 
 ## Pull request rules
 
