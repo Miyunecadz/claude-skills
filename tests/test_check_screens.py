@@ -495,6 +495,13 @@ class MapTests(unittest.TestCase):
         r = run("-", stdin=good().replace(self.MAP_EDGE, self.MAP_EDGE + "  SC4 --> SC3\n"))
         self.assertIn("extra SC4 -> SC3", r.stdout)
 
+    def test_map_with_old_words_fails(self):
+        r = run("-", stdin=good().replace("### SC4. Today", "### SC4. Today's orders"))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("the map's words differ from what --map draws", r.stdout)
+        r = run("-", stdin=good().replace("- SC1 -> SC2: sign in", "- SC1 -> SC2: sign in with the account"))
+        self.assertIn("the map's words differ", r.stdout)
+
     def test_map_start_must_match(self):
         r = run("-", stdin=good().replace('start -->|"The baker, The helper"| SC1', 'start --> SC2'))
         self.assertEqual(r.returncode, 1, r.stdout)

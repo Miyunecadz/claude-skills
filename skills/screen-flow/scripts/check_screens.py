@@ -638,7 +638,7 @@ def build_map(screens: list[Screen], lines: list[str], secs: dict[str, tuple[int
 
 
 def check_map(blocks: list[tuple[int, list[str]]], secs: dict[str, tuple[int, int]], screens: list[Screen],
-              starts: list[str], nav: set[tuple[str, str]], rep: Report) -> None:
+              starts: list[str], nav: set[tuple[str, str]], rep: Report, expected: str = "") -> None:
     if len(blocks) > 1:
         rep.error("more than one mermaid block; keep one screen map, under '## Navigation'")
     if not blocks:
@@ -666,6 +666,12 @@ def check_map(blocks: list[tuple[int, list[str]]], secs: dict[str, tuple[int, in
         if map_starts != set(starts):
             parts.append("start screens differ from '## Start'")
         rep.error(f"the map does not match '## Start' and '## Navigation' ({'; '.join(parts)}); draw it again with --map")
+        return
+    # Same arrows, but a screen name, a role, or an action's words may have changed.
+    want = [ln.strip() for ln in expected.splitlines()[1:-1] if ln.strip()]
+    have = [ln.strip() for ln in body if ln.strip()]
+    if expected and have != want:
+        rep.error("the map's words differ from what --map draws (a screen name, role, or action changed); draw it again with --map")
 
 
 def check_final(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report) -> None:
@@ -775,7 +781,9 @@ def main(argv: list[str]) -> int:
             rep.error(f"{a}: an action names {b}, which does not exist")
     nav = parse_navigation(lines, secs, ids, rep)
     check_links(screens, ids, starts, acts, nav, rep)
-    check_map(blocks, secs, screens, starts, nav, rep)
+    moves: list[tuple[str, str, str]] = []
+    parse_navigation(lines, secs, ids, Report(), moves)
+    check_map(blocks, secs, screens, starts, nav, rep, build_map(screens, lines, secs, moves))
     check_coverage_section(lines, secs, screens, ids, status, rep)
     if spec is not None:
         check_against_spec(lines, secs, screens, start_roles, spec, status, rep)

@@ -19,7 +19,7 @@ A reader opens SCREENS.md to answer three questions: what do I do next, how do t
 - Screen headings are `### SC1. <name>`. Names say what the screen is for, in the spec's words ("Order list"), not how it looks. IDs never repeat and are never reused. A removed screen goes in the Decision log with its ID and the reason.
 - "Start" has one line per spec role: `- <role>: SC1 <name>`, and `then SC2 <name>` when sign-in comes first.
 - "Navigation" has one line per move, `- SC1 -> SC2: <action>`, matching the actions that lead to another screen. Write `None` only for a product with one screen.
-- With 4 or more screens, put the drawn map under the Navigation lines: the `mermaid` block that `check_screens.py --map` prints, pasted unchanged. Never draw it by hand. After any change to "Start" or "Navigation", print it again; the checker fails a map that no longer matches. It is the only fenced block allowed.
+- With 4 or more screens, put the drawn map under the Navigation lines: the `mermaid` block that `check_screens.py --map` prints, pasted unchanged. Never draw it by hand. After any change to "Start", "Navigation", or a screen name, print it again; the checker fails a map that no longer matches. It is the only fenced block allowed.
 - For a chat bot or voice app, each `SC` entry is one step of the conversation. `Shows:` is what the bot says; `Actions:` are the answers the person can give.
 - `Who sees it:` lists spec roles exactly as "People and roles" names them. `Everyone` only when the spec has no sign-in.
 - `Covers:` lists the story and edge case IDs the screen serves (`S1.1, E1.2`), or `From spec: <spec line>` for a screen only a spec line asks for, such as sign-in. Acceptance criteria IDs are not needed here.

@@ -1,8 +1,8 @@
 # Readable output
 
-Next: answer the 5 decisions below, then roll the rules out to the other 8 skills, one pull request per batch.
+Next: roll the rules out to the other 8 skills, one pull request per batch, starting with idea-check and tech-picker.
 
-Status: rules written; screen-flow converted as the pilot; 8 skills to go.
+Status: rules written and decided; screen-flow converted as the pilot (v2.4.0); 8 skills to go.
 
 ## What is wrong
 
@@ -23,7 +23,7 @@ Your 10 rules split in two: some fit a chat reply, some fit a saved file.
 **Replies** (the "How every reply reads" block, copied into each SKILL.md):
 
 1. Line 1: the state in one line. It replaces a recap, so "restate state" and "no recap" do not clash.
-2. Line 2: the next action, or the one question that blocks it. Number multi-step tasks.
+2. Line 2: the next action, or the questions that block it (at most 3, numbered). Number multi-step tasks.
 3. Wins and failures in one matter-of-fact line each ("Done: saved." / what failed, the fix).
 4. At most 5 items per list; group the rest. Times in minutes.
 5. No preamble, no closer, no tangents. End with exactly one next step.
@@ -47,7 +47,7 @@ Same bakery example and same coverage. These numbers come from rewriting the tes
 - Bookkeeping lines: 21 to 9. ID references: 53 to 35.
 - Navigation moved above the screens. `Reached from:` dropped, because Navigation already says it.
 - v2.3.0 files still pass, with warnings that nudge them to the new shape.
-- With 4 or more screens, a Mermaid map sits under the Navigation lines. `check_screens.py --map` draws it from those lines, and the checker fails a map that no longer matches, so the picture and the text cannot disagree. Checked: it renders in Mermaid 11.4.1.
+- With 4 or more screens, a Mermaid map sits under the Navigation lines. `check_screens.py --map` draws it from those lines, and the checker fails a map whose arrows or words no longer match, so the picture and the text cannot disagree. Checked: it renders in Mermaid 11.4.1.
 
 No longer enforced as errors: `Empty state:`, `Error states:`, `Reached from:`, the Coverage rows, each Open questions label, and the Decision log. They are optional now, so "nothing to say" and "forgot" look the same to the checker. With `--spec`, story coverage is still checked in full.
 
@@ -59,15 +59,19 @@ Real run, 2026-12-13: `claude -p "/miyunecadz-skills:screen-flow SPEC.md"` on `t
 - The new reply opens with its state, numbers its 3 questions, and ends with one next step. The old one ended with a question and a separate next step.
 - Still left: a short note after the file partly repeats one of the questions.
 
+A second run with the map, same spec: the skill ran `--map` itself, pasted the map under Navigation inside a four-backtick fence, and the file passed the checker with 0 errors and 0 warnings (573 words, the map included). The reply opened with its state, asked 3 numbered questions, gave a time in minutes, and ended with one next step. Still left: a 4-sentence summary paragraph after the state line, and a 2-line glossary before the closing step.
+
 One run each, so treat the numbers as a direction, not a benchmark.
 
-## Decisions for you
+## Decisions
 
-1. **Source tags.** They show where each line came from, which is a feature, and they are heavy only in SPEC.md and DESIGN.md. Recommendation: in a Final file keep only `(checked: source, date)`, because Final already means the person accepted everything.
-2. **Old labels.** The long brief label above lives in three checkers. Recommendation: accept both old and new labels for one release, write only the new ones, and drop the old in the release after.
-3. **Optional empty and error states.** Recommendation: accept it, and rely on the hand checklist. A warning for "screen with neither" would fire on every form and sign-in screen.
-4. **`Next:` in a Final file.** It goes stale once that next skill runs, and roadmap works out its own `Next:`. Recommendation: keep it, because a Final file is a hand-off and its reader needs the next step most; roadmap stays the authority.
-5. **Acceptance criteria IDs left out of `Covers:`.** Part of the drop in ID references. Coverage still counts stories, and the criteria live under their story in the spec. Recommendation: accept it.
+Decided 2026-12-13, while the maintainer was away, with their go-ahead to decide.
+
+1. **Source tags: keep them for now.** Removing them loses where a line came from, and they are dense only in SPEC.md and DESIGN.md. Revisit when brief-to-spec is converted, with a real run.
+2. **Old labels: accept both for one release.** Applies when the brief's skills (idea-clarifier, roadmap, mvp-builder) convert. Write only the new labels; drop the old ones in the release after.
+3. **Empty and error states stay optional.** A warning for a screen with neither would fire on every form and sign-in screen. The hand checklist covers it.
+4. **`Next:` stays in Final files.** A Final file is a hand-off, and its reader needs the next step most. roadmap stays the authority on where you are.
+5. **Acceptance criteria IDs stay out of `Covers:`.** Coverage counts stories, and the criteria live under their story in the spec.
 
 ## Rollout
 
@@ -76,7 +80,7 @@ One batch per pull request, least-coupled first:
 1. idea-check, tech-picker: few readers, short files.
 2. system-design, build-planner: cut ID soup (cite IDs once per entry, not in prose).
 3. brief-to-spec: stop copying the brief's lists; link to them by name instead.
-4. idea-clarifier, roadmap, mvp-builder: they share the brief's labels, so they change together after decision 2.
+4. idea-clarifier, roadmap, mvp-builder: they share the brief's labels, so they change together, under decision 2.
 
 For each: add the two rule blocks, rewrite the example first (Claude copies the example's density more than any rule), then the template, checker, fixtures and tests.
 
