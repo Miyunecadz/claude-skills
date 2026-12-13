@@ -1,6 +1,6 @@
 # Readable output
 
-Next: answer the 2 decisions below, then roll the rules out to the other 8 skills, one pull request per batch.
+Next: answer the 5 decisions below, then roll the rules out to the other 8 skills, one pull request per batch.
 
 Status: rules written; screen-flow converted as the pilot; 8 skills to go.
 
@@ -8,13 +8,13 @@ Status: rules written; screen-flow converted as the pilot; 8 skills to go.
 
 The prose is mostly fine. The templates force the clutter. Measured on the `tests/fixtures/*_good_final.md` files (v2.3.0):
 
-1. **No next action.** Only ROADMAP.md says what to do next. Every other file makes the reader work it out.
+1. **No next action at the top.** ROADMAP.md has a `Next:` line and the brief has `YOUR FIRST STEP` halfway down. SPEC.md, SCREENS.md, DESIGN.md, and IDEA_CHECK.md make the reader work it out.
 2. **Lines that say nothing.** `None`, `Not needed:` and bookkeeping labels fill 9 to 28% of lines. SCREENS.md was worst: 21 of 74 lines.
 3. **ID soup.** DESIGN.md has 139 ID references in 156 lines; TASKS.md has 88 in 138. Readers follow pointers instead of reading content.
 4. **The same thing said several times.** SCREENS.md said each move three times (`Actions:`, `Reached from:`, Navigation). SPEC.md copies the brief's constraints and lists, and ROADMAP.md copies them again.
 5. **Instructions inside labels.** The brief's label is `First version includes (up to 3 outcomes unless you chose more, each with its supporting requirements and how you'll know it's done):`. That is a rule for the writer, printed in every file.
 
-Source tags such as `(you accepted my suggestion)` on nearly every line add to all five.
+Source tags such as `(you accepted my suggestion)` are dense in some files (21 in SPEC.md's 66 lines) and rare in others (3 in SCREENS.md, 0 in TASKS.md).
 
 ## The rules
 
@@ -40,7 +40,7 @@ The checker enforces 1, 3, 4 and 5 as warnings, so old files still pass.
 
 ## Pilot: screen-flow
 
-Same bakery example, same coverage, same checker guarantees:
+Same bakery example and same coverage. These numbers come from rewriting the test fixture by hand:
 
 - Words: 512 to 394 (down 23%).
 - Lines that say only `None` or `Not needed`: 8 to 0.
@@ -48,10 +48,25 @@ Same bakery example, same coverage, same checker guarantees:
 - Navigation moved above the screens. `Reached from:` dropped, because Navigation already says it.
 - v2.3.0 files still pass, with two warnings that nudge them to the new shape.
 
+No longer enforced as errors: `Empty state:`, `Error states:`, `Reached from:`, the Coverage rows, each Open questions label, and the Decision log. They are optional now, so "nothing to say" and "forgot" look the same to the checker. With `--spec`, story coverage is still checked in full.
+
+Real run, 2026-12-13: `claude -p "/miyunecadz-skills:screen-flow SPEC.md"` on `tests/fixtures/spec_good_final.md`, asked to skip questions and show the draft. v2.3.1 (installed) against this branch (`--plugin-dir`):
+
+- SCREENS.md words: 765 to 519 (down 32%). Whole reply: 1,024 to 737.
+- ID references: 73 to 42. Lines that say only `None`: 6 to 0.
+- New checker on the v2.3.1 output: 7 warnings (4 sentences over 25 words, a 6-item list, no `Next:`, 6 `None` lines). On this branch's output: 0.
+- The new reply opens with its state, numbers its 3 questions, and ends with one next step. The old one ended with a question and a separate next step.
+- Still left: a short note after the file partly repeats one of the questions.
+
+One run each, so treat the numbers as a direction, not a benchmark.
+
 ## Decisions for you
 
-1. **Source tags.** Tags prove where each line came from, which is a feature. Recommendation: keep them in Drafts; in a Final file keep only `(checked: source, date)`, because Final already means the person accepted everything.
+1. **Source tags.** They show where each line came from, which is a feature, and they are heavy only in SPEC.md and DESIGN.md. Recommendation: in a Final file keep only `(checked: source, date)`, because Final already means the person accepted everything.
 2. **Old labels.** The long brief label above lives in three checkers. Recommendation: accept both old and new labels for one release, write only the new ones, and drop the old in the release after.
+3. **Optional empty and error states.** Recommendation: accept it, and rely on the hand checklist. A warning for "screen with neither" would fire on every form and sign-in screen.
+4. **`Next:` in a Final file.** It goes stale once that next skill runs, and roadmap works out its own `Next:`. Recommendation: keep it, because a Final file is a hand-off and its reader needs the next step most; roadmap stays the authority.
+5. **Acceptance criteria IDs left out of `Covers:`.** Part of the drop in ID references. Coverage still counts stories, and the criteria live under their story in the spec. Recommendation: accept it.
 
 ## Rollout
 
@@ -66,7 +81,8 @@ For each: add the two rule blocks, rewrite the example first (Claude copies the 
 
 ## Sources
 
-- Short sentences: [GOV.UK writing guidance](https://www.gov.uk/guidance/content-design/writing-for-gov-uk); the [Australian Style Manual](https://www.stylemanual.gov.au/) suggests an average of 15 words, at most 25.
-- Front-load what matters, because people scan the left edge: [Nielsen Norman Group, F-shaped reading](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/).
+- Short sentences: GOV.UK says to "split up sentences that are over 25 words long" ([clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/)).
+- Most important first: GOV.UK says to "put the most important information first" ([clear structure](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/)).
+- People scan the top and the left edge: [Nielsen Norman Group, F-shaped reading](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/) (read from search summaries, not the page).
 - Conclusion first: [BLUF](https://en.wikipedia.org/wiki/BLUF_(communication)).
 - ADHD-friendly writing: no research-backed style guide was found. The 10 rules come from you, and the sources above support most of them.

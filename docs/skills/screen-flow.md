@@ -6,14 +6,15 @@ It describes. It does not draw or build. It writes no code and picks no colours,
 
 ## What you get
 
-A `SCREENS.md` with:
+A `SCREENS.md` that reads top-down:
 
-- where each role in the spec lands first,
-- every screen, numbered `SC1`, `SC2`, with who sees it, what it shows, and what you can do there,
-- for each action, where it leads: another screen, or what changes on this one,
-- what each screen says when it is empty, and what it does when something goes wrong, tied to the spec's edge cases (`E1.1`),
-- one line per move between screens, so you can follow every path,
-- a coverage list showing which screens serve each user story in the spec (`S1.1`).
+1. A `Next:` line under the status: the one thing to do next.
+2. The map: where each role lands first, and one line per move between screens.
+3. Every screen, numbered `SC1`, `SC2`: who sees it, what it shows, and where each action leads.
+4. An empty state for screens that list things, and error states for screens that can fail, tied to the spec's edge cases (`E1.1`).
+5. Open questions, only while it is a Draft.
+
+Fields and sections with nothing in them are left out, so no line says only `None`.
 
 For a chat bot or a voice app, each `SC` entry is one step of the conversation: what the bot says, the answers you can give, and where each answer leads.
 
@@ -45,7 +46,7 @@ Paste or point at an existing `SCREENS.md`. If the spec changed, screens are add
 
 ## The checker
 
-Before showing a full file, the skill runs `scripts/check_screens.py`. It checks the sections, every screen's fields, that every action says where it leads, that navigation names real screens and matches the actions, that every screen can be reached from the start, the Final rules, and, given the spec, that every cited spec ID exists, every user story is served, and the roles match. It also warns about words that suggest visual design or code. You can run it yourself:
+Before showing a full file, the skill runs `scripts/check_screens.py`. It checks the sections, every screen's fields, that every action says where it leads, that navigation names real screens and matches the actions, that every screen can be reached from the start, the Final rules, and, given the spec, that every cited spec ID exists, every user story is served, and the roles match. It also warns about words that suggest visual design or code, a missing `Next:` line, lists over 5 items, sentences over 25 words, and lines that say only `None`. Files written by v2.3 still pass, with warnings. You can run it yourself:
 
 ```bash
 python3 skills/screen-flow/scripts/check_screens.py SCREENS.md --spec SPEC.md
