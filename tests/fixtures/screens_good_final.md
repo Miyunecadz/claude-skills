@@ -19,6 +19,21 @@ Last updated: 2026-12-10
 - SC3 -> SC2: save, or cancel
 - SC4 -> SC2: go back to all orders
 
+```mermaid
+flowchart TD
+  start([Start])
+  SC1["SC1. Sign in"]
+  SC2["SC2. Order list"]
+  SC3["SC3. New order"]
+  SC4["SC4. Today"]
+  start -->|"The baker, The helper"| SC1
+  SC1 -->|"sign in"| SC2
+  SC2 -->|"choose 'New order'"| SC3
+  SC2 -->|"choose 'Today'"| SC4
+  SC3 -->|"save, or cancel"| SC2
+  SC4 -->|"go back to all orders"| SC2
+```
+
 ## Screens
 
 ### SC1. Sign in

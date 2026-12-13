@@ -83,7 +83,7 @@ Work in this order:
 
 1. Where each role lands first. If the spec has sign-in, that is usually a sign-in screen, then the screen they use most. Write one line per role under "Start".
 2. For each first-version item F1, F2, F3, in the spec's order, walk its main story's flow step by step. Each place where the person looks at something new or makes a choice is a screen, unless an existing screen already does that job. Reuse screens across items rather than making near copies.
-3. Write "Navigation": one line per move, `- SC1 -> SC2: <action>`. Check that every screen can be reached from a start screen and that no screen is a dead end unless it truly ends the path.
+3. Write "Navigation": one line per move, `- SC1 -> SC2: <action>`. Check that every screen can be reached from a start screen and that no screen is a dead end unless it truly ends the path. With 4 or more screens, draw the map: run the checker with `--map` (see "Before you show a full SCREENS.md") and paste its `mermaid` block under the Navigation lines, unchanged. Never draw it by hand, and print it again after any change to "Start" or "Navigation". If the script cannot run, leave the map out and say so in one line.
 4. For each screen, fill the fields that have something to say (see the template):
    - `Who sees it:` the spec roles who can open it. When a role can see a screen but not use an action on it, say so on that action ("the baker only").
    - `Covers:` the story and edge case IDs the screen serves.
@@ -136,7 +136,9 @@ If SCREENS.md exists or is pasted, read it and continue from its status.
    SCREENS
    ```
 
-   If the file is saved, pass its path instead of `-`. Check the exact text you will show or save, never a shortened copy: a pass on different text proves nothing about this one. Leave out `--spec` if the spec isn't a file. It checks the header, status, and `Next:` line, the sections, every screen's fields, that every action says where it leads, that navigation names real screens and matches the actions, that every screen is reachable from "Start", unique IDs, no code blocks or template placeholders, words that suggest visual design, lists over 5 items, sentences over 25 words, lines that say only `None`, the Final rules, and, with `--spec`, that every cited spec ID exists, every `S` ID is served by a screen, and the roles match the spec. Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
+   To draw the map, run the same command with `--map` in place of `--spec SPEC.md`. It prints a `mermaid` block from "Start" and "Navigation". When you show a file that holds the map, wrap it in a four-backtick fence (````) so the map's own fence stays inside.
+
+   If the file is saved, pass its path instead of `-`. Check the exact text you will show or save, never a shortened copy: a pass on different text proves nothing about this one. Leave out `--spec` if the spec isn't a file. It checks the header, status, and `Next:` line, the sections, every screen's fields, that every action says where it leads, that navigation names real screens and matches the actions, that the map (if any) sits under Navigation and matches it, that every screen is reachable from "Start", unique IDs, no code blocks or template placeholders, words that suggest visual design, lists over 5 items, sentences over 25 words, lines that say only `None`, the Final rules, and, with `--spec`, that every cited spec ID exists, every `S` ID is served by a screen, and the roles match the spec. Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
 
 2. Then check by hand, because the script can't judge meaning:
 

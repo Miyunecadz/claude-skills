@@ -9,7 +9,7 @@ It describes. It does not draw or build. It writes no code and picks no colours,
 A `SCREENS.md` that reads top-down:
 
 1. A `Next:` line under the status: the one thing to do next.
-2. The map: where each role lands first, and one line per move between screens.
+2. The map: where each role lands first, and one line per move between screens. With 4 or more screens it also draws the map as a Mermaid flowchart, which GitHub, VS Code, and Obsidian show as a picture.
 3. Every screen, numbered `SC1`, `SC2`: who sees it, what it shows, and where each action leads.
 4. An empty state for screens that list things, and error states for screens that can fail, tied to the spec's edge cases (`E1.1`).
 5. Open questions, only while it is a Draft.
@@ -50,7 +50,10 @@ Before showing a full file, the skill runs `scripts/check_screens.py`. It checks
 
 ```bash
 python3 skills/screen-flow/scripts/check_screens.py SCREENS.md --spec SPEC.md
+python3 skills/screen-flow/scripts/check_screens.py SCREENS.md --map    # print the drawn map
 ```
+
+The map is drawn by the script from the Navigation lines, never by hand, and the checker fails a map that no longer matches them.
 
 It needs Python 3 and nothing else. If Python is missing, the skill does the checks by hand.
 

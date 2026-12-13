@@ -46,7 +46,8 @@ Same bakery example and same coverage. These numbers come from rewriting the tes
 - Lines that say only `None` or `Not needed`: 8 to 0.
 - Bookkeeping lines: 21 to 9. ID references: 53 to 35.
 - Navigation moved above the screens. `Reached from:` dropped, because Navigation already says it.
-- v2.3.0 files still pass, with two warnings that nudge them to the new shape.
+- v2.3.0 files still pass, with warnings that nudge them to the new shape.
+- With 4 or more screens, a Mermaid map sits under the Navigation lines. `check_screens.py --map` draws it from those lines, and the checker fails a map that no longer matches, so the picture and the text cannot disagree. Checked: it renders in Mermaid 11.4.1.
 
 No longer enforced as errors: `Empty state:`, `Error states:`, `Reached from:`, the Coverage rows, each Open questions label, and the Decision log. They are optional now, so "nothing to say" and "forgot" look the same to the checker. With `--spec`, story coverage is still checked in full.
 

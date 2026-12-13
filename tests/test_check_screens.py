@@ -59,7 +59,8 @@ class GoodInputTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("WARN: no 'Next:' line", r.stdout)
         self.assertIn("WARN: 8 line(s) say only 'None' or 'Not needed'", r.stdout)
-        self.assertIn("RESULT: PASS (0 errors, 2 warnings)", r.stdout)
+        self.assertIn("WARN: 4 screens and no map", r.stdout)
+        self.assertIn("RESULT: PASS (0 errors, 3 warnings)", r.stdout)
 
     def test_stdin_input(self):
         r = run("-", "--spec", str(SPEC), stdin=legacy())
@@ -472,6 +473,68 @@ class ReadabilityTests(unittest.TestCase):
         self.assertIn("'Open decisions:' must be None", r.stdout)
 
 
+class MapTests(unittest.TestCase):
+    MAP_EDGE = '  SC2 -->|"choose \'Today\'"| SC4\n'
+
+    def test_map_flag_reproduces_the_fixture_map(self):
+        r = run(str(GOOD), "--map")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertTrue(r.stdout.startswith("```mermaid\nflowchart TD\n"))
+        self.assertIn(r.stdout.strip(), good())
+
+    def test_map_flag_works_on_a_file_without_a_map(self):
+        r = run(str(LEGACY), "--map")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('start -->|"The baker, The helper"| SC1', r.stdout)
+        self.assertIn('SC2 -->|"choose \'New order\'"| SC3', r.stdout)
+
+    def test_map_that_drifts_from_navigation_fails(self):
+        r = run("-", stdin=good().replace(self.MAP_EDGE, ""))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("the map does not match '## Start' and '## Navigation' (missing SC2 -> SC4)", r.stdout)
+        r = run("-", stdin=good().replace(self.MAP_EDGE, self.MAP_EDGE + "  SC4 --> SC3\n"))
+        self.assertIn("extra SC4 -> SC3", r.stdout)
+
+    def test_map_start_must_match(self):
+        r = run("-", stdin=good().replace('start -->|"The baker, The helper"| SC1', 'start --> SC2'))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("start screens differ", r.stdout)
+
+    def test_map_outside_navigation_fails(self):
+        block = "```mermaid" + good().split("```mermaid")[1].split("```")[0] + "```\n"
+        text = good().replace(block, "").replace("## Decision log", block + "\n## Decision log")
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("the mermaid map goes under '## Navigation'", r.stdout)
+
+    def test_two_maps_fail(self):
+        block = "```mermaid" + good().split("```mermaid")[1].split("```")[0] + "```\n"
+        r = run("-", stdin=good().replace(block, block + "\n" + block))
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("more than one mermaid block", r.stdout)
+
+    def test_unclosed_map_fails(self):
+        text = good().replace("go back to all orders\"| SC2\n```", "go back to all orders\"| SC2\n")
+        r = run("-", stdin=text)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn("fenced block is never closed", r.stdout)
+
+    def test_longer_outer_fence_holds_the_map(self):
+        for fence in ("````", "~~~"):
+            r = run("-", "--spec", str(SPEC), stdin=f"{fence}\n{good()}{fence}\n")
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("RESULT: PASS (0 errors, 0 warnings)", r.stdout)
+
+    def test_small_flow_needs_no_map(self):
+        text = (SKILL / "references" / "example.md").read_text(encoding="utf-8")
+        screens = next(b for b in re.findall(r"```\n(.*?)```", text, re.S) if b.startswith("# SCREENS:"))
+        r = run("-", stdin=screens)
+        self.assertNotIn("no map", r.stdout)
+
+    def test_map_with_spec_is_bad_usage(self):
+        self.assertEqual(run(str(GOOD), "--map", "--spec", str(SPEC)).returncode, 2)
+
+
 class OpenQuestionListTests(unittest.TestCase):
     LIST = "Spec changes needed:\n1. Add an edge case for a wrong password under F1.\n2. Add a role rule for staff.\n"
 
@@ -530,7 +593,7 @@ class SkillFileTests(unittest.TestCase):
 
     def test_template_structure_is_recognised(self):
         text = (SKILL / "templates" / "screens.md").read_text(encoding="utf-8")
-        block = text.split("```\n", 1)[1].split("```", 1)[0]
+        block = text.split("````\n", 1)[1].split("````", 1)[0]
         r = run("-", stdin=block)
         self.assertEqual(r.returncode, 1)
         self.assertIn("template placeholder left in", r.stdout)
