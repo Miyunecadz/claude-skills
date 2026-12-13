@@ -1,8 +1,27 @@
 name: Release
 
-# Push a tag like v1.0.1 whose number matches "version" in .claude-plugin/plugin.json.
-# See docs/releasing.md.
+# Start it from the Actions tab (Release > Run workflow) on main. See docs/releasing.md.
+#
+# 1. "prepare" (workflow_dispatch) works out the next version from what changed since the
+#    previous tag, opens a "Release vX.Y.Z" pull request that bumps
+#    .claude-plugin/plugin.json, waits for Validate, squash-merges it, and pushes the tag.
+# 2. The tag push starts this workflow again, and "release" writes the notes and creates
+#    the GitHub Release. A tag pushed by hand still works the same way.
+#
+# "prepare" needs the RELEASE_TOKEN secret: main only accepts pull requests, and only an
+# admin may create v* tags, which the default GITHUB_TOKEN cannot do.
 on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump. auto: skill removed or renamed = major, new skill or a 'release: minor' label = minor, otherwise patch"
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      dry_run:
+        description: "Only work out and show the version; change nothing"
+        type: boolean
+        default: false
   push:
     tags: ["v*.*.*"]
 
@@ -17,7 +36,177 @@ jobs:
   validate:
     uses: ./.github/workflows/validate.yml
 
+  prepare:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+      HAS_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
+    steps:
+      - name: Check the run can go ahead
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Start the release from main, not $GITHUB_REF."
+            exit 1
+          fi
+          if [ "$HAS_TOKEN" != "true" ] && [ "$DRY_RUN" != "true" ]; then
+            echo "::error::The RELEASE_TOKEN secret is not set. See docs/releasing.md, Setup."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Work out the next version
+        id: version
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          BUMP: ${{ inputs.bump }}
+        run: |
+          PREV=$(git describe --tags --abbrev=0 --match 'v*.*.*')
+          # Labels of the pull requests merged since the previous release.
+          ARGS=()
+          for SHA in $(git rev-list "$PREV..HEAD"); do
+            while IFS= read -r LABEL; do
+              [ -n "$LABEL" ] && ARGS+=(--label "$LABEL")
+            done < <(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" --jq '.[].labels[].name')
+          done
+          python .github/scripts/next_version.py --previous "$PREV" --bump "$BUMP" "${ARGS[@]}" > version.txt
+          cat version.txt
+          cat version.txt >> "$GITHUB_OUTPUT"
+          TAG=$(sed -n 's/^tag=//p' version.txt)
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "::error::Tag $TAG already exists."
+            exit 1
+          fi
+          {
+            echo "### Next release: $TAG"
+            echo
+            echo "- Previous: $PREV"
+            echo "- Bump: $(sed -n 's/^bump=//p' version.txt) ($(sed -n 's/^reason=//p' version.txt))"
+            echo
+            echo "Changes since $PREV:"
+            echo
+            git log --no-merges --format='- %s' "$PREV..HEAD"
+          } | tee summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: nothing changed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Open the release pull request
+        id: pr
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          # Commit as the token's owner so the pull request is attributed to them.
+          if LOGIN=$(gh api user --jq .login 2>/dev/null) && ID=$(gh api user --jq .id 2>/dev/null); then
+            git config user.name "$LOGIN"
+            git config user.email "$ID+$LOGIN@users.noreply.github.com"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fi
+          BRANCH="release/$TAG"
+          git switch -c "$BRANCH"
+          # Change only the version line, so the diff stays one line.
+          python - <<'EOF'
+          import os, re
+          from pathlib import Path
+          path = Path(".claude-plugin/plugin.json")
+          text, count = re.subn(r'("version"\s*:\s*")[^"]*(")', r'\g<1>' + os.environ["VERSION"] + r'\g<2>', path.read_text(), count=1)
+          assert count == 1, "no version field in plugin.json"
+          path.write_text(text)
+          EOF
+          if [ "$(git diff --numstat)" != "$(printf '1\t1\t.claude-plugin/plugin.json')" ]; then
+            echo "::error::The version bump changed more than one line."
+            git diff
+            exit 1
+          fi
+          git commit -am "Release $TAG"
+          git push origin "$BRANCH"
+          {
+            echo "Bumps the version in \`.claude-plugin/plugin.json\` to $VERSION."
+            echo
+            echo "Opened by the Release workflow ([run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)). It merges this pull request once Validate passes, then tags $TAG."
+            echo
+            cat summary.md
+          } > body.md
+          URL=$(gh pr create --base main --head "$BRANCH" --title "Release $TAG" --body-file body.md)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Opened $URL"
+
+      - name: Wait for Validate, then merge
+        if: env.DRY_RUN != 'true'
+        env:
+          URL: ${{ steps.pr.outputs.url }}
+          CHECKS_TOKEN: ${{ github.token }}
+          MERGE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          # Checks take a moment to appear, so poll instead of a single --watch.
+          # Read them with the workflow's own token, which has checks: read.
+          for i in $(seq 1 120); do
+            # "no checks reported" is normal for the first few polls.
+            BUCKETS=$(GH_TOKEN="$CHECKS_TOKEN" gh pr checks "$URL" --required --json bucket --jq '.[].bucket' || true)
+            if echo "$BUCKETS" | grep -qE 'fail|cancel'; then
+              echo "::error::A required check failed on $URL. Fix it, then merge the pull request and push the tag by hand (docs/releasing.md)."
+              exit 1
+            fi
+            if [ -n "$BUCKETS" ] && ! echo "$BUCKETS" | grep -qvE 'pass|skipping'; then
+              echo "Required checks passed."
+              break
+            fi
+            if [ "$i" = 120 ]; then
+              echo "::error::Required checks did not finish within 30 minutes on $URL."
+              exit 1
+            fi
+            sleep 15
+          done
+          GH_TOKEN="$MERGE_TOKEN" gh pr merge "$URL" --squash
+
+      - name: Tag the merge commit
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          URL: ${{ steps.pr.outputs.url }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          SHA=$(gh pr view "$URL" --json mergeCommit --jq .mergeCommit.oid)
+          BRANCH=$(gh pr view "$URL" --json headRefName --jq .headRefName)
+          if [ -z "$SHA" ]; then
+            echo "::error::$URL has no merge commit."
+            exit 1
+          fi
+          echo "::notice::If this step fails, $URL is merged but not tagged: push $TAG at the merge commit by hand (docs/releasing.md)." 
+          git fetch origin main
+          git checkout --detach "$SHA"
+          FOUND=$(python -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "$FOUND" != "$VERSION" ]; then
+            echo "::error::Merge commit $SHA has version $FOUND, expected $VERSION."
+            exit 1
+          fi
+          git tag "$TAG" "$SHA"
+          git push origin "$TAG"
+          git push origin --delete "$BRANCH" || echo "::warning::Could not delete branch $BRANCH; delete it by hand."
+          echo "Pushed $TAG at $SHA. The tag starts the release job in a new run of this workflow." >> "$GITHUB_STEP_SUMMARY"
+
   release:
+    if: github.event_name == 'push'
     needs: validate
     runs-on: ubuntu-latest
     permissions:

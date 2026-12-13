@@ -5,7 +5,7 @@ on:
     branches: ["**"]   # branches only; the Release workflow validates tags itself
   pull_request:
   workflow_dispatch:
-  workflow_call:       # reused by release.yml before publishing
+  workflow_call:       # reused by release.yml before preparing or publishing
 
 permissions:
   contents: read
@@ -35,5 +35,5 @@ jobs:
           python -m json.tool .claude-plugin/plugin.json > /dev/null
           python -m json.tool .claude-plugin/marketplace.json > /dev/null
 
-      - name: Run unit tests (check_brief.py, traceability, release_notes.py)
+      - name: Run unit tests (skill checkers, traceability, release scripts)
         run: python -m unittest discover -s tests -v
