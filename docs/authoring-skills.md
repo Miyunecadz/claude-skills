@@ -115,3 +115,4 @@ Describe what you tried in the pull request.
 - [ ] `docs/skills/<skill-name>.md` exists and the README has a row for it in the right phase table under "Skills".
 - [ ] You did not change the plugin version.
 - [ ] A skill on the idea-to-build path uses the file names, status lines, and IDs in [new-skills-contract.md](new-skills-contract.md).
+- [ ] Files and replies follow [readable-output.md](readable-output.md): a `Next:` line, no `None` lines, lists of at most 5.

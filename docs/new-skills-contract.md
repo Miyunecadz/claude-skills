@@ -20,6 +20,7 @@ idea-clarifier -> idea-check (optional) -> brief-to-spec + tech-picker (optional
 
 ## Rules every new skill follows
 
+- Follow [readable-output.md](readable-output.md) for how files and replies read: a `Next:` line at the top, empty fields left out, lists of at most 5.
 - Follow `docs/authoring-skills.md`: frontmatter only `name` and `description` (1,024 characters or fewer), `SKILL.md` under 500 lines, `references/` for long material, `${CLAUDE_SKILL_DIR}` for bundled paths.
 - Mirror the existing skills' structure: "Your role", "Rules for every reply", "How the conversation goes" with numbered steps, "Before you show a full <file>, check it", "Special cases". Ship `templates/<file>.md`, `references/example.md`, and a checker named after the file it checks (underscores, never hyphens, so `unittest discover` finds the test module): `scripts/check_idea_check.py`, `scripts/check_screens.py`, `scripts/check_design.py`, `scripts/check_roadmap.py`.
 - Each skill is self-contained: `${CLAUDE_SKILL_DIR}` reaches only its own folder, so never point at another skill's files at run time. Copy what you need (idea-check ships its own fact-checking reference; the screens and design checkers copy the spec ID patterns and take `--spec SPEC.md`, as `check_tasks.py` does).
@@ -76,8 +77,8 @@ Sections: `## What we checked` (the riskiest assumption from the brief and the q
 
 What the person sees and does, screen by screen, in plain words a beginner can follow. Text only: no visual design, colours, fonts, component libraries, or code.
 
-Header: `Screens status:`, `Source spec:`, `Source brief:`, `Last updated:`.
-Sections: `## Start` (where each role lands first), `## Screens` (`### SC1. <name>` with `Who sees it:` (spec roles), `Covers:` (spec IDs), `Shows:`, `Actions:` (each action leads to `SCn` or a stated result), `Empty state:`, `Error states:` (citing spec `E` IDs), `Reached from:`), `## Navigation` (one line per move: `SC1 -> SC2: <action>`), `## Coverage` (every spec `S` ID with the screens that serve it; `Not covered:` is `None` in a Final file), `## Open questions`, `## Decision log`.
+Header: `Screens status:`, `Next:`, `Source spec:`, `Source brief:`, `Last updated:`.
+Sections: `## Start` (where each role lands first), `## Navigation` (one line per move: `SC1 -> SC2: <action>`, then, with 4 or more screens, the `mermaid` map printed by `check_screens.py --map`), `## Screens` (`### SC1. <name>` with `Who sees it:` (spec roles), `Covers:` (story and edge case IDs), `Shows:`, `Actions:` (each action leads to `SCn` or a stated result), and, only when they hold something, `Empty state:` and `Error states:` (citing spec `E` IDs)). Optional, left out when empty: `## Coverage` (`Not covered:`, Draft only), `## Open questions` (Draft only), `## Decision log`. Files from v2.3 (Navigation after Screens, `Reached from:`, `None` lines) still pass the checker, with warnings. screen-flow is the pilot for [readable-output.md](readable-output.md).
 If the product has no screens (a scheduled script, an API only), say so and stop. A chat bot or voice app uses one `SC` entry per conversation step.
 
 ### system-design -> DESIGN.md
@@ -105,7 +106,7 @@ The four skills were written in parallel and then reconciled. These rules now ho
 - **Open questions.** SCREENS.md: `Open decisions:`, `Suggestions not yet accepted:`, `Spec changes needed:`. DESIGN.md: those three plus `Waiting on tech-picker:` and `Still to research:`. IDEA_CHECK.md has no such section: a Final check holds no `Suggestion (your call):` and no `Not decided yet` anywhere. ROADMAP.md keeps open choices inside `Why this order:` until accepted.
 - **Coverage in a Draft.** A spec ID not served yet goes under `Not covered:`; the checker then warns instead of failing. A Final file needs `Not covered: None`.
 - **Lines with no spec ID.** A screen that serves a spec line rather than an ID (sign-in from "Sign-in and access") uses `Covers: From spec: <line>`. An interface error the spec has no edge case for is marked `(technical)`. `Built with:` may cite `(record: decisions/<file>)`.
-- **Code blocks.** No fenced blocks in any of the four files, except `mermaid` blocks in DESIGN.md.
+- **Code blocks.** No fenced blocks in any of the four files, except `mermaid` blocks in DESIGN.md and the one generated `mermaid` map in SCREENS.md.
 - **Second idea in one folder.** Each skill offers `<FILE>-<short-name>.md` for a different idea, as the existing skills do. roadmap reads the standard names only and warns when it sees another brief, because one roadmap serves one idea.
 - **Optional steps.** idea-check, tech-picker, screen-flow, and system-design are optional. roadmap shows a missing optional file as `not started (optional)` or `not used (optional)` and never names one as the next step just because its file is absent.
 - **Where you are.** roadmap prints eight lines, `- <n>. <step> (<skill>): <file>, <status>`, then one `Next:` line. Its order of rules for `Next:` is in `skills/roadmap/SKILL.md` under "The Next rule".

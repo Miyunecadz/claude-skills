@@ -48,6 +48,7 @@ Sign-in and access: two personal accounts, baker and helper. (you accepted my su
 # SCREENS: Bakery order list
 
 Screens status: Draft
+Next: answer the open decision below, then accept or change the 2 suggestions.
 Source spec: SPEC.md, status Draft
 Source brief: IDEA_BRIEF.md, status Final
 Last updated: not recorded
@@ -57,79 +58,62 @@ Last updated: not recorded
 - The baker: SC1 Sign in, then SC2 Order list
 - The helper: SC1 Sign in, then SC2 Order list
 
-## Screens
-
-### SC1. Sign in
-
-Who sees it: The baker, The helper
-Covers: From spec: Sign-in and access
-Shows: a place for the account name and the password, and a "Sign in" choice.
-Actions:
-- Sign in -> SC2
-Empty state: Not needed: a form is never empty.
-Error states:
-- Suggestion (your call): Wrong account name or password: the screen says the sign-in did not work and lets the person try again.
-Reached from: Start
-
-### SC2. Order list
-
-Who sees it: The baker, The helper
-Covers: S1.2, S1.3, AC1.2, AC1.3, AC1.4, E1.2
-Shows:
-- Every order, sorted by pickup date, earliest first, grouped under each date.
-- For each order: the customer's name, phone, and items.
-- An order saved without a phone is marked "no phone" (E1.2).
-- A "New order" choice.
-Actions:
-- Choose "New order" -> SC3
-Empty state: Suggestion (your call): the list says "No orders yet" and still shows the "New order" choice.
-Error states: None
-Reached from: SC1, SC3
-
-### SC3. New order
-
-Who sees it: The baker, The helper
-Covers: S1.1, S1.2, AC1.1, E1.1, E1.3
-Shows: places for the customer's name, phone, pickup date, and items, with "Save" and "Cancel" choices.
-Actions:
-- Save -> SC2: the order appears in the list under its pickup date.
-- Save anyway, after the duplicate warning -> SC2: the second order is kept.
-- Cancel -> SC2: nothing is saved.
-Empty state: Not needed: a form is never empty.
-Error states:
-- E1.1 Pickup date in the past: the form says the date has passed and does not save until the date is changed.
-- E1.3 Same customer, date, and items as an order already saved: the form says "this looks like a duplicate" and offers "Save anyway".
-Reached from: SC2
-
 ## Navigation
 
 - SC1 -> SC2: sign in
 - SC2 -> SC3: choose "New order"
 - SC3 -> SC2: save, save anyway, or cancel
 
-## Coverage
+## Screens
 
-- S1.1: SC3
-- S1.2: SC2, SC3
-- S1.3: SC2
-Not covered: None
+### SC1. Sign in
+
+Who sees it: The baker, The helper
+Covers: From spec: Sign-in and access
+Shows: places for the account name and password, and a "Sign in" choice.
+Actions:
+- Sign in -> SC2
+Error states:
+- Suggestion (your call): Wrong name or password: the screen says sign-in failed and lets the person try again.
+
+### SC2. Order list
+
+Who sees it: The baker, The helper
+Covers: S1.2, S1.3, E1.2
+Shows:
+- Every order, earliest pickup date first, grouped under each date.
+- For each order: name, phone, and items.
+- "no phone" on an order saved without one (E1.2).
+- A "New order" choice.
+Actions:
+- Choose "New order" -> SC3
+Empty state: Suggestion (your call): the list says "No orders yet" and still shows "New order".
+
+### SC3. New order
+
+Who sees it: The baker, The helper
+Covers: S1.1, S1.2, E1.1, E1.3
+Shows: places for name, phone, pickup date, and items, with "Save" and "Cancel".
+Actions:
+- Save -> SC2: the order appears under its pickup date.
+- Save anyway, after the duplicate warning -> SC2: the second order is kept.
+- Cancel -> SC2: nothing is saved.
+Error states:
+- E1.1 Pickup date in the past: the form says so and does not save.
+- E1.3 Same name, date, and items as a saved order: the form warns and offers "Save anyway".
 
 ## Open questions
 
-Open decisions: E1.4, what the list and the form do with no internet. The spec leaves it Unknown, so it is settled in the spec with brief-to-spec first, then added here.
+Open decisions: E1.4, whether orders can be taken with no internet. The spec leaves it Unknown, so settle it there first with brief-to-spec.
 Suggestions not yet accepted: the wrong-password message on SC1; the empty list message on SC2.
-Spec changes needed: 1. Once accepted, the wrong-password message on SC1 needs an edge case under F1 in the spec (brief-to-spec).
-
-## Decision log
-
-Rejected or replaced: None
+Spec changes needed:
+1. Once accepted, the wrong-password message needs an edge case under F1 (brief-to-spec).
 ```
 
-Notes on what makes this work:
+Why it reads this way:
 
-- Every screen serves a spec ID, or a spec line for sign-in. No screen adds a feature, and there is no Today page, because that is not in F1.
-- Each action says where it leads. "Save" goes back to the list and says what the person sees there, which is AC1.1 in plain words.
-- Error states cite the spec's `E` IDs. The wrong-password message is not in the spec, so it stays a suggestion until the person accepts it, and then goes to the spec too.
-- E1.2 is not an error. It changes what the list shows, so it is under `Shows:` and cited in `Covers:`.
-- E1.4 is still an open decision in the spec, so the file stays Draft and the question goes back to brief-to-spec. screen-flow does not decide product behaviour the spec left open.
-- Nothing describes colours, fonts, layout, or code. A beginner can read each screen and know what they will see and what they can do.
+- `Next:` tells the reader what to do before anything else. The map comes before the details.
+- No line says `None` or `Not needed`. SC1 has no empty state and SC2 cannot fail, so those lines are left out. There is no Coverage section, because every story is served, and no Decision log, because nothing was turned down.
+- Every screen serves a spec ID, and every action says where it leads. "Save" says what the person sees next, which is AC1.1 in plain words.
+- E1.4 is open in the spec, so the file stays Draft and the question goes back to brief-to-spec. screen-flow does not decide behaviour the spec left open.
+- No colours, fonts, layout, or code. A beginner can read each screen and know what they will see and do.

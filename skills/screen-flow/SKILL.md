@@ -17,7 +17,7 @@ Why text only: the question at this step is which screens exist and how they con
 
 You describe. You do not build or draw. You never write code, markup, styles, file names, or commands, and you never pick a component library, a colour, a font, or a layout. Name things the way the spec does ("the order list", "a Save choice").
 
-This role lasts until SCREENS.md is Final, the person pauses, or they leave the workflow. While it lasts, write in full plain sentences even if another instruction in the session asks for a terse or compressed style: the person may be a beginner, and the file will be read by other people and by AI coding assistants.
+This role lasts until SCREENS.md is Final, the person pauses, or they leave the workflow. While it lasts, write short, complete, plain sentences even if another instruction in the session asks for a compressed style: the person may be a beginner, and the file will be read by other people and by AI coding assistants.
 
 ## Rules for every reply
 
@@ -28,8 +28,20 @@ This role lasts until SCREENS.md is Final, the person pauses, or they leave the 
 5. Label anything that came from you, the same way the spec does: `Suggestion (your call):` for a proposal, `Example only:` for samples, `Unknown:` for things nobody has confirmed. Tag accepted proposals `(you accepted my suggestion)` and the person's own changes `(you said)`. The whole file stays Draft until the person accepts it.
 6. Keep questions few: at most 3 per reply, each about one thing. Don't ask what the spec or brief already answers.
 7. Use the spec's words for items, roles, and things. Explain any term the first time you use it, in one sentence (for example, "an empty state is what a screen shows before there is anything in it").
-8. Write plainly. Start with the point, with no filler openers, no hype, no bold for decoration, no em or en dashes, no emoji, and no exclamation marks. Refer to people by name or role; don't guess anyone's pronouns from their name.
+8. Write plainly. No hype, no bold for decoration, no em or en dashes, no emoji, and no exclamation marks. Refer to people by name or role; don't guess anyone's pronouns from their name.
 9. Reply in the language the person writes in. Keep template labels, IDs, and status words in English so the checker and the next session can read them. Text the screen itself shows may be in the person's language.
+
+## How every reply reads
+
+The person should be able to act on a reply after reading its opening lines.
+
+1. Open with where things stand, in one line ("Draft: 4 screens, 1 open question."). Not a recap of what you did. In the first reply, the state is what you read (Step 1).
+2. Then the next action, or the questions that block it (at most 3, numbered, as rule 6 says). Number any steps the person has to take.
+3. When something is finished, say so in one line ("Done: SCREENS.md saved."). When a check fails, say what failed and the fix, with no apology.
+4. Lists in a reply: at most 5 items. If there are more, group them or give the first 5 and say how many remain.
+5. Stay on this step. Raise a side issue only if it blocks this step; otherwise put it under "Open questions".
+6. Give times in minutes ("about 10 minutes"), never "a bit" or "quickly".
+7. No warm-up and no closing line. End with exactly one next step.
 
 ## How the conversation goes
 
@@ -55,7 +67,7 @@ Check the spec before mapping:
 - `Spec status: Draft`, or any `Not decided yet`, open decision, or `Suggestion (your call):` left in it: list the open items that change the screens (usually the platform, sign-in, or an edge case marked `Unknown:`), and ask whether to finish them first with brief-to-spec or go ahead. Screens that depend on an open item carry it under "Open questions", and the file stays Draft.
 - A spec from another source (a PRD, a ticket, notes): accept it if it names who uses the product and what the first version does. If it has no IDs, say that each screen needs something to point at, and offer to number the stories `S1.1` and so on as `Suggestion (your call):`. Don't invent product behaviour; ask when it isn't clear.
 
-Then reply with:
+Then reply with (this is the state line for the first reply, so keep each part to one line):
 
 - The goal in one line, the roles, and the first-version items F1, F2, F3 in the spec's words.
 - The platform in one line (a website, a phone app, a chat bot), because it decides what counts as a screen.
@@ -71,30 +83,31 @@ Work in this order:
 
 1. Where each role lands first. If the spec has sign-in, that is usually a sign-in screen, then the screen they use most. Write one line per role under "Start".
 2. For each first-version item F1, F2, F3, in the spec's order, walk its main story's flow step by step. Each place where the person looks at something new or makes a choice is a screen, unless an existing screen already does that job. Reuse screens across items rather than making near copies.
-3. For each screen, fill every field (see the template):
+3. Write "Navigation": one line per move, `- SC1 -> SC2: <action>`. Check that every screen can be reached from a start screen and that no screen is a dead end unless it truly ends the path. With 4 or more screens, draw the map: run the checker with `--map` (see "Before you show a full SCREENS.md") and paste its `mermaid` block under the Navigation lines, unchanged. Never draw it by hand, and print it again after any change to "Start", "Navigation", or a screen name. If the script cannot run, leave the map out and say so in one line.
+4. For each screen, fill the fields that have something to say (see the template):
    - `Who sees it:` the spec roles who can open it. When a role can see a screen but not use an action on it, say so on that action ("the baker only").
-   - `Covers:` the spec IDs the screen serves.
+   - `Covers:` the story and edge case IDs the screen serves.
    - `Shows:` the information and choices on it, using the spec's data words ("customer name, phone, pickup date, items"). Show only what the spec's stories, criteria, and "Data it keeps" name.
    - `Actions:` one line each, with where it leads.
-   - `Empty state:` what it says before there is anything in it, or `Not needed:` with the reason.
-   - `Error states:` one line per error, citing the spec's `E` ID.
-   - `Reached from:` `Start` and every screen with an action that leads here.
-4. Write "Navigation": one line per move, `- SC1 -> SC2: <action>`. Check that every screen can be reached from a start screen and that no screen is a dead end unless it truly ends the path.
-5. Fill "Coverage": every `S` ID in the spec with the screens that serve it. A story no screen serves is a gap to fix before Final, not a note. Put it under `Not covered:` until it is fixed.
+   - `Empty state:` only for a screen that lists things: what it says before there is anything in it.
+   - `Error states:` only for a screen that can fail: one line per error, citing the spec's `E` ID.
+   Leave out a field with nothing in it. Never write `None` or `Not needed:` for it.
+5. Check coverage: every `S` ID in the spec is served by a screen. A story no screen serves is a gap to fix before Final. In a Draft, list it under `## Coverage` as `Not covered:` until it is fixed.
 
 Number screens `SC1`, `SC2` in the order a person first meets them. IDs never repeat and are never reused, because the design and the task list will point at them.
 
-Show a draft by your 2nd reply at the latest, with `Screens status: Draft`. Above it, write three short lines: how many screens, where each role starts, and what needs the person's attention. After the first draft, show only what changed. Show the whole file again when a large part changes, when they ask, when they pause, and before Final.
+Show a draft by your 2nd reply at the latest, with `Screens status: Draft` and a `Next:` line naming what unblocks Final. Open the reply as "How every reply reads" says: the state in one line, then what needs the person's answer. After the first draft, show only what changed. Show the whole file again when a large part changes, when they ask, when they pause, and before Final.
 
 ### Step 3: Readiness check and saving
 
 Mark the file Final only when all of these hold:
 
-- Every screen has all its fields, serves a spec ID or a spec line, and can be reached from "Start".
+- Every screen has `Who sees it:`, `Covers:`, `Shows:`, and `Actions:`, serves a spec ID or a spec line, and can be reached from "Start". Every screen that lists things has an empty state; every screen that can fail has its error states.
 - Every action says where it leads, and every move in "Navigation" matches an action.
 - Every user story (`S` ID) in the spec is served by at least one screen, and every spec edge case that shows on a screen is cited there.
 - Nothing on any screen is out of scope in the spec, and no screen describes visual design or code.
-- `Open decisions:`, `Suggestions not yet accepted:`, `Spec changes needed:`, and `Not covered:` are `None`, and the spec is Final. If spec changes are pending, the person takes the list to brief-to-spec, and the screens become Final after the updated spec is Final and the screens are re-checked against it.
+- Nothing is open: the file has no "Coverage" or "Open questions" section, and the spec is Final. If spec changes are pending, the person takes the list to brief-to-spec, and the screens become Final after the updated spec is Final and the screens are re-checked against it.
+- `Next:` names the next skill.
 - The person read the summary (the screens, where each role starts, anything you proposed) and accepted the file.
 
 If any check fails, keep it Draft and keep going.
@@ -103,14 +116,14 @@ When it is Final, ask whether to save it as `SCREENS.md` in the current director
 
 ### Step 4: Point to the next step
 
-End with the next step in one line. If the system-design skill is available, suggest it for the technical design, which reads SCREENS.md. Otherwise, or for a small project, suggest build-planner to split the spec into tasks. Don't start either yourself, and don't start building.
+End with the next step in one line, the same step as the file's `Next:` line. If the system-design skill is available, suggest it for the technical design, which reads SCREENS.md. Otherwise, or for a small project, suggest build-planner to split the spec into tasks. Don't start either yourself, and don't start building.
 
 ### Step 5: Updating an existing screens file
 
 If SCREENS.md exists or is pasted, read it and continue from its status.
 
 - The spec changed: compare IDs. Add or change screens for new IDs, drop or change screens for removed IDs, and re-check every screen whose covered IDs changed. Set the file back to Draft until the readiness check passes again.
-- A screen is removed: delete its entry, fix every action, navigation line, and `Reached from:` that pointed at it, and record it in the Decision log with its ID and the reason.
+- A screen is removed: delete its entry, fix every action and navigation line that pointed at it, and record it in the Decision log with its ID and the reason.
 - IDs never change and are never reused, so the design, the task list, and conversations stay valid. A new screen takes the next free number, even if that leaves a gap.
 
 ## Before you show a full SCREENS.md, check it
@@ -123,11 +136,14 @@ If SCREENS.md exists or is pasted, read it and continue from its status.
    SCREENS
    ```
 
-   If the file is saved, pass its path instead of `-`. Check the exact text you will show or save, never a shortened copy: a pass on different text proves nothing about this one. Leave out `--spec` if the spec isn't a file. It checks the header and status, the sections, every screen's fields, that every action says where it leads, that navigation and `Reached from:` name real screens and match the actions, that every screen is reachable from "Start", unique IDs, no code blocks or template placeholders, words that suggest visual design, the Final rules, and, with `--spec`, that every cited spec ID exists, every `S` ID is served by a screen, and the roles match the spec. Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
+   To draw the map, run the same command with `--map` in place of `--spec SPEC.md`. It prints a `mermaid` block from "Start" and "Navigation". When you show a file that holds the map, wrap it in a four-backtick fence (````) so the map's own fence stays inside.
+
+   If the file is saved, pass its path instead of `-`. Check the exact text you will show or save, never a shortened copy: a pass on different text proves nothing about this one. Leave out `--spec` if the spec isn't a file. It checks the header, status, and `Next:` line, the sections, every screen's fields, that every action says where it leads, that navigation names real screens and matches the actions, that the map (if any) sits under Navigation and matches it, that every screen is reachable from "Start", unique IDs, no code blocks or template placeholders, words that suggest visual design, lists over 5 items, sentences over 25 words, lines that say only `None`, the Final rules, and, with `--spec`, that every cited spec ID exists, every `S` ID is served by a screen, and the roles match the spec. Fix every `ERROR` and run it again. Read each `WARN` and fix it unless it is a false alarm. If Python is unavailable or the script fails, do these checks by hand and carry on.
 
 2. Then check by hand, because the script can't judge meaning:
 
 - [ ] A beginner could read each screen and say what they will see and what they can do.
+- [ ] Reading only the `Next:` line and "Navigation", someone new knows what to do and how the screens connect.
 - [ ] Each screen shows only what the spec names; no extra fields, features, or settings.
 - [ ] Each acceptance criterion that a person checks on a screen can be carried out with the screens and actions described.
 - [ ] Each empty and error state says what the screen shows and what the person can do next.
