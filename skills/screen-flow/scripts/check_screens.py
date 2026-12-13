@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Lint a SCREENS file produced by the screen-flow skill.
 
-Checks only the mechanical rules. Meaning (does each screen show what the
-spec needs? is each action plain enough for a beginner?) still needs the
-manual checklist in SKILL.md.
+Checks only the mechanical rules, including the readability ones: a Next: line,
+lists of at most 5, sentences under 25 words, no lines that say only None.
+Meaning (does each screen show what the spec needs? is each action plain
+enough for a beginner?) still needs the manual checklist in SKILL.md.
 
 Usage:
     python3 check_screens.py <file> [--spec SPEC.md]    # <file> may be "-" for stdin
@@ -31,8 +32,13 @@ SUGGESTION = "Suggestion (your call):"
 STATUSES = ("Draft", "Final")
 
 HEADER_LABELS = ["Screens status:", "Source spec:", "Source brief:", "Last updated:"]
+NEXT_LABEL = "Next:"
 
-SECTIONS = ["Start", "Screens", "Navigation", "Coverage", "Open questions", "Decision log"]
+# The map (Start, Navigation) comes before the screen details. Files written before
+# v2.4 put Navigation after Screens; both orders pass.
+SECTIONS = ["Start", "Navigation", "Screens", "Coverage", "Open questions", "Decision log"]
+LEGACY_SECTIONS = ["Start", "Screens", "Navigation", "Coverage", "Open questions", "Decision log"]
+REQUIRED_SECTIONS = ["Start", "Screens", "Navigation"]
 
 SECTION_LABELS = {
     "Coverage": ["Not covered:"],
@@ -41,6 +47,11 @@ SECTION_LABELS = {
 }
 
 SCREEN_LABELS = ["Who sees it:", "Covers:", "Shows:", "Actions:", "Empty state:", "Error states:", "Reached from:"]
+# A field with nothing to say is left out. "Reached from:" is optional because
+# "## Navigation" already says how each screen is reached.
+REQUIRED_SCREEN_LABELS = ["Who sees it:", "Covers:", "Shows:", "Actions:"]
+MAX_LIST_ITEMS = 5
+MAX_SENTENCE_WORDS = 25
 LIST_LABELS = {"Shows:", "Actions:", "Error states:"}
 NONE_OK = {"Actions:", "Error states:"}
 
@@ -169,27 +180,39 @@ def check_header(lines: list[str], rep: Report) -> str | None:
                 rep.error(f"'Screens status:' must be Draft or Final, got '{value}'")
             else:
                 status = value
+    nxt = next((ln[len(NEXT_LABEL):].strip() for ln in lines if ln.startswith(NEXT_LABEL)), None)
+    if nxt is None:
+        rep.warn("no 'Next:' line; under 'Screens status:', write the one next step")
+    elif nxt in ("", "..."):
+        rep.error("'Next:' is empty; write the one next step")
     return status
 
 
 def check_sections(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report) -> None:
-    for name in SECTIONS:
+    for name in REQUIRED_SECTIONS:
         if name not in secs:
             rep.error(f"missing section '## {name}'")
     found = [ln[3:].strip() for ln in lines if ln.startswith("## ")]
     order = [n for n in found if n in SECTIONS]
-    if order != [n for n in SECTIONS if n in order]:
+    if all(order != [n for n in ref if n in order] for ref in (SECTIONS, LEGACY_SECTIONS)):
         rep.error("sections are out of order; follow templates/screens.md")
     for name, labels in SECTION_LABELS.items():
         if name not in secs:
             continue
         s, e = secs[name]
+        present = 0
         for label in labels:
             value = label_value(lines, s, e, label)
             if value is None:
-                rep.error(f"'## {name}': missing '{label}'")
+                # In "Open questions" each label is optional: a missing one means nothing is open there.
+                if name != "Open questions":
+                    rep.error(f"'## {name}': missing '{label}'")
             elif value in ("", "..."):
-                rep.error(f"'## {name}': '{label}' is empty; write a value or 'None'")
+                rep.error(f"'## {name}': '{label}' is empty; write a value, or leave the line out")
+            else:
+                present += 1
+        if name == "Open questions" and not present:
+            rep.error("'## Open questions' holds none of its labels; fill one or leave the section out")
 
 
 def parse_screens(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report) -> list[Screen]:
@@ -260,9 +283,15 @@ def check_screens(screens: list[Screen], rep: Report) -> dict[str, Screen]:
         for label in SCREEN_LABELS:
             value = sc.fields.get(label)
             if value is None:
-                rep.error(f"{sc.ident}: missing '{label}'")
+                if label in REQUIRED_SCREEN_LABELS:
+                    rep.error(f"{sc.ident}: missing '{label}'")
             elif value in ("", "...") and not sc.items.get(label):
                 rep.error(f"{sc.ident}: '{label}' is empty")
+
+        for label in LIST_LABELS:
+            n = len(sc.items.get(label, []))
+            if n > MAX_LIST_ITEMS:
+                rep.warn(f"{sc.ident}: '{label}' has {n} items; keep it to {MAX_LIST_ITEMS} by grouping items or splitting the screen")
 
         covers = sc.fields.get("Covers:")
         if covers and not covers.startswith("From spec:"):
@@ -415,6 +444,9 @@ def check_coverage_section(lines: list[str], secs: dict[str, tuple[int, int]], s
     if "Coverage" not in secs:
         return
     s, e = secs["Coverage"]
+    if not any(COVERAGE_RE.match(lines[i]) for i in range(s, e)):
+        # Only 'Not covered:' is given; with --spec the checker works out coverage itself.
+        return
     actual = covered_ids(screens)
     listed: set[str] = set()
     for i in range(s, e):
@@ -540,8 +572,22 @@ def check_final(lines: list[str], secs: dict[str, tuple[int, int]], rep: Report)
                 rep.error(f"Final screens file: '{label}' must be None")
 
 
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.?!])\s+")
+TAG_RE = re.compile(r"\((?:you said|you accepted my suggestion|from spec|from brief)\)|" + re.escape(SUGGESTION))
+FILLER_VALUE_RE = re.compile(r"^(?:-\s+)?[A-Z][A-Za-z ]*:\s*(?:None|Not needed\b.*)$")
+
+
 def check_style(lines: list[str], rep: Report) -> None:
+    filler = 0
     for i, ln in enumerate(lines, 1):
+        if not ln.startswith("#"):
+            for sentence in SENTENCE_SPLIT_RE.split(TAG_RE.sub("", ln.strip(" -"))):
+                words = len(sentence.split())
+                if words > MAX_SENTENCE_WORDS:
+                    rep.warn(f"line {i}: a sentence of {words} words; keep each under {MAX_SENTENCE_WORDS}")
+                    break
+        if FILLER_VALUE_RE.match(ln.strip()) and not ln.startswith("Actions:"):
+            filler += 1
         if ln.lstrip().startswith("```"):
             rep.error(f"line {i}: code block found; a screens file holds no code, markup, or configuration")
         if PLACEHOLDER_RE.search(ln):
@@ -555,6 +601,8 @@ def check_style(lines: list[str], rep: Report) -> None:
         m = VISUAL_RE.search(ln)
         if m:
             rep.warn(f"line {i}: '{m.group(0)}' looks like visual design or code; describe what the screen shows and does instead")
+    if filler:
+        rep.warn(f"{filler} line(s) say only 'None' or 'Not needed'; leave those fields and sections out")
 
 
 def parse_args(argv: list[str]) -> tuple[str, str | None] | None:
